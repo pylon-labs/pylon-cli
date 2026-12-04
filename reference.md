@@ -27,6 +27,7 @@ Full command reference for `pylon`.
 - [`pylon issues`](#pylon-issues)
 - [`pylon issues followers`](#pylon-issues-followers)
 - [`pylon issues messages`](#pylon-issues-messages)
+- [`pylon issues messages reactions`](#pylon-issues-messages-reactions)
 - [`pylon issues survey-responses`](#pylon-issues-survey-responses)
 - [`pylon issues threads`](#pylon-issues-threads)
 - [`pylon issues voice-calls`](#pylon-issues-voice-calls)
@@ -207,6 +208,7 @@ Field | Allowed operators |
 `state` | `equals`, `in`, `not_in`, `does_not_contain` |
 `tags` | `equals`, `contains`, `does_not_contain`, `in`, `not_in` |
 `type` | `equals`, `in`, `not_in`, `does_not_contain` |
+`updated_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last` |
 
 ### Filter syntax and operators
 
@@ -222,6 +224,7 @@ Field | Values and behavior |
 `name` | `contains` is an alias for `string_contains`. |
 `account_id` | `id` is also accepted as a field name. |
 `tags` | A tag name or ID. |
+`updated_at` | The account record's stored update timestamp. |
 
 ### Custom fields
 
@@ -851,14 +854,17 @@ Field | Allowed operators |
 `email` | `equals`, `in`, `not_in`, `string_contains`, `string_does_not_contain` |
 `name` | `equals`, `in`, `not_in`, `string_contains`, `string_does_not_contain` |
 `account_id` | `equals`, `in`, `not_in` |
+`updated_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last` |
 
 ### Filter syntax and operators
 
 See [Search filters](https://docs.usepylon.com/pylon-docs/developer/api/conventions#search-filters) for filter structure and operator definitions. The table above lists the operators supported by each field.
 
+Use `updated_at` to filter on the contact record's stored update timestamp. Timestamp values use RFC 3339 format, such as `2026-10-01T00:00:00Z`.
+
 ### Custom fields
 
-Set `field` to the custom field's slug.
+Set `field` to the custom field's slug. A custom field with the slug `updated_at` takes precedence over the built-in field.
 
 **Rate limit:** 120 requests per minute
 
@@ -932,8 +938,8 @@ Top-level body-field flags are listed below. Required indicates a required prope
 | `--json-schema` | `string` | No | JSON schema for structured web research results. Required for contact web research fields. |
 | `--label` | `string` | Yes | The label of the custom field. |
 | `--object-type` | `account \| issue \| contact \| task \| project \| meeting \| opportunity \| feature_request` | Yes | The object type of the custom field. Can be "account", "issue", "contact", "task", "project", "meeting", "opportunity", or "feature_request". |
-| `--select-options` | `object[]` | No | The list options of the select custom field. This is only present for select and multiselect custom fields. |
-| `--slug` | `string` | No | The slug of the custom field. |
+| `--select-options` | `object[]` | No | The list of options for the select or multiselect custom field. Option slugs may contain only letters, numbers, and underscores. |
+| `--slug` | `string` | No | The slug of the custom field. May contain only lowercase letters, numbers, and underscores. Derived from the label when omitted. |
 | `--type` | `string` | Yes | The type of the custom field. Can be one of `text`, `number`, `boolean`, `date`, `datetime`, `user`, `url`, `select`, `multiselect`, or `web_research`. Number fields accept integers and fractional values, such as 7.4; decimal is not a separate field type. Web research is supported for accounts and for contacts when enabled for the organization. |
 
 #### `pylon custom-fields get`
@@ -978,7 +984,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 | Flag | Type | Required in body | Description |
 |------|------|------------------|-------------|
-| `--add-select-options` | `object[]` | No | Options to add without replacing existing options or changing existing labels and AI criteria. Cannot be combined with select_options. |
+| `--add-select-options` | `object[]` | No | Options to add without replacing existing options or changing existing labels and AI criteria. New slugs may contain only letters, numbers, and underscores. Cannot be combined with select_options. |
 | `--default-value` | `string` | No | The default value for single-valued custom fields. |
 | `--default-values` | `string[]` | No | The default values for multi-valued custom fields. |
 | `--description` | `string` | No | The description of the custom field. |
@@ -987,7 +993,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 | `--label` | `string` | No | The label of the custom field. |
 | `--option-descriptions` | `object` | No | AI selection criteria keyed by exact option slug. Omitted options are preserved; an empty string clears an option's criteria. |
 | `--requirement` | `object` | No |  |
-| `--select-options` | `object[]` | No | The complete list of options for a select or multiselect custom field. Options missing from the list are deleted and their stored values are cleared asynchronously. Prefer the dedicated select option endpoints, which can rename an option without losing stored values. |
+| `--select-options` | `object[]` | No | The complete list of options for a select or multiselect custom field. New slugs may contain only letters, numbers, and underscores. Options missing from the list are deleted and their stored values are cleared asynchronously. Prefer the dedicated select option endpoints, which can rename an option without losing stored values. |
 | `--slug` | `string` | No | The slug of the custom field. |
 | `--visible-by-default` | `boolean` | No | Whether the custom field shows on records in Pylon by default. When false, it shows only where a field visibility condition makes it visible. Omit to keep the current setting. |
 
@@ -1015,7 +1021,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 |------|------|------------------|-------------|
 | `--ai-description` | `string` | No | The AI description used to help AI-enabled fields select this option. |
 | `--label` | `string` | Yes | The display label of the option. |
-| `--slug` | `string` | Yes | The API slug stored as the option value. |
+| `--slug` | `string` | Yes | The API slug stored as the option value. May contain only letters, numbers, and underscores. |
 
 #### `pylon custom-fields select-options delete`
 
@@ -1051,7 +1057,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 |------|------|------------------|-------------|
 | `--ai-description` | `string` | No | A replacement AI description. Pass an empty string to clear it. |
 | `--label` | `string` | No | A replacement display label. |
-| `--slug` | `string` | No | A replacement API slug. Existing object values and persisted filters are migrated to this slug. |
+| `--slug` | `string` | No | A replacement API slug. New slugs may contain only letters, numbers, and underscores. Existing object values and persisted filters are migrated to this slug. |
 
 ---
 
@@ -2052,6 +2058,19 @@ Permanently deletes a message from an issue and its connected external system.
 | `--id` | `string` | Yes | The ID of the issue that the message belongs to. |
 | `--message-id` | `string` | Yes | The ID of the message to delete. |
 
+#### `pylon issues messages get`
+
+Returns a single message. When has_full_body is true, full_message_html contains the full original email, including quoted history and any answers typed inline inside it that message_html omits.
+
+**Rate limit:** 120 requests per minute
+
+`GET /issues/{id}/messages/{message_id}`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--id` | `string` | Yes | The ID of the issue that the message belongs to. |
+| `--message-id` | `string` | Yes | The top-level Pylon message ID, from the `id` field returned by GET /issues/{id}/messages. |
+
 #### `pylon issues messages list`
 
 Returns messages for the specified issue, including replies and internal notes, ordered from oldest to newest.
@@ -2069,7 +2088,7 @@ To post a reply, use the message's top-level id—not thread_id or email_info.me
 | `--id` | `string` | Yes | The ID of the issue to fetch messages for. |
 | `--cursor` | `string` | No | The cursor to use for pagination. |
 | `--limit` | `integer (int64)` | No | The number of messages to fetch. Must be greater than 0 and at most 1000. If omitted, all messages are returned for backward compatibility. |
-| `--public-only` | `boolean` | No | Return only customer-visible messages, excluding internal notes and hidden messages. Clears BCC recipients, email-open tracking, Slack metadata, internal thread IDs, and the author's internal user email. Defaults to false. This does not enforce a portal visitor's ticket access or portal identity settings; callers must authorize their customers separately. |
+| `--public-only` | `boolean` | No | Return only customer-visible messages, excluding internal notes and hidden messages. Clears BCC recipients, email-open tracking, Slack, Microsoft Teams, and Google Chat metadata, internal thread IDs, and the author's internal user email. Defaults to false. This does not enforce a portal visitor's ticket access or portal identity settings; callers must authorize their customers separately. |
 
 #### `pylon issues messages redact`
 
@@ -2116,6 +2135,49 @@ Top-level body-field flags are listed below. Required indicates a required prope
 | Flag | Type | Required in body | Description |
 |------|------|------------------|-------------|
 | `--body-html` | `string` | Yes | The new message body in HTML. Replaces the existing body. |
+
+---
+
+### `pylon issues messages reactions`
+
+#### `pylon issues messages reactions create`
+
+Adds an emoji reaction to a message as the API token's user. Works on internal notes and internal thread messages, and on messages from Slack, Discord, Telegram, Google Chat, and Microsoft Teams channels, where the reaction is also added in that channel.
+Adding a reaction the user has already added does nothing.
+Reactions on channel messages appear in the response's reactions once the channel confirms them, which can take a few seconds.
+Reacting to an internal note requires permission to send internal notes; reacting to any other message requires issue write access.
+
+**Rate limit:** 120 requests per minute
+
+`POST /issues/{id}/messages/{message_id}/reactions`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--id` | `string` | Yes | The ID or number of the issue that the message belongs to. |
+| `--message-id` | `string` | Yes | The ID of the message to react to. |
+
+Optional request body: supply `--json <JSON|->` or individual body-field flags.
+
+Top-level body-field flags are listed below. Required indicates a required property in the body, which can also be supplied through `--json`.
+
+| Flag | Type | Required in body | Description |
+|------|------|------------------|-------------|
+| `--name` | `string` | Yes | The emoji name without colons, as Slack names it, such as "eyes" or "white_check_mark". Slack workspace custom emoji names are accepted too. |
+
+#### `pylon issues messages reactions delete`
+
+Removes the API token's user's emoji reaction from a message, and from its channel for channel messages. Removing a reaction the user hasn't added does nothing.
+Removing a reaction needs the same permissions as adding it.
+
+**Rate limit:** 120 requests per minute
+
+`DELETE /issues/{id}/messages/{message_id}/reactions/{name}`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--id` | `string` | Yes | The ID or number of the issue that the message belongs to. |
+| `--message-id` | `string` | Yes | The ID of the message to remove the reaction from. |
+| `--name` | `string` | Yes | The emoji name without colons, such as "eyes". |
 
 ---
 
@@ -3648,10 +3710,13 @@ Filterable fields and their allowed operators:
 Field | Allowed operators |
 --- | --- |
 `email` | `equals`, `in`, `not_in` |
+`updated_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last` |
 
 ### Filter syntax and operators
 
 See [Search filters](https://docs.usepylon.com/pylon-docs/developer/api/conventions#search-filters) for filter structure and operator definitions. The table above lists the operators supported by each field.
+
+Use `updated_at` to filter on the user record's stored update timestamp. Timestamp values use RFC 3339 format, such as `2026-10-01T00:00:00Z`.
 
 **Rate limit:** 120 requests per minute
 
