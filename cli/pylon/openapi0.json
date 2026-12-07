@@ -91,6 +91,16 @@
         },
         "description": ""
       },
+      "CreateBroadcastDraftResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/CreateBroadcastDraftResponseBody"
+            }
+          }
+        },
+        "description": ""
+      },
       "CreateCallRecordingResponse": {
         "content": {
           "application/json": {
@@ -705,6 +715,16 @@
         },
         "description": ""
       },
+      "GetBroadcastResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GetBroadcastResponseBody"
+            }
+          }
+        },
+        "description": ""
+      },
       "GetCallRecordingResponse": {
         "content": {
           "application/json": {
@@ -830,6 +850,16 @@
           "application/json": {
             "schema": {
               "$ref": "#/components/schemas/GetIssueFollowersResponseBody"
+            }
+          }
+        },
+        "description": ""
+      },
+      "GetIssueMessageResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GetIssueMessageResponseBody"
             }
           }
         },
@@ -1393,6 +1423,16 @@
           "application/json": {
             "schema": {
               "$ref": "#/components/schemas/MergeIssuesResponseBody"
+            }
+          }
+        },
+        "description": ""
+      },
+      "MessageReactionResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/MessageReactionResponseBody"
             }
           }
         },
@@ -2553,6 +2593,21 @@
         "type": "object",
         "x-go-package": "pylon/api/apiserver/endpoints"
       },
+      "AddMessageReactionRequestBody": {
+        "properties": {
+          "name": {
+            "description": "The emoji name without colons, as Slack names it, such as \"eyes\" or \"white_check_mark\". Slack workspace custom emoji names are accepted too.",
+            "example": "eyes",
+            "type": "string",
+            "x-go-name": "Name"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "x-go-package": "pylon/api/apiserver/endpoints"
+      },
       "Article": {
         "properties": {
           "approval_info": {
@@ -2956,6 +3011,146 @@
         ],
         "type": "object",
         "x-go-package": "pylon/api/apiserver/endpoints"
+      },
+      "Broadcast": {
+        "description": "recurring/series steps, branching, enrollment rules, and dynamic audience rules are not exposed.",
+        "properties": {
+          "account_ids": {
+            "description": "Explicitly selected account IDs. Does not expand dynamic audiences or channel IDs.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "x-go-name": "AccountIDs"
+          },
+          "contact_ids": {
+            "description": "Explicitly selected contact IDs. Does not expand dynamic audiences.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "x-go-name": "ContactIDs"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string",
+            "x-go-name": "CreatedAt"
+          },
+          "delivery_method": {
+            "description": "Delivery channel, such as email, channel (Slack/Teams), or telegram.\nClients must tolerate additional delivery methods.",
+            "type": "string",
+            "x-go-name": "DeliveryMethod"
+          },
+          "id": {
+            "type": "string",
+            "x-go-name": "ID"
+          },
+          "left_out_accounts": {
+            "description": "Exclusion reasons for accounts the caller can read.",
+            "items": {
+              "$ref": "#/components/schemas/BroadcastLeftOutAccount"
+            },
+            "type": "array",
+            "x-go-name": "LeftOutAccounts"
+          },
+          "message_html": {
+            "description": "Parent message HTML. For recurring/series broadcasts this does not describe every step.",
+            "type": "string",
+            "x-go-name": "MessageHTML"
+          },
+          "name": {
+            "type": "string",
+            "x-go-name": "Name"
+          },
+          "next_kickoff_at": {
+            "description": "Next campaign kickoff, when set. Does not describe the recurrence rules.",
+            "format": "date-time",
+            "type": "string",
+            "x-go-name": "NextKickoffAt"
+          },
+          "owner_id": {
+            "type": "string",
+            "x-go-name": "OwnerID"
+          },
+          "scheduled_for": {
+            "description": "Scheduled time for a one-off broadcast, when set.",
+            "format": "date-time",
+            "type": "string",
+            "x-go-name": "ScheduledFor"
+          },
+          "send_method": {
+            "description": "Campaign kind: send_once, recurring, or series. Clients must tolerate additional kinds.",
+            "type": "string",
+            "x-go-name": "SendMethod"
+          },
+          "sender_email_app_id": {
+            "type": "string",
+            "x-go-name": "SenderEmailAppID"
+          },
+          "sent_at": {
+            "format": "date-time",
+            "type": "string",
+            "x-go-name": "SentAt"
+          },
+          "state": {
+            "description": "Current lifecycle state, such as draft, scheduled, pending, sent, error, active, or paused.\nClients must tolerate additional states.",
+            "type": "string",
+            "x-go-name": "State"
+          },
+          "subject": {
+            "type": "string",
+            "x-go-name": "Subject"
+          },
+          "updated_at": {
+            "description": "Last modification time; not a concurrency token.",
+            "format": "date-time",
+            "type": "string",
+            "x-go-name": "UpdatedAt"
+          },
+          "url": {
+            "description": "Editor link for an unscheduled draft; detail link otherwise.",
+            "type": "string",
+            "x-go-name": "URL"
+          }
+        },
+        "required": [
+          "account_ids",
+          "contact_ids",
+          "created_at",
+          "delivery_method",
+          "id",
+          "message_html",
+          "name",
+          "owner_id",
+          "send_method",
+          "state",
+          "updated_at",
+          "url"
+        ],
+        "title": "Broadcast summary across lifecycle states. This is not a complete campaign definition:",
+        "type": "object",
+        "x-go-package": "pylon/api/apiserver/apitypes/broadcastapi"
+      },
+      "BroadcastLeftOutAccount": {
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "x-go-name": "AccountID"
+          },
+          "reason": {
+            "maxLength": 300,
+            "minLength": 1,
+            "type": "string",
+            "x-go-name": "Reason"
+          }
+        },
+        "required": [
+          "account_id",
+          "reason"
+        ],
+        "type": "object",
+        "x-go-name": "LeftOutAccount",
+        "x-go-package": "pylon/api/apiserver/apitypes/broadcastapi"
       },
       "BulkIssueResult": {
         "properties": {
@@ -3383,6 +3578,12 @@
             "description": "The primary phone number of the contact, if it exists.",
             "type": "string",
             "x-go-name": "PrimaryPhoneNumber"
+          },
+          "updated_at": {
+            "description": "The time the contact was last updated. Omitted for Patchwork requests.",
+            "format": "date-time",
+            "type": "string",
+            "x-go-name": "UpdatedAt"
           }
         },
         "required": [
@@ -3803,6 +4004,176 @@
         "type": "object",
         "x-go-package": "pylon/api/apiserver/endpoints"
       },
+      "CreateBroadcastDraftInput": {
+        "properties": {
+          "account_ids": {
+            "description": "Required for channel delivery: 1–1000 account IDs. Omit for email.",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 1000,
+            "type": "array",
+            "x-go-name": "AccountIDs"
+          },
+          "contact_ids": {
+            "description": "Required for email delivery: 1–1000 contact IDs. Omit for channel.",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 1000,
+            "type": "array",
+            "x-go-name": "ContactIDs"
+          },
+          "delivery_method": {
+            "description": "Delivery channel. Channel delivery uses connected Slack or Teams channels.",
+            "enum": [
+              "email",
+              "channel"
+            ],
+            "type": "string",
+            "x-go-name": "DeliveryMethod"
+          },
+          "idempotency_key": {
+            "description": "Stable retry key scoped to the organization and authenticated caller, at most 128 bytes.\nReuse the original details and key to return the existing broadcast without overwriting edits.",
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string",
+            "x-go-name": "IdempotencyKey"
+          },
+          "left_out_accounts": {
+            "description": "Optional accounts excluded from a channel audience, with reasons for the reviewer.",
+            "items": {
+              "$ref": "#/components/schemas/BroadcastLeftOutAccount"
+            },
+            "maxItems": 1000,
+            "type": "array",
+            "x-go-name": "LeftOutAccounts"
+          },
+          "message_html": {
+            "description": "Finished message body as HTML.",
+            "minLength": 1,
+            "type": "string",
+            "x-go-name": "MessageHTML"
+          },
+          "name": {
+            "description": "Internal broadcast name.",
+            "maxLength": 191,
+            "minLength": 1,
+            "type": "string",
+            "x-go-name": "Name"
+          },
+          "owner_id": {
+            "description": "Enabled teammate who owns the draft. Defaults to the authenticated teammate.\nRequired for an API token that is not linked to a teammate.",
+            "type": "string",
+            "x-go-name": "OwnerID"
+          },
+          "send_method": {
+            "default": "send_once",
+            "description": "Campaign kind, independent of lifecycle state. Omission always means send_once.\nOnly send_once is currently supported for creation. Creation always saves a draft.",
+            "enum": [
+              "send_once"
+            ],
+            "type": "string",
+            "x-go-name": "SendMethod"
+          },
+          "sender_email_app_id": {
+            "description": "Optional email support inbox. If omitted, select an inbox in the editor before sending.",
+            "type": "string",
+            "x-go-name": "SenderEmailAppID"
+          },
+          "subject": {
+            "description": "Required for email; omit for channel broadcasts.",
+            "type": "string",
+            "x-go-name": "Subject"
+          }
+        },
+        "required": [
+          "idempotency_key",
+          "name",
+          "delivery_method",
+          "message_html"
+        ],
+        "type": "object",
+        "x-go-name": "CreateDraftInput",
+        "x-go-package": "pylon/api/apiserver/apitypes/broadcastapi"
+      },
+      "CreateBroadcastDraftResponseBody": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/CreateBroadcastDraftResult"
+          },
+          "request_id": {
+            "description": "The request ID for tracking.",
+            "type": "string",
+            "x-go-name": "RequestID"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "type": "object",
+        "x-go-package": "pylon/api/apiserver/endpoints"
+      },
+      "CreateBroadcastDraftResult": {
+        "properties": {
+          "audience_count": {
+            "description": "Number of selected account or contact IDs, not a delivery count.",
+            "format": "int64",
+            "type": "integer",
+            "x-go-name": "AudienceCount"
+          },
+          "delivery_method": {
+            "type": "string",
+            "x-go-name": "DeliveryMethod"
+          },
+          "id": {
+            "type": "string",
+            "x-go-name": "ID"
+          },
+          "owner_id": {
+            "type": "string",
+            "x-go-name": "OwnerID"
+          },
+          "reused": {
+            "description": "True when the original broadcast was returned. No edits or sends occurred.",
+            "type": "boolean",
+            "x-go-name": "Reused"
+          },
+          "send_method": {
+            "description": "Current campaign kind, including changes made in the editor since creation.",
+            "type": "string",
+            "x-go-name": "SendMethod"
+          },
+          "state": {
+            "description": "Current lifecycle state. Clients must tolerate additional states.",
+            "type": "string",
+            "x-go-name": "State"
+          },
+          "url": {
+            "description": "Editor link for a draft, or detail link if the original broadcast has progressed.",
+            "type": "string",
+            "x-go-name": "URL"
+          },
+          "warning": {
+            "type": "string",
+            "x-go-name": "Warning"
+          }
+        },
+        "required": [
+          "audience_count",
+          "delivery_method",
+          "id",
+          "owner_id",
+          "reused",
+          "send_method",
+          "state",
+          "url"
+        ],
+        "type": "object",
+        "x-go-name": "CreateDraftResult",
+        "x-go-package": "pylon/api/apiserver/apitypes/broadcastapi"
+      },
       "CreateCallRecordingMessageRequest": {
         "properties": {
           "message_at_ms": {
@@ -4135,7 +4506,7 @@
             "x-go-name": "ObjectType"
           },
           "select_options": {
-            "description": "The list options of the select custom field. This is only present for select and multiselect custom fields.",
+            "description": "The list of options for the select or multiselect custom field. Option slugs may contain only letters, numbers, and underscores.",
             "items": {
               "$ref": "#/components/schemas/CustomFieldDefinitionSelectOption"
             },
@@ -4143,7 +4514,7 @@
             "x-go-name": "SelectOptions"
           },
           "slug": {
-            "description": "The slug of the custom field.",
+            "description": "The slug of the custom field. May contain only lowercase letters, numbers, and underscores. Derived from the label when omitted.",
             "type": "string",
             "x-go-name": "Slug"
           },
@@ -4193,7 +4564,7 @@
             "x-go-name": "Label"
           },
           "slug": {
-            "description": "The API slug stored as the option value.",
+            "description": "The API slug stored as the option value. May contain only letters, numbers, and underscores.",
             "type": "string",
             "x-go-name": "Slug"
           }
@@ -7394,6 +7765,24 @@
         "type": "object",
         "x-go-package": "pylon/api/apiserver/endpoints"
       },
+      "GetBroadcastResponseBody": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Broadcast"
+          },
+          "request_id": {
+            "description": "The request ID for tracking.",
+            "type": "string",
+            "x-go-name": "RequestID"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "type": "object",
+        "x-go-package": "pylon/api/apiserver/endpoints"
+      },
       "GetCallRecordingResponseBody": {
         "properties": {
           "data": {
@@ -7660,6 +8049,24 @@
             },
             "type": "array",
             "x-go-name": "Data"
+          },
+          "request_id": {
+            "description": "The request ID for tracking.",
+            "type": "string",
+            "x-go-name": "RequestID"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "type": "object",
+        "x-go-package": "pylon/api/apiserver/endpoints"
+      },
+      "GetIssueMessageResponseBody": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/MessageWithFullBody"
           },
           "request_id": {
             "description": "The request ID for tracking.",
@@ -8452,6 +8859,31 @@
         ],
         "type": "object",
         "x-go-package": "pylon/api/apiserver/endpoints"
+      },
+      "GoogleChatInfo": {
+        "properties": {
+          "message_id": {
+            "description": "The Google Chat resource name of the message, such as spaces/AAAA/messages/BBBB.",
+            "type": "string",
+            "x-go-name": "MessageID"
+          },
+          "space_id": {
+            "description": "The Google Chat resource name of the space the message was posted in, such as spaces/AAAA.",
+            "type": "string",
+            "x-go-name": "SpaceID"
+          },
+          "thread_id": {
+            "description": "The Google Chat resource name of the message's thread, such as spaces/AAAA/threads/CCCC. Omitted when the message has no thread.",
+            "type": "string",
+            "x-go-name": "ThreadID"
+          }
+        },
+        "required": [
+          "message_id",
+          "space_id"
+        ],
+        "type": "object",
+        "x-go-package": "pylon/api/apiserver/apitypes"
       },
       "ImportContactRequestBody": {
         "properties": {
@@ -9281,6 +9713,9 @@
           "follow_up": {
             "$ref": "#/components/schemas/SLATimes"
           },
+          "google_chat": {
+            "$ref": "#/components/schemas/GoogleChatInfo"
+          },
           "id": {
             "description": "The ID of the issue.",
             "type": "string",
@@ -9302,6 +9737,9 @@
             "description": "The link to the issue in Pylon.",
             "type": "string",
             "x-go-name": "Link"
+          },
+          "microsoft_teams": {
+            "$ref": "#/components/schemas/MicrosoftTeamsInfo"
           },
           "next_reply": {
             "$ref": "#/components/schemas/SLATimes"
@@ -10407,6 +10845,14 @@
             "type": "array",
             "x-go-name": "FileURLs"
           },
+          "google_chat_info": {
+            "$ref": "#/components/schemas/GoogleChatInfo"
+          },
+          "has_full_body": {
+            "description": "Whether the full original email has visible text that message_html omits, such as quoted history or answers typed inline inside it. Fetch the full email with GET /issues/{id}/messages/{message_id}. Always false for messages that are not emails. Some older emails read false here; the single-message endpoint checks them directly.",
+            "type": "boolean",
+            "x-go-name": "HasFullBody"
+          },
           "id": {
             "description": "The top-level Pylon message ID. Use this value as message_id when replying or when targeting an internal note's thread.",
             "type": "string",
@@ -10418,9 +10864,12 @@
             "x-go-name": "IsPrivate"
           },
           "message_html": {
-            "description": "The HTML body of the message.",
+            "description": "The HTML body of the message. For emails, this is the newest reply only; quoted history below it is removed.",
             "type": "string",
             "x-go-name": "MessageHTML"
+          },
+          "microsoft_teams_info": {
+            "$ref": "#/components/schemas/MicrosoftTeamsInfo"
           },
           "reactions": {
             "description": "The emoji reactions currently on the message, grouped by emoji.",
@@ -10453,6 +10902,7 @@
         },
         "required": [
           "author_unverified",
+          "has_full_body",
           "id",
           "is_private",
           "message_html",
@@ -10502,6 +10952,152 @@
         "required": [
           "count",
           "name"
+        ],
+        "type": "object",
+        "x-go-package": "pylon/api/apiserver/apitypes"
+      },
+      "MessageReactionResponseBody": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Message"
+          },
+          "request_id": {
+            "description": "The request ID for tracking.",
+            "type": "string",
+            "x-go-name": "RequestID"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "type": "object",
+        "x-go-package": "pylon/api/apiserver/endpoints"
+      },
+      "MessageWithFullBody": {
+        "properties": {
+          "author": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MessageAuthor"
+              }
+            ],
+            "nullable": true
+          },
+          "author_unverified": {
+            "description": "Whether this message's author identity has NOT been verified. True for public form submissions, unverified chat widget visitors, and emails that failed sender authentication. For emails, read email_info.sender_authentication_status to tell an authentication failure apart from the other cases.",
+            "type": "boolean",
+            "x-go-name": "AuthorUnverified"
+          },
+          "email_info": {
+            "$ref": "#/components/schemas/EmailMessageInfo"
+          },
+          "file_urls": {
+            "description": "The URLs of the files in the message, if any. Signed download URLs. Fetch with a plain GET, no Authorization header.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "x-go-name": "FileURLs"
+          },
+          "full_message_html": {
+            "description": "The full original email HTML as received, including the quoted history that message_html omits. Present only when has_full_body is true. This HTML is not sanitized.",
+            "type": "string",
+            "x-go-name": "FullMessageHTML"
+          },
+          "google_chat_info": {
+            "$ref": "#/components/schemas/GoogleChatInfo"
+          },
+          "has_full_body": {
+            "description": "Whether the full original email has visible text that message_html omits, such as quoted history or answers typed inline inside it. Fetch the full email with GET /issues/{id}/messages/{message_id}. Always false for messages that are not emails. Some older emails read false here; the single-message endpoint checks them directly.",
+            "type": "boolean",
+            "x-go-name": "HasFullBody"
+          },
+          "id": {
+            "description": "The top-level Pylon message ID. Use this value as message_id when replying or when targeting an internal note's thread.",
+            "type": "string",
+            "x-go-name": "ID"
+          },
+          "is_private": {
+            "description": "Whether the message is an internal note. If true, the message is not visible to the requester; if false, it is customer-visible.",
+            "type": "boolean",
+            "x-go-name": "IsPrivate"
+          },
+          "message_html": {
+            "description": "The HTML body of the message. For emails, this is the newest reply only; quoted history below it is removed.",
+            "type": "string",
+            "x-go-name": "MessageHTML"
+          },
+          "microsoft_teams_info": {
+            "$ref": "#/components/schemas/MicrosoftTeamsInfo"
+          },
+          "reactions": {
+            "description": "The emoji reactions currently on the message, grouped by emoji.",
+            "items": {
+              "$ref": "#/components/schemas/MessageReaction"
+            },
+            "nullable": true,
+            "type": "array",
+            "x-go-name": "Reactions"
+          },
+          "slack_info": {
+            "$ref": "#/components/schemas/SlackMessageInfo"
+          },
+          "source": {
+            "description": "The source of the message.",
+            "type": "string",
+            "x-go-name": "Source"
+          },
+          "thread_id": {
+            "description": "The Pylon internal thread ID. This is set only for internal notes and can be passed as thread_id when creating an internal note.",
+            "type": "string",
+            "x-go-name": "ThreadID"
+          },
+          "timestamp": {
+            "description": "The time at which the message was created.",
+            "format": "date-time",
+            "type": "string",
+            "x-go-name": "Timestamp"
+          }
+        },
+        "required": [
+          "author_unverified",
+          "has_full_body",
+          "id",
+          "is_private",
+          "message_html",
+          "source",
+          "timestamp"
+        ],
+        "type": "object",
+        "x-go-package": "pylon/api/apiserver/apitypes"
+      },
+      "MicrosoftTeamsInfo": {
+        "properties": {
+          "channel_id": {
+            "description": "The ID of the Microsoft Teams channel or group chat the message was posted in.",
+            "type": "string",
+            "x-go-name": "ChannelID"
+          },
+          "message_id": {
+            "description": "The Microsoft Teams message ID.",
+            "type": "string",
+            "x-go-name": "MessageID"
+          },
+          "permalink": {
+            "description": "A link that opens the message in Microsoft Teams. Omitted when unknown.",
+            "type": "string",
+            "x-go-name": "Permalink"
+          },
+          "team_id": {
+            "description": "The Microsoft Teams team ID. Set only for messages posted in a team channel.",
+            "type": "string",
+            "x-go-name": "TeamID"
+          }
+        },
+        "required": [
+          "channel_id",
+          "message_id"
         ],
         "type": "object",
         "x-go-package": "pylon/api/apiserver/apitypes"
@@ -11396,7 +11992,7 @@
             "x-go-name": "Limit"
           },
           "query": {
-            "description": "A search query string for semantic and keyword matching. Pagination covers the ranked search results when a query is provided. Omit the query to list all feature requests matching the filters.",
+            "description": "A search query string for keyword matching. Pagination covers the ranked search results when a query is provided. Omit the query to list all feature requests matching the filters.",
             "type": "string",
             "x-go-name": "Query"
           },
@@ -12854,6 +13450,11 @@
             "type": "string",
             "x-go-name": "Name"
           },
+          "portal_domain_id": {
+            "description": "The preferred portal domain ID, if configured.",
+            "type": "string",
+            "x-go-name": "PortalDomainID"
+          },
           "slug": {
             "description": "The slug of the ticket form.",
             "type": "string",
@@ -13690,7 +14291,7 @@
       "UpdateCustomFieldRequestBody": {
         "properties": {
           "add_select_options": {
-            "description": "Options to add without replacing existing options or changing existing labels and AI criteria. Cannot be combined with select_options.",
+            "description": "Options to add without replacing existing options or changing existing labels and AI criteria. New slugs may contain only letters, numbers, and underscores. Cannot be combined with select_options.",
             "items": {
               "$ref": "#/components/schemas/CustomFieldDefinitionSelectOption"
             },
@@ -13742,7 +14343,7 @@
             "$ref": "#/components/schemas/UpdateCustomFieldRequirement"
           },
           "select_options": {
-            "description": "The complete list of options for a select or multiselect custom field. Options missing from the list are deleted and their stored values are cleared asynchronously. Prefer the dedicated select option endpoints, which can rename an option without losing stored values.",
+            "description": "The complete list of options for a select or multiselect custom field. New slugs may contain only letters, numbers, and underscores. Options missing from the list are deleted and their stored values are cleared asynchronously. Prefer the dedicated select option endpoints, which can rename an option without losing stored values.",
             "items": {
               "$ref": "#/components/schemas/CustomFieldDefinitionSelectOption"
             },
@@ -13822,7 +14423,7 @@
             "x-go-name": "Label"
           },
           "slug": {
-            "description": "A replacement API slug. Existing object values and persisted filters are migrated to this slug.",
+            "description": "A replacement API slug. New slugs may contain only letters, numbers, and underscores. Existing object values and persisted filters are migrated to this slug.",
             "type": "string",
             "x-go-name": "Slug"
           }
@@ -14838,6 +15439,12 @@
             "example": "active",
             "type": "string",
             "x-go-name": "Status"
+          },
+          "updated_at": {
+            "description": "The latest update timestamp stored on the user record. Changes confined to role assignments or routing skills can leave this value unchanged.",
+            "format": "date-time",
+            "type": "string",
+            "x-go-name": "UpdatedAt"
           }
         },
         "required": [
@@ -14847,7 +15454,8 @@
           "is_deactivated",
           "name",
           "role_id",
-          "status"
+          "status",
+          "updated_at"
         ],
         "type": "object",
         "x-go-package": "pylon/api/apiserver/apitypes"
@@ -14879,13 +15487,20 @@
             "description": "The slug of the role.",
             "type": "string",
             "x-go-name": "Slug"
+          },
+          "updated_at": {
+            "description": "When the role last changed, in RFC 3339 format. Pass it as expected_updated_at when updating the role.",
+            "format": "date-time",
+            "type": "string",
+            "x-go-name": "UpdatedAt"
           }
         },
         "required": [
           "id",
           "name",
           "permissions",
-          "slug"
+          "slug",
+          "updated_at"
         ],
         "type": "object",
         "x-go-package": "pylon/api/apiserver/apitypes"
@@ -15531,7 +16146,7 @@
     },
     "/accounts/search": {
       "post": {
-        "description": "Optionally pass `search_text` for fuzzy matching. Results are intersected with any provided filter.\n\nFilterable fields and their allowed operators:\n\nField | Allowed operators |\n--- | --- |\n`account_id` | `equals`, `in`, `not_in`, `does_not_contain`, `is_set`, `is_unset` |\n`created_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last` |\n`domains` | `equals`, `contains`, `does_not_contain`, `in`, `not_in`, `string_contains`, `string_does_not_contain` |\n`external_channel_ids` | `equals`, `contains`, `does_not_contain`, `in`, `not_in` |\n`external_channel_type` | `equals`, `in`, `not_in`, `does_not_contain`, `is_set`, `is_unset` |\n`external_ids` | `equals`, `in`, `not_in`, `does_not_contain`, `is_set`, `is_unset` |\n`internal_channel_ids` | `equals`, `contains`, `does_not_contain`, `in`, `not_in` |\n`internal_slack_channel_id` | `equals`, `in`, `not_in`, `does_not_contain`, `string_contains`, `string_does_not_contain` |\n`internal_slack_channel_name` | `equals`, `in`, `not_in`, `does_not_contain`, `string_contains`, `string_does_not_contain` |\n`issue_count_last_90_days` | `equals` |\n`last_broadcast_sent_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last` |\n`last_customer_activity_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last` |\n`last_vendor_activity_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last` |\n`name` | `equals`, `in`, `not_in`, `string_contains`, `contains`, `does_not_contain` |\n`number_of_users_in_channel` | `equals` |\n`owner_id` | `equals`, `in`, `not_in`, `is_set`, `is_unset`, `belongs_to`, `not_belongs_to`, `does_not_contain` |\n`parent_account_id` | `equals`, `in`, `not_in`, `does_not_contain`, `is_set`, `is_unset` |\n`partner_account_id` | `equals`, `in`, `not_in`, `does_not_contain`, `is_set`, `is_unset` |\n`primary_channel_id` | `equals`, `in`, `not_in`, `does_not_contain` |\n`primary_domain` | `equals`, `contains`, `does_not_contain`, `in`, `not_in`, `string_contains`, `string_does_not_contain`, `is_set`, `is_unset` |\n`slack_channel_id` | `equals`, `in`, `not_in`, `does_not_contain`, `string_contains`, `string_does_not_contain` |\n`slack_channel_name` | `equals`, `in`, `not_in`, `does_not_contain`, `string_contains`, `string_does_not_contain` |\n`source` | `equals`, `in`, `not_in`, `does_not_contain` |\n`state` | `equals`, `in`, `not_in`, `does_not_contain` |\n`tags` | `equals`, `contains`, `does_not_contain`, `in`, `not_in` |\n`type` | `equals`, `in`, `not_in`, `does_not_contain` |\n\n### Filter syntax and operators\n\nSee [Search filters](https://docs.usepylon.com/pylon-docs/developer/api/conventions#search-filters) for filter structure and operator definitions. The table above lists the operators supported by each field.\n\n### Filter values\n\nTimestamp values use RFC 3339 format, such as `2026-10-01T00:00:00Z`.\n\nField | Values and behavior |\n--- | --- |\n`state` | `enabled` or `disabled`. |\n`name` | `contains` is an alias for `string_contains`. |\n`account_id` | `id` is also accepted as a field name. |\n`tags` | A tag name or ID. |\n\n### Custom fields\n\nSet `field` to the custom field's slug. If a custom field has the same slug as a built-in field, the custom field is matched instead, except for these fields:\n\n- `account_id`\n- `domains`\n- `tags`\n- `name`\n- `external_ids`\n- `owner_id`\n\n**Rate limit:** 120 requests per minute",
+        "description": "Optionally pass `search_text` for fuzzy matching. Results are intersected with any provided filter.\n\nFilterable fields and their allowed operators:\n\nField | Allowed operators |\n--- | --- |\n`account_id` | `equals`, `in`, `not_in`, `does_not_contain`, `is_set`, `is_unset` |\n`created_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last` |\n`domains` | `equals`, `contains`, `does_not_contain`, `in`, `not_in`, `string_contains`, `string_does_not_contain` |\n`external_channel_ids` | `equals`, `contains`, `does_not_contain`, `in`, `not_in` |\n`external_channel_type` | `equals`, `in`, `not_in`, `does_not_contain`, `is_set`, `is_unset` |\n`external_ids` | `equals`, `in`, `not_in`, `does_not_contain`, `is_set`, `is_unset` |\n`internal_channel_ids` | `equals`, `contains`, `does_not_contain`, `in`, `not_in` |\n`internal_slack_channel_id` | `equals`, `in`, `not_in`, `does_not_contain`, `string_contains`, `string_does_not_contain` |\n`internal_slack_channel_name` | `equals`, `in`, `not_in`, `does_not_contain`, `string_contains`, `string_does_not_contain` |\n`issue_count_last_90_days` | `equals` |\n`last_broadcast_sent_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last` |\n`last_customer_activity_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last` |\n`last_vendor_activity_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last` |\n`name` | `equals`, `in`, `not_in`, `string_contains`, `contains`, `does_not_contain` |\n`number_of_users_in_channel` | `equals` |\n`owner_id` | `equals`, `in`, `not_in`, `is_set`, `is_unset`, `belongs_to`, `not_belongs_to`, `does_not_contain` |\n`parent_account_id` | `equals`, `in`, `not_in`, `does_not_contain`, `is_set`, `is_unset` |\n`partner_account_id` | `equals`, `in`, `not_in`, `does_not_contain`, `is_set`, `is_unset` |\n`primary_channel_id` | `equals`, `in`, `not_in`, `does_not_contain` |\n`primary_domain` | `equals`, `contains`, `does_not_contain`, `in`, `not_in`, `string_contains`, `string_does_not_contain`, `is_set`, `is_unset` |\n`slack_channel_id` | `equals`, `in`, `not_in`, `does_not_contain`, `string_contains`, `string_does_not_contain` |\n`slack_channel_name` | `equals`, `in`, `not_in`, `does_not_contain`, `string_contains`, `string_does_not_contain` |\n`source` | `equals`, `in`, `not_in`, `does_not_contain` |\n`state` | `equals`, `in`, `not_in`, `does_not_contain` |\n`tags` | `equals`, `contains`, `does_not_contain`, `in`, `not_in` |\n`type` | `equals`, `in`, `not_in`, `does_not_contain` |\n`updated_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last` |\n\n### Filter syntax and operators\n\nSee [Search filters](https://docs.usepylon.com/pylon-docs/developer/api/conventions#search-filters) for filter structure and operator definitions. The table above lists the operators supported by each field.\n\n### Filter values\n\nTimestamp values use RFC 3339 format, such as `2026-10-01T00:00:00Z`.\n\nField | Values and behavior |\n--- | --- |\n`state` | `enabled` or `disabled`. |\n`name` | `contains` is an alias for `string_contains`. |\n`account_id` | `id` is also accepted as a field name. |\n`tags` | A tag name or ID. |\n`updated_at` | The account record's stored update timestamp. |\n\n### Custom fields\n\nSet `field` to the custom field's slug. If a custom field has the same slug as a built-in field, the custom field is matched instead, except for these fields:\n\n- `account_id`\n- `domains`\n- `tags`\n- `name`\n- `external_ids`\n- `owner_id`\n\n**Rate limit:** 120 requests per minute",
         "operationId": "SearchAccounts",
         "requestBody": {
           "content": {
@@ -16956,6 +17571,107 @@
         "x-fern-sdk-method-name": "search"
       }
     },
+    "/broadcasts": {
+      "post": {
+        "description": "Saves a one-off email or channel broadcast for a teammate to review and send in Pylon. This endpoint never schedules, sends, or posts previews. Recipient selection uses explicit contact or account IDs; filters and saved audiences are not supported.\n\n**Rate limit:** 30 requests per minute",
+        "operationId": "CreateBroadcastDraft",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateBroadcastDraftInput"
+              }
+            }
+          },
+          "x-originalParamName": "Body"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/CreateBroadcastDraftResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestApiResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedApiResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenApiResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorApiResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequestsApiResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerErrorApiResponse"
+          }
+        },
+        "summary": "Create a broadcast draft",
+        "tags": [
+          "broadcasts"
+        ],
+        "x-fern-request-name": "BroadcastsCreateRequest",
+        "x-fern-retries": {
+          "disabled": true
+        },
+        "x-fern-sdk-group-name": [
+          "broadcasts"
+        ],
+        "x-fern-sdk-method-name": "create"
+      }
+    },
+    "/broadcasts/{id}": {
+      "get": {
+        "description": "Returns a broadcast summary in any lifecycle state. Recurring/series steps, branching, enrollment rules, and dynamic audience rules are not exposed. Explicit recipient IDs and the parent message are not a complete campaign definition. This endpoint never modifies or sends a broadcast.\n\n**Rate limit:** 300 requests per minute",
+        "operationId": "GetBroadcast",
+        "parameters": [
+          {
+            "description": "The broadcast ID.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-go-name": "ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/GetBroadcastResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestApiResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedApiResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenApiResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorApiResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequestsApiResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerErrorApiResponse"
+          }
+        },
+        "summary": "Get a broadcast",
+        "tags": [
+          "broadcasts"
+        ],
+        "x-fern-request-name": "BroadcastsGetRequest",
+        "x-fern-sdk-group-name": [
+          "broadcasts"
+        ],
+        "x-fern-sdk-method-name": "get"
+      }
+    },
     "/call-recordings": {
       "post": {
         "description": "Creates a call recording from your own call recorder. Set app_type to `custom_call_recorder`; the Custom Call Recorder integration must be enabled for your organization, or the request returns 400. start_time, end_time, and at least one call_recording_messages entry are required. Every speaker_email must appear in participant_emails or match primary_user_email. The recording is linked to account_id if provided, otherwise to an account matched from the participant emails. Reusing a recording_id returns the existing recording unchanged.\n\n**Rate limit:** 30 requests per minute",
@@ -17382,7 +18098,7 @@
     },
     "/contacts/search": {
       "post": {
-        "description": "Filterable fields and their allowed operators:\n\nField | Allowed operators |\n--- | --- |\n`id` | `equals`, `in`, `not_in` |\n`email` | `equals`, `in`, `not_in`, `string_contains`, `string_does_not_contain` |\n`name` | `equals`, `in`, `not_in`, `string_contains`, `string_does_not_contain` |\n`account_id` | `equals`, `in`, `not_in` |\n\n### Filter syntax and operators\n\nSee [Search filters](https://docs.usepylon.com/pylon-docs/developer/api/conventions#search-filters) for filter structure and operator definitions. The table above lists the operators supported by each field.\n\n### Custom fields\n\nSet `field` to the custom field's slug.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Filterable fields and their allowed operators:\n\nField | Allowed operators |\n--- | --- |\n`id` | `equals`, `in`, `not_in` |\n`email` | `equals`, `in`, `not_in`, `string_contains`, `string_does_not_contain` |\n`name` | `equals`, `in`, `not_in`, `string_contains`, `string_does_not_contain` |\n`account_id` | `equals`, `in`, `not_in` |\n`updated_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last` |\n\n### Filter syntax and operators\n\nSee [Search filters](https://docs.usepylon.com/pylon-docs/developer/api/conventions#search-filters) for filter structure and operator definitions. The table above lists the operators supported by each field.\n\nUse `updated_at` to filter on the contact record's stored update timestamp. Timestamp values use RFC 3339 format, such as `2026-10-01T00:00:00Z`.\n\n### Custom fields\n\nSet `field` to the custom field's slug. A custom field with the slug `updated_at` takes precedence over the built-in field.\n\n**Rate limit:** 120 requests per minute",
         "operationId": "SearchContacts",
         "requestBody": {
           "content": {
@@ -18709,7 +19425,7 @@
     },
     "/feature-requests/search": {
       "post": {
-        "description": "Returns feature requests matching the given criteria. Supports semantic search, status filtering, and pagination.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Returns feature requests matching the given criteria. Supports keyword search, status filtering, and pagination.\n\n**Rate limit:** 120 requests per minute",
         "operationId": "SearchFeatureRequests",
         "requestBody": {
           "content": {
@@ -20305,7 +21021,7 @@
             "x-go-name": "Limit"
           },
           {
-            "description": "Return only customer-visible messages, excluding internal notes and hidden messages. Clears BCC recipients, email-open tracking, Slack metadata, internal thread IDs, and the author's internal user email. Defaults to false. This does not enforce a portal visitor's ticket access or portal identity settings; callers must authorize their customers separately.",
+            "description": "Return only customer-visible messages, excluding internal notes and hidden messages. Clears BCC recipients, email-open tracking, Slack, Microsoft Teams, and Google Chat metadata, internal thread IDs, and the author's internal user email. Defaults to false. This does not enforce a portal visitor's ticket access or portal identity settings; callers must authorize their customers separately.",
             "in": "query",
             "name": "public_only",
             "schema": {
@@ -20415,6 +21131,66 @@
         ],
         "x-fern-sdk-method-name": "delete"
       },
+      "get": {
+        "description": "Returns a single message. When has_full_body is true, full_message_html contains the full original email, including quoted history and any answers typed inline inside it that message_html omits.\n\n**Rate limit:** 120 requests per minute",
+        "operationId": "GetIssueMessage",
+        "parameters": [
+          {
+            "description": "The ID of the issue that the message belongs to.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-fern-parameter-name": "issue_id",
+            "x-go-name": "ID"
+          },
+          {
+            "description": "The top-level Pylon message ID, from the `id` field returned by GET /issues/{id}/messages.",
+            "in": "path",
+            "name": "message_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-go-name": "MessageID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/GetIssueMessageResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestApiResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedApiResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenApiResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorApiResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequestsApiResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerErrorApiResponse"
+          }
+        },
+        "summary": "Get a message on an issue",
+        "tags": [
+          "messages"
+        ],
+        "x-fern-request-name": "IssuesMessagesGetRequest",
+        "x-fern-sdk-group-name": [
+          "issues",
+          "messages"
+        ],
+        "x-fern-sdk-method-name": "get"
+      },
       "patch": {
         "description": "Replaces the body of a message and syncs the edit to its connected channel (Slack, Microsoft Teams, Discord, Google Chat, Telegram, or the chat widget).\nOnly messages authored by the API token's user can be edited. Emails, customer messages, and redacted messages cannot be edited.\nCallers without issue write access can edit only their own internal notes.\n\n**Rate limit:** 30 requests per minute",
         "operationId": "UpdateMessage",
@@ -20484,6 +21260,155 @@
           "messages"
         ],
         "x-fern-sdk-method-name": "update"
+      }
+    },
+    "/issues/{id}/messages/{message_id}/reactions": {
+      "post": {
+        "description": "Adds an emoji reaction to a message as the API token's user. Works on internal notes and internal thread messages, and on messages from Slack, Discord, Telegram, Google Chat, and Microsoft Teams channels, where the reaction is also added in that channel.\nAdding a reaction the user has already added does nothing.\nReactions on channel messages appear in the response's reactions once the channel confirms them, which can take a few seconds.\nReacting to an internal note requires permission to send internal notes; reacting to any other message requires issue write access.\n\n**Rate limit:** 120 requests per minute",
+        "operationId": "AddMessageReaction",
+        "parameters": [
+          {
+            "description": "The ID or number of the issue that the message belongs to.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-fern-parameter-name": "issue_id",
+            "x-go-name": "ID"
+          },
+          {
+            "description": "The ID of the message to react to.",
+            "in": "path",
+            "name": "message_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-go-name": "MessageID"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddMessageReactionRequestBody"
+              }
+            }
+          },
+          "x-originalParamName": "Body"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/MessageReactionResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestApiResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedApiResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenApiResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorApiResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequestsApiResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerErrorApiResponse"
+          }
+        },
+        "summary": "Add a reaction to a message",
+        "tags": [
+          "messages"
+        ],
+        "x-fern-request-name": "IssuesMessagesReactionsCreateRequest",
+        "x-fern-retries": {
+          "disabled": true
+        },
+        "x-fern-sdk-group-name": [
+          "issues",
+          "messages",
+          "reactions"
+        ],
+        "x-fern-sdk-method-name": "create"
+      }
+    },
+    "/issues/{id}/messages/{message_id}/reactions/{name}": {
+      "delete": {
+        "description": "Removes the API token's user's emoji reaction from a message, and from its channel for channel messages. Removing a reaction the user hasn't added does nothing.\nRemoving a reaction needs the same permissions as adding it.\n\n**Rate limit:** 120 requests per minute",
+        "operationId": "RemoveMessageReaction",
+        "parameters": [
+          {
+            "description": "The ID or number of the issue that the message belongs to.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-fern-parameter-name": "issue_id",
+            "x-go-name": "ID"
+          },
+          {
+            "description": "The ID of the message to remove the reaction from.",
+            "in": "path",
+            "name": "message_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-go-name": "MessageID"
+          },
+          {
+            "description": "The emoji name without colons, such as \"eyes\".",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-go-name": "Name"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/MessageReactionResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestApiResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedApiResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenApiResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorApiResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequestsApiResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerErrorApiResponse"
+          }
+        },
+        "summary": "Remove a reaction from a message",
+        "tags": [
+          "messages"
+        ],
+        "x-fern-request-name": "IssuesMessagesReactionsDeleteRequest",
+        "x-fern-sdk-group-name": [
+          "issues",
+          "messages",
+          "reactions"
+        ],
+        "x-fern-sdk-method-name": "delete"
       }
     },
     "/issues/{id}/messages/{message_id}/redact": {
@@ -25249,7 +26174,7 @@
     },
     "/users/search": {
       "post": {
-        "description": "Filterable fields and their allowed operators:\n\nField | Allowed operators |\n--- | --- |\n`email` | `equals`, `in`, `not_in` |\n\n### Filter syntax and operators\n\nSee [Search filters](https://docs.usepylon.com/pylon-docs/developer/api/conventions#search-filters) for filter structure and operator definitions. The table above lists the operators supported by each field.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Filterable fields and their allowed operators:\n\nField | Allowed operators |\n--- | --- |\n`email` | `equals`, `in`, `not_in` |\n`updated_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last` |\n\n### Filter syntax and operators\n\nSee [Search filters](https://docs.usepylon.com/pylon-docs/developer/api/conventions#search-filters) for filter structure and operator definitions. The table above lists the operators supported by each field.\n\nUse `updated_at` to filter on the user record's stored update timestamp. Timestamp values use RFC 3339 format, such as `2026-10-01T00:00:00Z`.\n\n**Rate limit:** 120 requests per minute",
         "operationId": "SearchUsers",
         "requestBody": {
           "content": {
