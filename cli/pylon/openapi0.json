@@ -909,6 +909,16 @@
         },
         "description": ""
       },
+      "GetIssueSLAsResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GetIssueSlasResponseBody"
+            }
+          }
+        },
+        "description": ""
+      },
       "GetIssueStatusesResponse": {
         "content": {
           "application/json": {
@@ -1058,11 +1068,31 @@
         },
         "description": ""
       },
+      "GetQAScoresResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GetQAScoresResponseBody"
+            }
+          }
+        },
+        "description": ""
+      },
       "GetRouteRedirectsResponse": {
         "content": {
           "application/json": {
             "schema": {
               "$ref": "#/components/schemas/GetRouteRedirectsResponseBody"
+            }
+          }
+        },
+        "description": ""
+      },
+      "GetSLAsResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GetSlasResponseBody"
             }
           }
         },
@@ -3859,7 +3889,7 @@
             "x-go-name": "Slug"
           },
           "user_id": {
-            "description": "Optional user ID of the actor of the activity.",
+            "description": "Optional user ID of the actor of the activity. A token that acts as a non-admin teammate may only use that teammate's own ID.",
             "type": "string",
             "x-go-name": "UserID"
           }
@@ -3903,7 +3933,7 @@
       "CreateArticleRequestBody": {
         "properties": {
           "author_user_id": {
-            "description": "The ID of the user attributed as the author of the article.",
+            "description": "The ID of the user attributed as the author of the article. A token that acts as a non-admin teammate may only use that teammate's own ID.",
             "type": "string",
             "x-go-name": "AuthorUserId"
           },
@@ -4763,6 +4793,14 @@
       },
       "CreateIssueDraftReplyRequestBody": {
         "properties": {
+          "attachment_urls": {
+            "description": "URLs of up to 50 files to attach to this draft reply. On update, this replaces the attachment list. Omit it or pass an empty list to clear the attachments.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "x-go-name": "AttachmentURLs"
+          },
           "bcc_emails": {
             "description": "The draft's BCC recipients. See to_emails.",
             "items": {
@@ -4793,7 +4831,7 @@
             "x-go-name": "ToEmails"
           },
           "user_id": {
-            "description": "The active Pylon user who should own and see the draft. Defaults to the API-token user when it is a human Pylon user; required for unlinked or service API tokens.",
+            "description": "The active Pylon user who should own and see the draft. Defaults to the API-token user when it is a human Pylon user; required for unlinked or service API tokens. A token that acts as a non-admin teammate may only use that teammate's own ID.",
             "type": "string",
             "x-go-name": "UserID"
           }
@@ -4973,7 +5011,7 @@
             "x-go-name": "ThreadName"
           },
           "user_id": {
-            "description": "Optional user ID to post the message as. If not provided, the API token user will be used.",
+            "description": "Optional user ID to post the message as. If not provided, the API token user will be used. A token that acts as a non-admin teammate may only use that teammate's own ID.",
             "type": "string",
             "x-go-name": "UserID"
           }
@@ -5086,7 +5124,7 @@
             "x-go-name": "MessageID"
           },
           "user_id": {
-            "description": "Optional user ID to post the message as. Only one of user_id or contact_id can be provided.",
+            "description": "Optional user ID to post the message as. Only one of user_id or contact_id can be provided. A token that acts as a non-admin teammate may only use that teammate's own ID.",
             "type": "string",
             "x-go-name": "UserID"
           }
@@ -5262,7 +5300,7 @@
             "x-go-name": "Type"
           },
           "user_id": {
-            "description": "The internal Pylon user to attribute the first message to. This does not assign the user as the requester. Only one of user_id or contact_id can be provided. If neither is set, the API token's user is used.",
+            "description": "The internal Pylon user to attribute the first message to. This does not assign the user as the requester. Only one of user_id or contact_id can be provided. If neither is set, the API token's user is used. A token that acts as a non-admin teammate may only use that teammate's own ID.",
             "type": "string",
             "x-go-name": "UserID"
           }
@@ -6861,7 +6899,7 @@
       "ErrorApiResponseBody": {
         "properties": {
           "code": {
-            "description": "A stable machine-readable identifier for this failure, safe to branch on\ninstead of the message text. Omitted when the failure has no assigned code.\n\nKnown values: `recipients_suppressed`, `email_bounced`, `internal_issue_reply_not_allowed`, `duplicate_object`, `invalid_authorization_header`, `invalid_api_token`, `invalid_oauth_token`, `wrong_region_token`, `organization_deactivated`, `organization_suspended`, `permission_denied`, `oauth_not_permitted`, `rate_limited`, `not_found`, `method_not_allowed`, `payload_too_large`, `invalid_request_body`, `internal_error`, `invalid_webhook_credentials`, `organization_inactive`, `invalid_filter`, `invalid_user_id`. This list is not exhaustive.",
+            "description": "A stable machine-readable identifier for this failure, safe to branch on\ninstead of the message text. Omitted when the failure has no assigned code.\n\nKnown values: `recipients_suppressed`, `email_bounced`, `internal_issue_reply_not_allowed`, `duplicate_object`, `invalid_authorization_header`, `invalid_api_token`, `invalid_oauth_token`, `wrong_region_token`, `organization_deactivated`, `organization_suspended`, `ip_not_allowed`, `permission_denied`, `oauth_not_permitted`, `rate_limited`, `not_found`, `method_not_allowed`, `payload_too_large`, `invalid_request_body`, `internal_error`, `invalid_webhook_credentials`, `organization_inactive`, `invalid_filter`, `invalid_user_id`. This list is not exhaustive.",
             "type": "string",
             "x-enumDescriptions": {
               "duplicate_object": "The object already exists; its ID is returned in exists_id.",
@@ -6875,6 +6913,7 @@
               "invalid_request_body": "The request body could not be read or parsed.",
               "invalid_user_id": "The user_id given as the message sender does not match a user in the organization.",
               "invalid_webhook_credentials": "The inbound webhook credentials were rejected.",
+              "ip_not_allowed": "The request's IP address is not on the organization's IP allowlist.",
               "method_not_allowed": "The endpoint does not support this HTTP method.",
               "not_found": "The request path does not correspond to an API endpoint.",
               "oauth_not_permitted": "This endpoint cannot be called with an OAuth token; use an API token.",
@@ -6898,6 +6937,7 @@
               "wrong_region_token",
               "organization_deactivated",
               "organization_suspended",
+              "ip_not_allowed",
               "permission_denied",
               "oauth_not_permitted",
               "rate_limited",
@@ -6911,7 +6951,7 @@
               "invalid_filter",
               "invalid_user_id"
             ],
-            "x-go-enum-desc": "recipients_suppressed APIErrorCodeRecipientsSuppressed  Every To recipient of the outbound email is on the organization's suppression list.\nemail_bounced APIErrorCodeEmailBounced  The email provider rejected a recipient as inactive. Inactive covers a hard  bounce, a spam complaint, or a manual suppression at the provider.\ninternal_issue_reply_not_allowed APIErrorCodeInternalIssueReplyNotAllowed  A customer-facing reply was attempted on an internal issue.\nduplicate_object APIErrorCodeDuplicateObject  The object already exists; its ID is returned in exists_id.\ninvalid_authorization_header APIErrorCodeInvalidAuthorizationHeader  The Authorization header is missing or does not use the Bearer scheme.\ninvalid_api_token APIErrorCodeInvalidAPIToken  The API token was rejected. Covers every reason a token is not accepted.\ninvalid_oauth_token APIErrorCodeInvalidOAuthToken  The OAuth token was rejected.\nwrong_region_token APIErrorCodeWrongRegionToken  The token belongs to another region; use that region's API URL.\norganization_deactivated APIErrorCodeOrganizationDeactivated  The organization has been deactivated.\norganization_suspended APIErrorCodeOrganizationSuspended  The organization's subscription is suspended.\npermission_denied APIErrorCodePermissionDenied  The authenticated caller lacks the permissions this endpoint requires.\noauth_not_permitted APIErrorCodeOAuthNotPermitted  This endpoint cannot be called with an OAuth token; use an API token.\nrate_limited APIErrorCodeRateLimited  The applicable rate limit was exceeded; see the X-Retry-After header.\nnot_found APIErrorCodeNotFound  The request path does not correspond to an API endpoint.\nmethod_not_allowed APIErrorCodeMethodNotAllowed  The endpoint does not support this HTTP method.\npayload_too_large APIErrorCodePayloadTooLarge  The request body exceeds the maximum accepted size.\ninvalid_request_body APIErrorCodeInvalidRequestBody  The request body could not be read or parsed.\ninternal_error APIErrorCodeInternalError  An unexpected error occurred; retry or contact support with the request_id.\ninvalid_webhook_credentials APIErrorCodeInvalidWebhookCredentials  The inbound webhook credentials were rejected.\norganization_inactive APIErrorCodeOrganizationInactive  The organization is inactive.\ninvalid_filter APIErrorCodeInvalidFilter  The request's filter is invalid; filter_errors lists each problem.\ninvalid_user_id APIErrorCodeInvalidUserID  The user_id given as the message sender does not match a user in the organization.",
+            "x-go-enum-desc": "recipients_suppressed APIErrorCodeRecipientsSuppressed  Every To recipient of the outbound email is on the organization's suppression list.\nemail_bounced APIErrorCodeEmailBounced  The email provider rejected a recipient as inactive. Inactive covers a hard  bounce, a spam complaint, or a manual suppression at the provider.\ninternal_issue_reply_not_allowed APIErrorCodeInternalIssueReplyNotAllowed  A customer-facing reply was attempted on an internal issue.\nduplicate_object APIErrorCodeDuplicateObject  The object already exists; its ID is returned in exists_id.\ninvalid_authorization_header APIErrorCodeInvalidAuthorizationHeader  The Authorization header is missing or does not use the Bearer scheme.\ninvalid_api_token APIErrorCodeInvalidAPIToken  The API token was rejected. Covers every reason a token is not accepted.\ninvalid_oauth_token APIErrorCodeInvalidOAuthToken  The OAuth token was rejected.\nwrong_region_token APIErrorCodeWrongRegionToken  The token belongs to another region; use that region's API URL.\norganization_deactivated APIErrorCodeOrganizationDeactivated  The organization has been deactivated.\norganization_suspended APIErrorCodeOrganizationSuspended  The organization's subscription is suspended.\nip_not_allowed APIErrorCodeIPNotAllowed  The request's IP address is not on the organization's IP allowlist.\npermission_denied APIErrorCodePermissionDenied  The authenticated caller lacks the permissions this endpoint requires.\noauth_not_permitted APIErrorCodeOAuthNotPermitted  This endpoint cannot be called with an OAuth token; use an API token.\nrate_limited APIErrorCodeRateLimited  The applicable rate limit was exceeded; see the X-Retry-After header.\nnot_found APIErrorCodeNotFound  The request path does not correspond to an API endpoint.\nmethod_not_allowed APIErrorCodeMethodNotAllowed  The endpoint does not support this HTTP method.\npayload_too_large APIErrorCodePayloadTooLarge  The request body exceeds the maximum accepted size.\ninvalid_request_body APIErrorCodeInvalidRequestBody  The request body could not be read or parsed.\ninternal_error APIErrorCodeInternalError  An unexpected error occurred; retry or contact support with the request_id.\ninvalid_webhook_credentials APIErrorCodeInvalidWebhookCredentials  The inbound webhook credentials were rejected.\norganization_inactive APIErrorCodeOrganizationInactive  The organization is inactive.\ninvalid_filter APIErrorCodeInvalidFilter  The request's filter is invalid; filter_errors lists each problem.\ninvalid_user_id APIErrorCodeInvalidUserID  The user_id given as the message sender does not match a user in the organization.",
             "x-go-name": "Code"
           },
           "errors": {
@@ -8125,6 +8165,30 @@
         "type": "object",
         "x-go-package": "pylon/api/apiserver/endpoints"
       },
+      "GetIssueSlasResponseBody": {
+        "properties": {
+          "data": {
+            "description": "The data payload of the response.",
+            "items": {
+              "$ref": "#/components/schemas/SLARecord"
+            },
+            "type": "array",
+            "x-go-name": "Data"
+          },
+          "request_id": {
+            "description": "The request ID for tracking.",
+            "type": "string",
+            "x-go-name": "RequestID"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "type": "object",
+        "x-go-name": "GetIssueSLAsResponseBody",
+        "x-go-package": "pylon/api/apiserver/endpoints"
+      },
       "GetIssueStatusesResponseBody": {
         "properties": {
           "data": {
@@ -8435,6 +8499,32 @@
         "type": "object",
         "x-go-package": "pylon/api/apiserver/endpoints"
       },
+      "GetQAScoresResponseBody": {
+        "properties": {
+          "data": {
+            "description": "One row per submitted metric grade.",
+            "items": {
+              "$ref": "#/components/schemas/QAScore"
+            },
+            "type": "array",
+            "x-go-name": "Data"
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          },
+          "request_id": {
+            "description": "The request ID for tracking.",
+            "type": "string",
+            "x-go-name": "RequestID"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "type": "object",
+        "x-go-package": "pylon/api/apiserver/endpoints"
+      },
       "GetRouteRedirectsResponseBody": {
         "properties": {
           "data": {
@@ -8456,6 +8546,39 @@
           "request_id"
         ],
         "type": "object",
+        "x-go-package": "pylon/api/apiserver/endpoints"
+      },
+      "GetSlasResponseBody": {
+        "properties": {
+          "data": {
+            "description": "The data payload of the response.",
+            "items": {
+              "$ref": "#/components/schemas/SLARecord"
+            },
+            "type": "array",
+            "x-go-name": "Data"
+          },
+          "next_updated_after": {
+            "description": "Set on the last page, including an empty one. Pass it as updated_after on the next sync.",
+            "format": "date-time",
+            "type": "string",
+            "x-go-name": "NextUpdatedAfter"
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          },
+          "request_id": {
+            "description": "The request ID for tracking.",
+            "type": "string",
+            "x-go-name": "RequestID"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "type": "object",
+        "x-go-name": "GetSLAsResponseBody",
         "x-go-package": "pylon/api/apiserver/endpoints"
       },
       "GetSurveyResponseBody": {
@@ -9033,7 +9156,7 @@
             "x-go-name": "IsPrivate"
           },
           "user_id": {
-            "description": "The user that sent the message. Only one of user_id or contact_id can be specified.",
+            "description": "The user that sent the message. Only one of user_id or contact_id can be specified. A token that acts as a non-admin teammate may only use that teammate's own ID.",
             "type": "string",
             "x-go-name": "UserID"
           }
@@ -11537,6 +11660,117 @@
         "type": "object",
         "x-go-package": "pylon/api/apiserver/endpoints"
       },
+      "QAScore": {
+        "properties": {
+          "agent_id": {
+            "description": "The ID of the AI agent being graded, when the target is agent.",
+            "type": "string",
+            "x-go-name": "AgentID"
+          },
+          "id": {
+            "description": "The stable ID of this metric grade.",
+            "type": "string",
+            "x-go-name": "ID"
+          },
+          "issue_id": {
+            "description": "The ID of the issue reviewed.",
+            "type": "string",
+            "x-go-name": "IssueID"
+          },
+          "level": {
+            "description": "The grade level, when it can be determined.\n\nKnown values: `exceeds`, `meets`, `below`, `violation`, `indeterminate`. This list is not exhaustive.",
+            "type": "string",
+            "x-extensible-enum": [
+              "exceeds",
+              "meets",
+              "below",
+              "violation",
+              "indeterminate"
+            ],
+            "x-go-name": "Level"
+          },
+          "metric_id": {
+            "description": "The ID of the metric being graded.",
+            "type": "string",
+            "x-go-name": "MetricID"
+          },
+          "metric_name": {
+            "description": "The metric name from the version used for this grade.",
+            "type": "string",
+            "x-go-name": "MetricName"
+          },
+          "option_id": {
+            "description": "The ID of the selected grade option, when known.",
+            "type": "string",
+            "x-go-name": "OptionID"
+          },
+          "option_label": {
+            "description": "The option label from the metric version used for this grade, when known.",
+            "type": "string",
+            "x-go-name": "OptionLabel"
+          },
+          "outcome": {
+            "description": "The reviewer's outcome, including for older grades whose option is unknown.\n\nKnown values: `pass`, `fail`, `not_applicable`. This list is not exhaustive.",
+            "type": "string",
+            "x-extensible-enum": [
+              "pass",
+              "fail",
+              "not_applicable"
+            ],
+            "x-go-name": "Outcome"
+          },
+          "review_id": {
+            "description": "The ID of the submitted review.",
+            "type": "string",
+            "x-go-name": "ReviewID"
+          },
+          "reviewer_user_id": {
+            "description": "The ID of the teammate who submitted the review.",
+            "type": "string",
+            "x-go-name": "ReviewerUserID"
+          },
+          "source": {
+            "description": "The source of the grade. Human QA scores have source human_qa.",
+            "type": "string",
+            "x-go-name": "Source"
+          },
+          "submitted_at": {
+            "description": "The time the review was originally submitted.",
+            "format": "date-time",
+            "type": "string",
+            "x-go-name": "SubmittedAt"
+          },
+          "target": {
+            "description": "What the grade applies to.\n\nKnown values: `issue`, `teammate`, `agent`. This list is not exhaustive.",
+            "type": "string",
+            "x-extensible-enum": [
+              "issue",
+              "teammate",
+              "agent"
+            ],
+            "x-go-name": "Target"
+          },
+          "teammate_user_id": {
+            "description": "The ID of the teammate being graded, when the target is teammate.",
+            "type": "string",
+            "x-go-name": "TeammateUserID"
+          }
+        },
+        "required": [
+          "id",
+          "issue_id",
+          "metric_id",
+          "metric_name",
+          "outcome",
+          "review_id",
+          "reviewer_user_id",
+          "source",
+          "submitted_at",
+          "target"
+        ],
+        "type": "object",
+        "x-go-package": "pylon/api/apiserver/endpoints"
+      },
       "RedactMessageRequestBody": {
         "properties": {
           "redact_attachments": {
@@ -11677,6 +11911,136 @@
         ],
         "type": "object",
         "x-go-package": "pylon/api/apiserver/apitypes"
+      },
+      "SLARecord": {
+        "properties": {
+          "assignee_id_at_breach": {
+            "description": "The issue's assignee when the breach was detected.",
+            "nullable": true,
+            "type": "string",
+            "x-go-name": "AssigneeIDAtBreach"
+          },
+          "breach_time": {
+            "description": "Active: the projected deadline. Breached: when it breached. Resolved: when it would have breached. Null when paused or canceled.",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string",
+            "x-go-name": "BreachTime"
+          },
+          "clock_setting": {
+            "description": "How the clock counts toward the target: calendar (all time), business_hours (support hours only), or business_days (whole support days).",
+            "type": "string",
+            "x-go-name": "ClockSetting"
+          },
+          "created_at": {
+            "description": "When the SLA was created.",
+            "format": "date-time",
+            "type": "string",
+            "x-go-name": "CreatedAt"
+          },
+          "deleted_at": {
+            "description": "When the SLA was deleted, if it was.",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string",
+            "x-go-name": "DeletedAt"
+          },
+          "duration_seconds": {
+            "description": "The target, in seconds as clock_setting counts them. For business_days, each 86400 is one support day, however long.",
+            "format": "int64",
+            "type": "integer",
+            "x-go-name": "DurationSeconds"
+          },
+          "id": {
+            "description": "The ID of the SLA.",
+            "type": "string",
+            "x-go-name": "ID"
+          },
+          "issue_id": {
+            "description": "The ID of the SLA's issue.",
+            "type": "string",
+            "x-go-name": "IssueID"
+          },
+          "message_id": {
+            "description": "For next_reply SLAs, the customer message that started the clock.",
+            "nullable": true,
+            "type": "string",
+            "x-go-name": "MessageID"
+          },
+          "policy_id": {
+            "description": "The ID of the SLA policy whose rule created this SLA.",
+            "nullable": true,
+            "type": "string",
+            "x-go-name": "PolicyID"
+          },
+          "policy_rule_id": {
+            "description": "The ID of the policy rule that created this SLA.",
+            "nullable": true,
+            "type": "string",
+            "x-go-name": "PolicyRuleID"
+          },
+          "remaining_seconds": {
+            "description": "Paused: seconds left as clock_setting counts them, frozen while paused. Null in every other state, and for business_days.",
+            "format": "int64",
+            "nullable": true,
+            "type": "integer",
+            "x-go-name": "RemainingSeconds"
+          },
+          "resolved_time": {
+            "description": "When the tracked action happened.",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string",
+            "x-go-name": "ResolvedTime"
+          },
+          "resolving_user_id": {
+            "description": "The user who resolved the SLA. Null when a contact or automation resolved it.",
+            "nullable": true,
+            "type": "string",
+            "x-go-name": "ResolvingUserID"
+          },
+          "start_time": {
+            "description": "When the clock started.",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string",
+            "x-go-name": "StartTime"
+          },
+          "state": {
+            "description": "The SLA state: active, paused, breached, resolved, or canceled.",
+            "type": "string",
+            "x-go-name": "State"
+          },
+          "team_id": {
+            "description": "The ID of the team, for team SLAs. Null for issue SLAs.",
+            "nullable": true,
+            "type": "string",
+            "x-go-name": "TeamID"
+          },
+          "type": {
+            "description": "The SLA type: first_response, next_reply, resolution, or follow_up.",
+            "type": "string",
+            "x-go-name": "Type"
+          },
+          "updated_at": {
+            "description": "When the SLA last changed.",
+            "format": "date-time",
+            "type": "string",
+            "x-go-name": "UpdatedAt"
+          }
+        },
+        "required": [
+          "clock_setting",
+          "created_at",
+          "duration_seconds",
+          "id",
+          "issue_id",
+          "state",
+          "type",
+          "updated_at"
+        ],
+        "type": "object",
+        "x-go-package": "pylon/api/apiserver/endpoints"
       },
       "SLATimes": {
         "properties": {
@@ -21614,6 +21978,57 @@
         "x-fern-sdk-method-name": "reply"
       }
     },
+    "/issues/{id}/slas": {
+      "get": {
+        "description": "Get an issue's SLAs\nReturns the issue's current SLAs, newest first. Deleted SLAs are left out.\n\n**Rate limit:** 300 requests per minute",
+        "operationId": "GetIssueSLAs",
+        "parameters": [
+          {
+            "description": "The ID or number of the issue.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-fern-parameter-name": "issue_id",
+            "x-go-name": "ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/GetIssueSLAsResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestApiResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedApiResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenApiResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorApiResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequestsApiResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerErrorApiResponse"
+          }
+        },
+        "tags": [
+          "slas"
+        ],
+        "x-fern-request-name": "IssuesSlasListRequest",
+        "x-fern-sdk-group-name": [
+          "issues",
+          "slas"
+        ],
+        "x-fern-sdk-method-name": "list"
+      }
+    },
     "/issues/{id}/snooze": {
       "post": {
         "description": "Snoozes an issue until the specified date and time.\n\n**Rate limit:** 120 requests per minute",
@@ -23981,6 +24396,164 @@
         "x-fern-sdk-method-name": "update"
       }
     },
+    "/qa/scores": {
+      "get": {
+        "description": "Returns one row per submitted metric grade, ordered by grade ID. Available when Human QA is enabled.\nRequires an API token with issue read access and either Quality Assurance read or workspace admin permissions. Each row is subject to the token's issue access.\nA page can have fewer than limit grades, including zero. Continue while pagination is present.\n\n**Rate limit:** 30 requests per minute",
+        "operationId": "GetQAScores",
+        "parameters": [
+          {
+            "description": "The opaque cursor from the previous page. Use the same API identity and time filters across pages.",
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string"
+            },
+            "x-go-name": "Cursor"
+          },
+          {
+            "description": "The maximum number of grades to return, from 1 to 200. Omit or set to 0 to use the default of 100.",
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            },
+            "x-go-name": "Limit"
+          },
+          {
+            "description": "Filter on the review's submission time at or after this timestamp. Use RFC3339.",
+            "in": "query",
+            "name": "start_time",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "x-go-name": "StartTime"
+          },
+          {
+            "description": "Filter on the review's submission time before this timestamp. Use RFC3339.",
+            "in": "query",
+            "name": "end_time",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "x-go-name": "EndTime"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/GetQAScoresResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestApiResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedApiResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenApiResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorApiResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequestsApiResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerErrorApiResponse"
+          }
+        },
+        "summary": "Get submitted Human QA scores",
+        "tags": [
+          "qa"
+        ],
+        "x-fern-pagination": {
+          "cursor": "$request.cursor",
+          "next_cursor": "$response.pagination.cursor",
+          "results": "$response.data"
+        },
+        "x-fern-request-name": "QaScoresListRequest",
+        "x-fern-sdk-group-name": [
+          "qa",
+          "scores"
+        ],
+        "x-fern-sdk-method-name": "list"
+      }
+    },
+    "/slas": {
+      "get": {
+        "description": "Get SLAs changed since a time\nReturns SLAs in the order they last changed, oldest first, including deleted SLAs.\n\n**Rate limit:** 300 requests per minute",
+        "operationId": "GetSLAs",
+        "parameters": [
+          {
+            "description": "Return SLAs whose updated_at is at or after this RFC3339 time. Required unless cursor is set, in which case it is ignored.",
+            "in": "query",
+            "name": "updated_after",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "x-go-name": "UpdatedAfter"
+          },
+          {
+            "description": "The cursor from the previous page's pagination.cursor.",
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string"
+            },
+            "x-go-name": "Cursor"
+          },
+          {
+            "description": "The number of SLAs to fetch. Defaults to 100. Must be between 1 and 1000.",
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            },
+            "x-go-name": "Limit"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/GetSLAsResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestApiResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedApiResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenApiResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorApiResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequestsApiResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerErrorApiResponse"
+          }
+        },
+        "tags": [
+          "slas"
+        ],
+        "x-fern-pagination": {
+          "cursor": "$request.cursor",
+          "next_cursor": "$response.pagination.cursor",
+          "results": "$response.data"
+        },
+        "x-fern-request-name": "SlasListRequest",
+        "x-fern-sdk-group-name": [
+          "slas"
+        ],
+        "x-fern-sdk-method-name": "list"
+      }
+    },
     "/surveys": {
       "get": {
         "description": "Returns all surveys for the organization.\n\n**Rate limit:** 300 requests per minute",
@@ -24118,7 +24691,7 @@
     },
     "/surveys/{id}/responses": {
       "get": {
-        "description": "Returns paginated survey responses visible to the caller, optionally filtered by time range, account, or contact.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns paginated survey responses visible to the caller, optionally filtered by time range, account, or contact.\nResponses to surveys on issues the caller cannot read are omitted, so a page can hold fewer than limit responses, even none. Keep requesting with pagination.cursor while has_next_page is true.\n\n**Rate limit:** 300 requests per minute",
         "operationId": "GetSurveyResponses",
         "parameters": [
           {
