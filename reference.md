@@ -29,6 +29,7 @@ Full command reference for `pylon`.
 - [`pylon issues followers`](#pylon-issues-followers)
 - [`pylon issues messages`](#pylon-issues-messages)
 - [`pylon issues messages reactions`](#pylon-issues-messages-reactions)
+- [`pylon issues slas`](#pylon-issues-slas)
 - [`pylon issues survey-responses`](#pylon-issues-survey-responses)
 - [`pylon issues threads`](#pylon-issues-threads)
 - [`pylon issues voice-calls`](#pylon-issues-voice-calls)
@@ -42,6 +43,8 @@ Full command reference for `pylon`.
 - [`pylon me`](#pylon-me)
 - [`pylon milestones`](#pylon-milestones)
 - [`pylon projects`](#pylon-projects)
+- [`pylon qa scores`](#pylon-qa-scores)
+- [`pylon slas`](#pylon-slas)
 - [`pylon surveys`](#pylon-surveys)
 - [`pylon surveys responses`](#pylon-surveys-responses)
 - [`pylon tags`](#pylon-tags)
@@ -337,7 +340,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 | `--link` | `string` | No | Optional link to add to the activity. |
 | `--link-text` | `string` | No | Optional link text to display on the activity. Defaults to "Open link" if not provided. Applies only if a link is provided. |
 | `--slug` | `string` | Yes | The slug of the activity to create. |
-| `--user-id` | `string` | No | Optional user ID of the actor of the activity. |
+| `--user-id` | `string` | No | Optional user ID of the actor of the activity. A token that acts as a non-admin teammate may only use that teammate's own ID. |
 
 #### `pylon accounts activities list`
 
@@ -1599,7 +1602,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 | `--team-id` | `string` | No | The ID of the team this issue should be assigned to. |
 | `--title` | `string` | Yes | The title of the issue. |
 | `--type` | `ticket` | No | Set to "ticket" to create the issue as a ticket. Issues with destination "slack" are otherwise created as conversations so that new top-level channel messages can be grouped into them; all other issues are created as tickets. |
-| `--user-id` | `string` | No | The internal Pylon user to attribute the first message to. This does not assign the user as the requester. Only one of user_id or contact_id can be provided. If neither is set, the API token's user is used. |
+| `--user-id` | `string` | No | The internal Pylon user to attribute the first message to. This does not assign the user as the requester. Only one of user_id or contact_id can be provided. If neither is set, the API token's user is used. A token that acts as a non-admin teammate may only use that teammate's own ID. |
 
 #### `pylon issues create-ai-response`
 
@@ -1640,11 +1643,12 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 | Flag | Type | Required in body | Description |
 |------|------|------------------|-------------|
+| `--attachment-urls` | `string[]` | No | URLs of up to 50 files to attach to this draft reply. On update, this replaces the attachment list. Omit it or pass an empty list to clear the attachments. |
 | `--bcc-emails` | `string[]` | No | The draft's BCC recipients. See to_emails. |
 | `--body-html` | `string` | Yes | The draft body in HTML. |
 | `--cc-emails` | `string[]` | No | The draft's CC recipients. See to_emails. |
 | `--to-emails` | `string[]` | No | The draft's To recipients. If any of to_emails, cc_emails, or bcc_emails is provided, the draft uses exactly those lists and an omitted list is saved empty; omit all three to use the composer's default recipients. |
-| `--user-id` | `string` | No | The active Pylon user who should own and see the draft. Defaults to the API-token user when it is a human Pylon user; required for unlinked or service API tokens. |
+| `--user-id` | `string` | No | The active Pylon user who should own and see the draft. Defaults to the API-token user when it is a human Pylon user; required for unlinked or service API tokens. A token that acts as a non-admin teammate may only use that teammate's own ID. |
 
 #### `pylon issues create-note`
 
@@ -1681,7 +1685,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 | `--message-id` | `string` | No | The ID of an internal note whose thread should receive the new note. Use the top-level `id` from GET /issues/{id}/messages. Cannot be combined with thread_id. |
 | `--thread-id` | `string` | No | The ID of the internal thread to post the note to. Use the `id` field (not `thread_id`) from GET /issues/{id}/threads. Cannot be combined with message_id. |
 | `--thread-name` | `string` | No | Optional name for a new Pylon-only internal thread. Used only when neither thread_id nor message_id is provided and no Slack-backed internal thread exists. |
-| `--user-id` | `string` | No | Optional user ID to post the message as. If not provided, the API token user will be used. |
+| `--user-id` | `string` | No | Optional user ID to post the message as. If not provided, the API token user will be used. A token that acts as a non-admin teammate may only use that teammate's own ID. |
 
 #### `pylon issues delete`
 
@@ -1828,7 +1832,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 | `--custom-source` | `object` | No |  |
 | `--email-info` | `object` | No | Recipient information for replies to email conversations. Provide at least one address across to_emails, cc_emails, and bcc_emails. Recipients are not inferred from the referenced message. |
 | `--message-id` | `string` | Yes | The top-level Pylon message ID to reply to, from the `id` field returned by GET /issues/{id}/messages. The message must belong to the issue in the request path and must be customer-visible, not an internal note. This selects the external conversation or thread where the reply is delivered. For email, it also sets the In-Reply-To and References chain. Do not use a provider-specific message ID or email_info.message_id. |
-| `--user-id` | `string` | No | Optional user ID to post the message as. Only one of user_id or contact_id can be provided. |
+| `--user-id` | `string` | No | Optional user ID to post the message as. Only one of user_id or contact_id can be provided. A token that acts as a non-admin teammate may only use that teammate's own ID. |
 
 #### `pylon issues search`
 
@@ -2224,6 +2228,23 @@ Removing a reaction needs the same permissions as adding it.
 
 ---
 
+### `pylon issues slas`
+
+#### `pylon issues slas list`
+
+Get an issue's SLAs
+Returns the issue's current SLAs, newest first. Deleted SLAs are left out.
+
+**Rate limit:** 300 requests per minute
+
+`GET /issues/{id}/slas`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--id` | `string` | Yes | The ID or number of the issue. |
+
+---
+
 ### `pylon issues survey-responses`
 
 #### `pylon issues survey-responses list`
@@ -2343,7 +2364,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 | Flag | Type | Required in body | Description |
 |------|------|------------------|-------------|
-| `--author-user-id` | `string` | Yes | The ID of the user attributed as the author of the article. |
+| `--author-user-id` | `string` | Yes | The ID of the user attributed as the author of the article. A token that acts as a non-admin teammate may only use that teammate's own ID. |
 | `--body-html` | `string` | No | The HTML body of the article. Required unless body_markdown is set. |
 | `--body-markdown` | `string` | No | The body of the article in markdown, instead of body_html. |
 | `--collection-id` | `string` | No | The ID of the collection containing the article. |
@@ -2995,6 +3016,46 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 ---
 
+### `pylon qa scores`
+
+#### `pylon qa scores list`
+
+Returns one row per submitted metric grade, ordered by grade ID. Available when Human QA is enabled.
+Requires an API token with issue read access and either Quality Assurance read or workspace admin permissions. Each row is subject to the token's issue access.
+A page can have fewer than limit grades, including zero. Continue while pagination is present.
+
+**Rate limit:** 30 requests per minute
+
+`GET /qa/scores`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--cursor` | `string` | No | The opaque cursor from the previous page. Use the same API identity and time filters across pages. |
+| `--limit` | `integer (int64)` | No | The maximum number of grades to return, from 1 to 200. Omit or set to 0 to use the default of 100. |
+| `--start-time` | `string (date-time)` | No | Filter on the review's submission time at or after this timestamp. Use RFC3339. |
+| `--end-time` | `string (date-time)` | No | Filter on the review's submission time before this timestamp. Use RFC3339. |
+
+---
+
+### `pylon slas`
+
+#### `pylon slas list`
+
+Get SLAs changed since a time
+Returns SLAs in the order they last changed, oldest first, including deleted SLAs.
+
+**Rate limit:** 300 requests per minute
+
+`GET /slas`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--updated-after` | `string (date-time)` | No | Return SLAs whose updated_at is at or after this RFC3339 time. Required unless cursor is set, in which case it is ignored. |
+| `--cursor` | `string` | No | The cursor from the previous page's pagination.cursor. |
+| `--limit` | `integer (int64)` | No | The number of SLAs to fetch. Defaults to 100. Must be between 1 and 1000. |
+
+---
+
 ### `pylon surveys`
 
 #### `pylon surveys get`
@@ -3054,6 +3115,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 #### `pylon surveys responses list`
 
 Returns paginated survey responses visible to the caller, optionally filtered by time range, account, or contact.
+Responses to surveys on issues the caller cannot read are omitted, so a page can hold fewer than limit responses, even none. Keep requesting with pagination.cursor while has_next_page is true.
 
 **Rate limit:** 300 requests per minute
 
