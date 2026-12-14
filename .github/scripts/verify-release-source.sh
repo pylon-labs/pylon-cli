@@ -12,10 +12,23 @@ if [[ "$GITHUB_REF" != refs/heads/main ]]; then
 	exit 1
 fi
 release_actor="${GITHUB_TRIGGERING_ACTOR:-$GITHUB_ACTOR}"
-release_role=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$release_actor/permission" --jq .role_name)
-if [[ "$release_role" != admin && "$release_role" != maintain && "$release_role" != write ]]; then
-	echo 'A repository writer, maintainer, or administrator must start the release.' >&2
-	exit 1
+if [[ "$release_actor" == *'[bot]' ]]; then
+	allowed_bots="${ALLOWED_RELEASE_BOTS:-devin-ai-integration[bot]}"
+	if [[ ",$allowed_bots," != *",$release_actor,"* ]]; then
+		echo 'This bot is not authorized to start releases.' >&2
+		exit 1
+	fi
+	actor_type=$(gh api "users/$release_actor" --jq .type)
+	if [[ "$actor_type" != Bot ]]; then
+		echo 'GitHub did not identify the release actor as a bot.' >&2
+		exit 1
+	fi
+else
+	release_role=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$release_actor/permission" --jq .role_name)
+	if [[ "$release_role" != admin && "$release_role" != maintain && "$release_role" != write ]]; then
+		echo 'A repository writer, maintainer, or administrator must start the release.' >&2
+		exit 1
+	fi
 fi
 if [[ "${AUTHORIZE_ONLY:-false}" == true ]]; then
 	if [[ -n "${REQUESTED_VERSION:-}" && -n "${REQUESTED_TAG:-}" ]] || [[ -z "${REQUESTED_VERSION:-}" && -z "${REQUESTED_TAG:-}" ]]; then

@@ -16,12 +16,18 @@ with tempfile.TemporaryDirectory() as directory:
     mock_bin = root / 'bin'
     mock_bin.mkdir()
     mock_gh = mock_bin / 'gh'
-    mock_gh.write_text('#!/usr/bin/env bash\nprintf "%s\\n" "${MOCK_ROLE:-maintain}"\n')
+    mock_gh.write_text("""#!/usr/bin/env bash
+case "$2" in
+    users/"$GITHUB_TRIGGERING_ACTOR") echo "${MOCK_TYPE:-User}" ;;
+    repos/"$GITHUB_REPOSITORY"/collaborators/"$GITHUB_TRIGGERING_ACTOR"/permission) echo "${MOCK_ROLE:-maintain}" ;;
+    *) exit 1 ;;
+esac
+""")
     mock_gh.chmod(0o755)
     env = {**os.environ, 'PATH': f'{mock_bin}{os.pathsep}{os.environ["PATH"]}',
            'GITHUB_EVENT_NAME': 'workflow_dispatch', 'GITHUB_REF': 'refs/heads/main',
            'GITHUB_REPOSITORY': 'pylon-labs/pylon-cli', 'GITHUB_ACTOR': 'fixture',
-           'GITHUB_TRIGGERING_ACTOR': 'fixture', 'GH_TOKEN': 'FAKE_GITHUB_TOKEN',
+           'GITHUB_TRIGGERING_ACTOR': 'fixture', 'ALLOWED_RELEASE_BOTS': '', 'GH_TOKEN': 'FAKE_GITHUB_TOKEN',
            'REQUESTED_TAG': 'v0.1.0', 'GITHUB_OUTPUT': str(root / 'outputs')}
 
     def git(*args, cwd=None):
@@ -53,6 +59,18 @@ with tempfile.TemporaryDirectory() as directory:
     gate(True, MOCK_ROLE='write')
     gate(False, MOCK_ROLE='read')
     gate(False, MOCK_ROLE='triage')
+    gate(False, MOCK_ROLE='read', ALLOWED_RELEASE_BOTS='fixture')
+    devin = 'devin-ai-integration[bot]'
+    bot = dict(GITHUB_TRIGGERING_ACTOR=devin, MOCK_TYPE='Bot', MOCK_ROLE='none')
+    gate(True, **bot)
+    gate(True, **bot, AUTHORIZE_ONLY='true', REQUESTED_VERSION='0.1.1', REQUESTED_TAG='')
+    gate(True, **bot, ALLOWED_RELEASE_BOTS=f'other[bot],{devin}')
+    gate(False, **bot, ALLOWED_RELEASE_BOTS=f'other-{devin}')
+    gate(False, **bot, GITHUB_REF='refs/heads/feature')
+    gate(False, **bot, REQUESTED_TAG='v0.9.0')
+    gate(False, GITHUB_TRIGGERING_ACTOR=devin, MOCK_TYPE='User')
+    gate(False, GITHUB_TRIGGERING_ACTOR='unknown[bot]', MOCK_TYPE='Bot', MOCK_ROLE='write')
+    gate(False, GITHUB_ACTOR=devin, MOCK_ROLE='read')
     gate(True, AUTHORIZE_ONLY='true', REQUESTED_VERSION='0.1.1', REQUESTED_TAG='')
     gate(True, AUTHORIZE_ONLY='true')
     gate(False, AUTHORIZE_ONLY='true', REQUESTED_VERSION='0.1.1')
