@@ -32,7 +32,13 @@ if [[ "${dist_actual%% *}" != "$dist_sha" ]]; then
 	exit 1
 fi
 if [[ "$dist_suffix" == zip ]]; then
-	unzip -q "$dist_work/$dist_archive" -d "$dist_work"
+	if command -v unzip >/dev/null; then
+		unzip -q "$dist_work/$dist_archive" -d "$dist_work"
+	else
+		DIST_ZIP="$(cygpath -w "$dist_work/$dist_archive")" \
+		DIST_DEST="$(cygpath -w "$dist_work")" \
+			powershell.exe -NoProfile -Command 'Expand-Archive -LiteralPath $env:DIST_ZIP -DestinationPath $env:DIST_DEST -Force -ErrorAction Stop'
+	fi
 	dist_source="$dist_work/$dist_binary"
 else
 	tar -xJf "$dist_work/$dist_archive" -C "$dist_work"
