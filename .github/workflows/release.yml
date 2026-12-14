@@ -17,6 +17,9 @@ on:
 permissions:
   contents: read
 
+env:
+  ALLOWED_RELEASE_BOTS: ${{ vars.ALLOWED_RELEASE_BOTS }}
+
 concurrency:
   group: release-${{ github.event_name == 'workflow_dispatch' && 'publish' || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
