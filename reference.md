@@ -43,6 +43,7 @@ Full command reference for `pylon`.
 - [`pylon me`](#pylon-me)
 - [`pylon milestones`](#pylon-milestones)
 - [`pylon projects`](#pylon-projects)
+- [`pylon qa grades`](#pylon-qa-grades)
 - [`pylon qa scores`](#pylon-qa-scores)
 - [`pylon slas`](#pylon-slas)
 - [`pylon surveys`](#pylon-surveys)
@@ -58,6 +59,7 @@ Full command reference for `pylon`.
 - [`pylon user-roles`](#pylon-user-roles)
 - [`pylon user-statuses`](#pylon-user-statuses)
 - [`pylon users`](#pylon-users)
+- [`pylon webhook-endpoints`](#pylon-webhook-endpoints)
 
 ---
 
@@ -114,7 +116,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 #### `pylon accounts delete`
 
-Permanently deletes an account by ID or external ID.
+Permanently deletes an account by ID or external ID. With `erase`, the account's personal data is erased in the background before the account is deleted.
 
 **Rate limit:** 30 requests per minute
 
@@ -124,11 +126,19 @@ Permanently deletes an account by ID or external ID.
 |------|------|----------|-------------|
 | `--id` | `string` | Yes | The ID or external ID of the account to delete. |
 
+Optional request body: supply `--json <JSON|->` or individual body-field flags.
+
+Top-level body-field flags are listed below. Required indicates a required property in the body, which can also be supplied through `--json`.
+
+| Flag | Type | Required in body | Description |
+|------|------|------------------|-------------|
+| `--erase` | `boolean` | No | Erase the account's personal data, including its contacts and every issue on the account, before deleting it. Only available to admins. The erasure runs in the background: the response is 202 with the ID of the job that performs it. Erasure can't be undone. |
+
 #### `pylon accounts get`
 
 Returns a single account by ID or external ID.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /accounts/{id}`
 
@@ -140,7 +150,7 @@ Returns a single account by ID or external ID.
 
 Returns a paginated list of accounts for the organization.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /accounts`
 
@@ -153,7 +163,7 @@ Returns a paginated list of accounts for the organization.
 
 Returns the files uploaded to an account, newest first, by account ID or external ID.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /accounts/{id}/files`
 
@@ -241,7 +251,7 @@ Set `field` to the custom field's slug. If a custom field has the same slug as a
 - `external_ids`
 - `owner_id`
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 240 requests per minute
 
 `POST /accounts/search`
 
@@ -261,7 +271,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 Updates an existing account by ID or external ID. Only provided fields are modified.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 450 requests per minute
 
 `PATCH /accounts/{id}`
 
@@ -320,7 +330,7 @@ The {id} parameter accepts either:
 - Internal account ID (UUID format)
 - External ID (any string format)
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 180 requests per minute
 
 `POST /accounts/{id}/activities`
 
@@ -349,7 +359,7 @@ The {id} parameter accepts either:
 - Internal account ID (UUID format)
 - External ID (any string format)
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /accounts/{id}/activities`
 
@@ -373,7 +383,7 @@ The {id} parameter accepts either:
 - Internal account ID (UUID format)
 - External ID (any string format)
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 240 requests per minute
 
 `GET /accounts/{id}/email-activities`
 
@@ -393,7 +403,7 @@ The {id} parameter accepts either:
 
 Creates a new highlight on an account.
 
-**Rate limit:** 30 requests per minute
+**Rate limit:** 45 requests per minute
 
 `POST /accounts/{account_id}/highlights`
 
@@ -428,7 +438,7 @@ Permanently deletes an account highlight by ID.
 
 Updates an existing account highlight. Only provided fields are modified.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 180 requests per minute
 
 `PATCH /accounts/{account_id}/highlights/{highlight_id}`
 
@@ -454,7 +464,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 Creates a note in a specific Notes block in an account notebook.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 180 requests per minute
 
 `POST /accounts/{account_id}/notebook-blocks/{block_id}/notes`
 
@@ -476,7 +486,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 Returns notes from a specific Notes block in an account notebook.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /accounts/{account_id}/notebook-blocks/{block_id}/notes`
 
@@ -495,7 +505,7 @@ Returns notes from a specific Notes block in an account notebook.
 
 Creates a parent or partner relationship for the account in the URL.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 180 requests per minute
 
 `POST /accounts/{account_id}/relationship`
 
@@ -529,7 +539,7 @@ Deletes an account relationship by ID.
 
 Returns the parent-child and partner-client relationships where the account is the child or client.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /accounts/{account_id}/relationships`
 
@@ -545,7 +555,7 @@ Returns the parent-child and partner-client relationships where the account is t
 
 Returns all custom activity type definitions for the organization.
 
-**Rate limit:** 30 requests per minute
+**Rate limit:** 60 requests per minute
 
 `GET /activity-types`
 
@@ -557,7 +567,7 @@ Returns all custom activity type definitions for the organization.
 
 Returns a paginated list of knowledge base article feedback for the organization.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 240 requests per minute
 
 `GET /article-feedback`
 
@@ -575,6 +585,8 @@ Returns a paginated list of knowledge base article feedback for the organization
 #### `pylon attachments create`
 
 Uploads a file as an attachment. Send either `file` or `file_url` (`file` takes precedence if both are sent); one file per request. Executable and script files are rejected. The returned `url` is a signed link; pass it in `attachment_urls` when creating issues or messages. Files up to 100 MB (104,857,600 bytes) are supported. Larger files may be rejected and should be shared using an externally hosted link. This applies to direct uploads and files fetched through file_url. Downstream delivery channels may impose smaller limits.
+
+API tokens limited to selected actions need `write:issue` or `write:knowledge_base` to upload. Uploading does not attach the file to anything; the request that uses the URL, such as creating an issue, a message or an article, checks its own permissions.
 
 **Rate limit:** 30 requests per minute
 
@@ -678,13 +690,62 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 Returns a broadcast summary in any lifecycle state. Recurring/series steps, branching, enrollment rules, and dynamic audience rules are not exposed. Explicit recipient IDs and the parent message are not a complete campaign definition. This endpoint never modifies or sends a broadcast.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /broadcasts/{id}`
 
 | Flag | Type | Required | Description |
 |------|------|----------|-------------|
 | `--id` | `string` | Yes | The broadcast ID. |
+
+#### `pylon broadcasts send`
+
+Queues the saved unscheduled draft for immediate asynchronous delivery. Only supported send-once email and Slack/Teams drafts can be sent; recurring, series and Telegram are rejected. Choose a valid sender and explicit recipients first. Cancel any existing schedule before sending. Check GetBroadcast for delivery state. A stale expected_revision or a draft already queued for delivery returns 409. After a timeout, read GetBroadcast to check whether the send was accepted; never create another broadcast solely because a response was lost.
+
+**Rate limit:** 30 requests per minute
+
+`POST /broadcasts/{id}/send`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--id` | `string` | Yes | Broadcast ID. |
+
+Optional request body: supply `--json <JSON|->` or individual body-field flags.
+
+Top-level body-field flags are listed below. Required indicates a required property in the body, which can also be supplied through `--json`.
+
+| Flag | Type | Required in body | Description |
+|------|------|------------------|-------------|
+| `--expected-revision` | `string` | Yes | Revision from the latest read of the unscheduled draft. |
+
+#### `pylon broadcasts update`
+
+Partially updates a draft or scheduled send-once email or Slack/Teams broadcast. Omitted fields preserve their saved values; recipient arrays replace the selection. Set scheduled_for to a future timestamp to schedule/reschedule, or null to cancel. Updates are atomic and never send immediately. Recurring, series, Telegram, imported/filter audiences, attachments, and advanced sender settings are not supported. Delivery already in progress cannot be edited. A stale expected_revision returns 409 without changes. After a timeout, read GetBroadcast to check the saved state before deciding whether another update is needed.
+
+**Rate limit:** 30 requests per minute
+
+`PATCH /broadcasts/{id}`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--id` | `string` | Yes | Broadcast ID. |
+
+Optional request body: supply `--json <JSON|->` or individual body-field flags.
+
+Top-level body-field flags are listed below. Required indicates a required property in the body, which can also be supplied through `--json`.
+
+| Flag | Type | Required in body | Description |
+|------|------|------------------|-------------|
+| `--account-ids` | `string[]` | No | Replace channel recipients with these account IDs. Never appends. |
+| `--contact-ids` | `string[]` | No | Replace email recipients with these contact IDs. Never appends. |
+| `--expected-revision` | `string` | Yes | Revision from the latest read. Stale revisions return 409 without making changes. |
+| `--left-out-accounts` | `object[]` | No | Replace channel audience exclusions. An empty array clears them. |
+| `--message-html` | `string` | No | Nonempty finished message HTML. |
+| `--name` | `string` | No | Internal name. Omitted fields preserve their saved values. |
+| `--owner-id` | `string` | No | Enabled teammate who owns the broadcast. |
+| `--scheduled-for` | `string (date-time)` | No | Future RFC3339 timestamp with a timezone offset to schedule or reschedule. Null cancels; omission preserves the schedule. Never sends immediately. |
+| `--sender-email-app-id` | `string` | No | Email support inbox. Null clears it only if the resulting broadcast is a draft. |
+| `--subject` | `string` | No | Required nonempty subject for email broadcasts; omit for channel delivery. |
 
 ---
 
@@ -732,7 +793,7 @@ Permanently deletes a call recording by its Pylon ID.
 
 Returns a single call recording by ID.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /call-recordings/{id}`
 
@@ -759,7 +820,7 @@ See [Search filters](https://docs.usepylon.com/pylon-docs/developer/api/conventi
 
 Timestamp values use RFC 3339 format, such as `2026-10-01T00:00:00Z`.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 240 requests per minute
 
 `POST /call-recordings/search`
 
@@ -777,7 +838,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 Updates a call recording by ID. Only provided fields are modified.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 180 requests per minute
 
 `PATCH /call-recordings/{id}`
 
@@ -802,7 +863,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 Creates a new contact with the specified email and optional metadata.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 450 requests per minute
 
 `POST /contacts`
 
@@ -826,7 +887,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 #### `pylon contacts delete`
 
-Permanently deletes a contact by ID or external ID.
+Permanently deletes a contact by ID or external ID. With `erase`, the contact's personal data is erased in the background before the contact is deleted.
 
 **Rate limit:** 30 requests per minute
 
@@ -836,11 +897,35 @@ Permanently deletes a contact by ID or external ID.
 |------|------|----------|-------------|
 | `--id` | `string` | Yes | The ID or external ID of the contact to delete. |
 
+Optional request body: supply `--json <JSON|->` or individual body-field flags.
+
+Top-level body-field flags are listed below. Required indicates a required property in the body, which can also be supplied through `--json`.
+
+| Flag | Type | Required in body | Description |
+|------|------|------------------|-------------|
+| `--erase` | `boolean` | No | Erase the contact's personal data from its messages, issues and attachments before deleting it. Only available to admins. The erasure runs in the background: the response is 202 with the ID of the job that performs it. |
+
+#### `pylon contacts erase`
+
+Finds the contacts with the given email addresses and erases their personal data from their messages, issues and attachments in the background. Only available to admins. Addresses that match no contact are returned in `not_found` and nothing is erased for them. When at least one address matches, the response is 202 with the ID of the job that performs the erasure.
+
+**Rate limit:** 30 requests per minute
+
+`POST /contacts/erase`
+
+Optional request body: supply `--json <JSON|->` or individual body-field flags.
+
+Top-level body-field flags are listed below. Required indicates a required property in the body, which can also be supplied through `--json`.
+
+| Flag | Type | Required in body | Description |
+|------|------|------------------|-------------|
+| `--emails` | `string[]` | Yes | The email addresses to erase, from 1 to 100. Matching ignores case. Every contact with one of these addresses is erased. |
+
 #### `pylon contacts get`
 
 Returns a single contact by ID or external ID.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /contacts/{id}`
 
@@ -852,7 +937,7 @@ Returns a single contact by ID or external ID.
 
 Returns a paginated list of contacts for the organization.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /contacts`
 
@@ -912,7 +997,7 @@ Use `updated_at` to filter on the contact record's stored update timestamp. Time
 
 Set `field` to the custom field's slug. A custom field with the slug `updated_at` takes precedence over the built-in field.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 240 requests per minute
 
 `POST /contacts/search`
 
@@ -931,7 +1016,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 Updates a contact by ID or external ID. Only provided fields are modified.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 450 requests per minute
 
 `PATCH /contacts/{id}`
 
@@ -966,7 +1051,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 Creates a new custom field definition for the specified object type.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 180 requests per minute
 
 `POST /custom-fields`
 
@@ -992,7 +1077,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 Returns a single custom field definition by ID.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /custom-fields/{id}`
 
@@ -1004,7 +1089,7 @@ Returns a single custom field definition by ID.
 
 Returns all custom field definitions for the specified object type. Use `slug` (and `select_metadata.options[].slug` for option values) in API writes and filters.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /custom-fields`
 
@@ -1016,7 +1101,7 @@ Returns all custom field definitions for the specified object type. Use `slug` (
 
 Updates a custom field definition. Only provided fields are modified.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 180 requests per minute
 
 `PATCH /custom-fields/{id}`
 
@@ -1051,7 +1136,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 Adds an option to a select or multiselect custom field.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 180 requests per minute
 
 `POST /custom-fields/{id}/select-options`
 
@@ -1086,7 +1171,7 @@ Deletes an option and asynchronously clears it from affected objects.
 
 Updates an option's slug, label, or AI description. Slug changes preserve existing values and migrate persisted filters.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 180 requests per minute
 
 `PATCH /custom-fields/{id}/select-options`
 
@@ -1134,7 +1219,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 Creates a new custom object instance of the given type. To link the object to an account, pass the built-in Account relationship field in `custom_fields`: `{"name":"Example","custom_fields":{"account":{"value":"account_uuid"}}}`.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 180 requests per minute
 
 `POST /custom-objects/{type}`
 
@@ -1168,7 +1253,7 @@ Deletes a custom object instance.
 
 Returns a single custom object by ID, including its custom field values.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /custom-objects/{type}/{id}`
 
@@ -1181,7 +1266,7 @@ Returns a single custom object by ID, including its custom field values.
 
 Returns paginated custom objects of the given type.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /custom-objects/{type}`
 
@@ -1229,7 +1314,7 @@ Field | Allowed operators |
 `source` | `equals`, `in`, `not_in` |
 `created_at` | `time_is_after`, `time_is_before`, `time_range` |
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 240 requests per minute
 
 `POST /custom-objects/{type}/search`
 
@@ -1251,7 +1336,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 Updates a custom object. Only provided fields are modified. To update the linked account, pass the built-in Account relationship field in `custom_fields`: `{"custom_fields":{"account":{"value":"account_uuid"}}}`.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 180 requests per minute
 
 `PATCH /custom-objects/{type}/{id}`
 
@@ -1289,7 +1374,7 @@ Removes the suppression so Pylon resumes sending email to the address.
 
 Returns the email addresses Pylon will not send to, most recently suppressed first. Pass `email` to check a single address; an empty `data` array means it is not suppressed.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /email-suppressions`
 
@@ -1307,7 +1392,7 @@ Returns the email addresses Pylon will not send to, most recently suppressed fir
 
 Creates a manual evidence record linking a customer account to a feature request. Repeated requests create separate evidence records.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 180 requests per minute
 
 `POST /feature-requests/{id}/evidence`
 
@@ -1328,7 +1413,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 Creates a new feature request. When should_auto_fetch_evidence is true, supporting evidence is automatically gathered and used to generate the description.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 180 requests per minute
 
 `POST /feature-requests`
 
@@ -1358,7 +1443,7 @@ Permanently deletes a feature request and its associated evidence.
 
 Returns a single feature request by ID. Optionally includes evidence items when fetch_evidence is true.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /feature-requests/{id}`
 
@@ -1430,7 +1515,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 Toggles portal visibility for a set of accounts on a feature request. Idempotent — adding already-visible accounts or removing already-hidden accounts is a no-op. Note: visibility only takes effect when the Feature Requests tab is enabled in portal settings.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 180 requests per minute
 
 `POST /feature-requests/{id}/set-portal-visibility`
 
@@ -1451,7 +1536,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 Updates an existing feature request. Only provided fields are modified.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 180 requests per minute
 
 `PATCH /feature-requests/{id}`
 
@@ -1476,7 +1561,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 Creates an issue group and attaches its initial child issues atomically.
 
-**Rate limit:** 30 requests per minute
+**Rate limit:** 45 requests per minute
 
 `POST /issue-groups`
 
@@ -1517,7 +1602,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 Removes one child issue. An issue group must retain at least one child.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 180 requests per minute
 
 `DELETE /issue-groups/{issue_group_id}/children/{child_issue_id}`
 
@@ -1534,7 +1619,7 @@ Removes one child issue. An issue group must retain at least one child.
 
 Returns all issue statuses for the organization. Use `slug` as `state` in PATCH /issues and issue search filters.
 
-**Rate limit:** 30 requests per minute
+**Rate limit:** 60 requests per minute
 
 `GET /issue-statuses`
 
@@ -1569,6 +1654,8 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 Creates a new issue and its first message. Requires either an account_id or requester information.
 
+With draft=true, saves a new Slack draft in the owner's Drafts list and returns HTTP 201 with the draft ID and edit link. Only submitting the draft in Create Issue creates the issue and posts to Slack. Each call saves a separate draft. For replies on existing issues use POST /issues/{id}/draft-reply.
+
 Requester fields identify the customer, user_id or contact_id identifies the first-message author, and destination_metadata controls delivery. These choices are independent. If destination_metadata is omitted, the first message is an internal note and no customer is contacted. See the request-field descriptions and examples for destination-specific requirements.
 
 **Rate limit:** 30 requests per minute
@@ -1591,7 +1678,8 @@ Top-level body-field flags are listed below. Required indicates a required prope
 | `--custom-fields` | `object[]` | No | An array of custom fields to be used on this issue. |
 | `--custom-issue-source-id` | `string` | No | The ID of a custom issue source (created in the App Directory under Chat > Add Custom Chat App). Sets the issue source to the custom source's slug. Use this for channels Pylon doesn't natively support (e.g. WeChat). Cannot be combined with destination_metadata. |
 | `--customer-portal-visible` | `boolean` | No | Whether the issue should be visible in the customer portal. When destination is "customer_portal", this is set to true and cannot be false. |
-| `--destination-metadata` | `object` | No | Specifies if/how communication will be delivered to the customer. You can configure the issue to contact the requester via email, Slack, in-app chat, SMS, WhatsApp, make it available only in the customer portal, or keep it internal. If an external destination is specified, a message with the issue's BodyHTML will be delivered to the requester. The `customer_portal` destination requires Customer Portal to be enabled and creates a customer-visible message without external delivery. To avoid contacting the requester, omit destination_metadata from the create-issue request or specify the `internal` destination. If destination_metadata is provided, destination is required. |
+| `--destination-metadata` | `object` | No | Specifies if/how communication will be delivered to the customer. You can configure the issue to contact the requester via email, Slack, in-app chat, SMS, WhatsApp, Telegram, make it available only in the customer portal, or keep it internal. If an external destination is specified, a message with the issue's BodyHTML will be delivered to the requester. The `customer_portal` destination requires Customer Portal to be enabled and creates a customer-visible message without external delivery. To avoid contacting the requester, omit destination_metadata from the create-issue request or specify the `internal` destination. If destination_metadata is provided, destination is required. |
+| `--draft` | `boolean` | No | Currently supported for Slack only. Set to true to save a private new-issue draft without creating an issue or sending a message. Requires account_id, destination_metadata.destination="slack" and an explicit slack_channel_id. Only existing requesters and tags are supported. Omit type, created_at and customer author fields. Defaults to false. |
 | `--priority` | `urgent \| high \| medium \| low` | No | The priority of the issue. Can be one of: urgent, high, medium, or low. |
 | `--requester-avatar-url` | `string` | No | The URL of an avatar of the requester. |
 | `--requester-email` | `string` | No | The email of the customer this issue is for. Used when requester_id is omitted. If no matching contact exists, one will be created. When account_id is provided, the contact is found or created in that account. This does not control who authored the first message. |
@@ -1602,7 +1690,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 | `--team-id` | `string` | No | The ID of the team this issue should be assigned to. |
 | `--title` | `string` | Yes | The title of the issue. |
 | `--type` | `ticket` | No | Set to "ticket" to create the issue as a ticket. Issues with destination "slack" are otherwise created as conversations so that new top-level channel messages can be grouped into them; all other issues are created as tickets. |
-| `--user-id` | `string` | No | The internal Pylon user to attribute the first message to. This does not assign the user as the requester. Only one of user_id or contact_id can be provided. If neither is set, the API token's user is used. A token that acts as a non-admin teammate may only use that teammate's own ID. |
+| `--user-id` | `string` | No | For drafts, the owner must be an active human teammate with issue write access on the account. Defaults to the token's human user. Service and unlinked tokens must specify user_id. For immediate creation, the internal Pylon user to attribute the first message to. This does not assign the user as the requester. Only one of user_id or contact_id can be provided. If neither is set, the API token's user is used. A token that acts as a non-admin teammate may only use that teammate's own ID. |
 
 #### `pylon issues create-ai-response`
 
@@ -1703,7 +1791,7 @@ Permanently deletes an issue by ID.
 
 Returns a single issue by ID or issue number.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /issues/{id}`
 
@@ -1759,7 +1847,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 Returns a paginated list of issues created within a required time range (max 365 days). Results are sorted by created_at, newest first. To filter on updated_at or other timestamps, use POST /issues/search.
 
-**Rate limit:** 30 requests per minute
+**Rate limit:** 45 requests per minute
 
 `GET /issues`
 
@@ -1830,6 +1918,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 | `--body-html` | `string` | Yes | The body of the message in HTML. |
 | `--contact-id` | `string` | No | Optional contact ID to post the message as. Only one of user_id or contact_id can be provided. |
 | `--custom-source` | `object` | No |  |
+| `--disallow-state-transition` | `boolean` | No | Set to true to send this reply without automatically changing the issue's status. Triggers can still change the status. Defaults to false. |
 | `--email-info` | `object` | No | Recipient information for replies to email conversations. Provide at least one address across to_emails, cc_emails, and bcc_emails. Recipients are not inferred from the referenced message. |
 | `--message-id` | `string` | Yes | The top-level Pylon message ID to reply to, from the `id` field returned by GET /issues/{id}/messages. The message must belong to the issue in the request path and must be customer-visible, not an internal note. This selects the external conversation or thread where the reply is delivered. For email, it also sets the In-Reply-To and References chain. Do not use a provider-specific message ID or email_info.message_id. |
 | `--user-id` | `string` | No | Optional user ID to post the message as. Only one of user_id or contact_id can be provided. A token that acts as a non-admin teammate may only use that teammate's own ID. |
@@ -2002,7 +2091,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 Snoozes an issue until the specified date and time.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 180 requests per minute
 
 `POST /issues/{id}/snooze`
 
@@ -2022,7 +2111,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 Updates an existing issue. Only provided fields are modified.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 180 requests per minute
 
 `PATCH /issues/{id}`
 
@@ -2058,7 +2147,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 By default, adds followers. To remove followers, set the operation field to "remove".
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 180 requests per minute
 
 `POST /issues/{id}/followers`
 
@@ -2080,7 +2169,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 Returns the list of followers for the specified issue.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /issues/{id}/followers`
 
@@ -2109,7 +2198,7 @@ Permanently deletes a message from an issue and its connected external system.
 
 Returns a single message. When has_full_body is true, full_message_html contains the full original email, including quoted history and any answers typed inline inside it that message_html omits.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 240 requests per minute
 
 `GET /issues/{id}/messages/{message_id}`
 
@@ -2126,7 +2215,7 @@ Set public_only=true to exclude internal notes and hidden messages and remove in
 
 To post a reply, use the message's top-level id—not thread_id or email_info.message_id. To post an internal note, use an internal thread's thread_id or an internal note's top-level id. Omit both limit and cursor to return all messages; when cursor is provided without limit, the page size defaults to 100.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 180 requests per minute
 
 `GET /issues/{id}/messages`
 
@@ -2163,7 +2252,8 @@ Top-level body-field flags are listed below. Required indicates a required prope
 #### `pylon issues messages update`
 
 Replaces the body of a message and syncs the edit to its connected channel (Slack, Microsoft Teams, Discord, Google Chat, Telegram, or the chat widget).
-Only messages authored by the API token's user can be edited. Emails, customer messages, and redacted messages cannot be edited.
+You can edit messages authored by the API token's user. With issue write access, you can also edit customer messages received through the issue's own custom source. These edits stay in Pylon.
+Emails, other customer messages, and redacted messages cannot be edited.
 Callers without issue write access can edit only their own internal notes.
 
 **Rate limit:** 30 requests per minute
@@ -2235,7 +2325,7 @@ Removing a reaction needs the same permissions as adding it.
 Get an issue's SLAs
 Returns the issue's current SLAs, newest first. Deleted SLAs are left out.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /issues/{id}/slas`
 
@@ -2251,7 +2341,7 @@ Returns the issue's current SLAs, newest first. Deleted SLAs are left out.
 
 Returns paginated CSAT and custom survey responses associated with an issue.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /issues/{id}/survey-responses`
 
@@ -2294,7 +2384,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 Returns all threads for the specified issue.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 240 requests per minute
 
 `GET /issues/{id}/threads`
 
@@ -2310,7 +2400,7 @@ Returns all threads for the specified issue.
 
 Returns voice call records for the specified phone issue. Each call includes its participants and its recordings, with parsed transcript segments and a presigned download URL for the audio file. Recordings whose transcript has not yet completed are omitted; refetch later to see them.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 240 requests per minute
 
 `GET /issues/{id}/voice-calls`
 
@@ -2326,7 +2416,7 @@ Returns voice call records for the specified phone issue. Each call includes its
 
 Returns a single knowledge base by ID.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /knowledge-bases/{id}`
 
@@ -2338,7 +2428,7 @@ Returns a single knowledge base by ID.
 
 Returns all knowledge bases for the organization.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /knowledge-bases`
 
@@ -2350,7 +2440,7 @@ Returns all knowledge bases for the organization.
 
 Creates a new article within a knowledge base.
 
-**Rate limit:** 30 requests per minute
+**Rate limit:** 45 requests per minute
 
 `POST /knowledge-bases/{id}/articles`
 
@@ -2393,7 +2483,7 @@ Permanently deletes an article from the knowledge base.
 
 Returns a single article by ID within the specified knowledge base.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /knowledge-bases/{id}/articles/{article_id}`
 
@@ -2407,7 +2497,7 @@ Returns a single article by ID within the specified knowledge base.
 
 Returns a paginated list of articles for the specified knowledge base.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 240 requests per minute
 
 `GET /knowledge-bases/{id}/articles`
 
@@ -2418,6 +2508,19 @@ Returns a paginated list of articles for the specified knowledge base.
 | `--limit` | `integer (int64)` | No | The number of articles to fetch. Defaults to 100. Must be greater than 0 and less than 1000. |
 | `--language` | `string` | No | The language code to fetch articles in. If not provided, returns the default language. |
 | `--media` | `all \| none` | No | Controls whether embedded media is included in article HTML. Valid values are all (default) and none. When set to none, embedded images, video, audio, and inline media are removed while descriptive text and standard links are preserved. |
+
+#### `pylon knowledge-bases articles publish-translations`
+
+Queues regeneration and publication of missing or outdated Auto-translate languages for one published article. Uses the published source version, even when a newer draft exists. Manual translations are skipped and Auto-translate stays enabled. Requires article publishing permission and Auto-translate access. One request covers all supported languages. The response confirms queueing only. Languages are skipped if the source version changes or Auto-translate is turned off before publication.
+
+**Rate limit:** 30 requests per minute
+
+`POST /knowledge-bases/{id}/articles/{article_id}/publish-translations`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--id` | `string` | Yes | The ID of the knowledge base. |
+| `--article-id` | `string` | Yes | The ID of the article. |
 
 #### `pylon knowledge-bases articles request-review`
 
@@ -2445,7 +2548,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 Updates an existing article. Only provided fields are modified.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 180 requests per minute
 
 `PATCH /knowledge-bases/{id}/articles/{article_id}`
 
@@ -2482,7 +2585,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 Creates a new collection within a knowledge base.
 
-**Rate limit:** 30 requests per minute
+**Rate limit:** 45 requests per minute
 
 `POST /knowledge-bases/{id}/collections`
 
@@ -2519,7 +2622,7 @@ Permanently deletes a collection and all articles within it from the knowledge b
 
 Returns a single collection by ID within the specified knowledge base.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 240 requests per minute
 
 `GET /knowledge-bases/{id}/collections/{collection_id}`
 
@@ -2532,7 +2635,7 @@ Returns a single collection by ID within the specified knowledge base.
 
 Returns all collections for the specified knowledge base.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 240 requests per minute
 
 `GET /knowledge-bases/{id}/collections`
 
@@ -2544,7 +2647,7 @@ Returns all collections for the specified knowledge base.
 
 Updates an existing collection. Only provided fields are modified.
 
-**Rate limit:** 30 requests per minute
+**Rate limit:** 45 requests per minute
 
 `PATCH /knowledge-bases/{id}/collections/{collection_id}`
 
@@ -2572,7 +2675,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 Creates a path redirect within a knowledge base, mapping a source path to an article or collection.
 
-**Rate limit:** 30 requests per minute
+**Rate limit:** 45 requests per minute
 
 `POST /knowledge-bases/{id}/route-redirects`
 
@@ -2608,7 +2711,7 @@ Deletes a path redirect from a knowledge base. Requires knowledge base admin per
 
 Returns every path redirect in a knowledge base.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /knowledge-bases/{id}/route-redirects`
 
@@ -2624,7 +2727,7 @@ Returns every path redirect in a knowledge base.
 
 Returns a theme's editable files, including current draft and published content.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /knowledge-bases/{id}/themes/{theme_id}`
 
@@ -2650,7 +2753,7 @@ Promotes all current draft files to their published versions. Changes become liv
 
 Replaces one or more complete theme files in a single atomic draft update. Use the publish endpoint to make the changes live.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 180 requests per minute
 
 `PATCH /knowledge-bases/{id}/themes/{theme_id}`
 
@@ -2675,7 +2778,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 Returns all macro groups for the organization.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /macro-groups`
 
@@ -2687,7 +2790,7 @@ Returns all macro groups for the organization.
 
 Creates a new macro within the specified macro group.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 450 requests per minute
 
 `POST /macros`
 
@@ -2721,7 +2824,7 @@ Permanently deletes a macro by ID.
 
 Returns a single macro by ID.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /macros/{id}`
 
@@ -2733,7 +2836,7 @@ Returns a single macro by ID.
 
 Returns all macros for the organization. Optionally filter by macro group ID.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /macros`
 
@@ -2745,7 +2848,7 @@ Returns all macros for the organization. Optionally filter by macro group ID.
 
 Updates an existing macro by ID. All fields are optional; only provided fields will be updated.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 450 requests per minute
 
 `PATCH /macros/{id}`
 
@@ -2775,7 +2878,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 Returns the organization and user associated with the credentials used for authentication.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /me`
 
@@ -2819,7 +2922,7 @@ Permanently deletes a milestone by ID.
 
 Returns a single milestone by ID.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /milestones/{id}`
 
@@ -2853,7 +2956,7 @@ Timestamp values use RFC 3339 format, such as `2026-10-01T00:00:00Z`.
 
 Milestones belonging to an unlaunched project are not returned.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 240 requests per minute
 
 `POST /milestones/search`
 
@@ -2933,7 +3036,7 @@ Permanently deletes a project by ID.
 
 Returns a single project by ID.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /projects/{id}`
 
@@ -2972,7 +3075,7 @@ Timestamp values use RFC 3339 format, such as `2026-10-01T00:00:00Z`.
 
 Set `field` to the custom field's slug.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 240 requests per minute
 
 `POST /projects/search`
 
@@ -3016,6 +3119,37 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 ---
 
+### `pylon qa grades`
+
+#### `pylon qa grades list`
+
+Compare original AI grades with final grades. Submitted reviews replace standalone AI rows. Drafts are excluded.
+Requires Human QA, issue read access and QA read or workspace admin permission. Agent targets also require Agent QA results access.
+Only visible issues are included. Continue while pagination is present, even on an empty page.
+
+**Rate limit:** 30 requests per minute
+
+`GET /qa/grades`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--cursor` | `string` | No | The previous page's opaque cursor. Keep the same filters and caller. |
+| `--limit` | `integer (int64)` | No | Grades per page. Defaults to 100, maximum 200. |
+| `--start-time` | `string (date-time)` | No | Inclusive last update time (RFC3339). |
+| `--end-time` | `string (date-time)` | No | Exclusive last update time (RFC3339). |
+| `--issue-id` | `string` | No |  |
+| `--rubric-id` | `string` | No |  |
+| `--metric-id` | `string` | No |  |
+| `--target` | `issue \| teammate \| agent` | No |  |
+| `--teammate-user-id` | `string` | No | The teammate being graded. |
+| `--agent-id` | `string` | No | The agent being graded. |
+| `--reviewer-user-id` | `string` | No | The person who submitted the grade or override. |
+| `--source` | `ai \| human_qa \| override` | No |  |
+| `--reviewed-by-human` | `boolean` | No |  |
+| `--is-overridden` | `boolean` | No |  |
+
+---
+
 ### `pylon qa scores`
 
 #### `pylon qa scores list`
@@ -3044,7 +3178,7 @@ A page can have fewer than limit grades, including zero. Continue while paginati
 Get SLAs changed since a time
 Returns SLAs in the order they last changed, oldest first, including deleted SLAs.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /slas`
 
@@ -3062,7 +3196,7 @@ Returns SLAs in the order they last changed, oldest first, including deleted SLA
 
 Returns a single survey by ID.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /surveys/{id}`
 
@@ -3074,7 +3208,7 @@ Returns a single survey by ID.
 
 Returns all surveys for the organization.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /surveys`
 
@@ -3094,7 +3228,7 @@ See [Search filters](https://docs.usepylon.com/pylon-docs/developer/api/conventi
 
 Timestamp values use RFC 3339 format, such as `2026-10-01T00:00:00Z`.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 240 requests per minute
 
 `POST /surveys/search`
 
@@ -3117,7 +3251,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 Returns paginated survey responses visible to the caller, optionally filtered by time range, account, or contact.
 Responses to surveys on issues the caller cannot read are omitted, so a page can hold fewer than limit responses, even none. Keep requesting with pagination.cursor while has_next_page is true.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /surveys/{id}/responses`
 
@@ -3139,7 +3273,7 @@ Responses to surveys on issues the caller cannot read are omitted, so a page can
 
 Creates a new tag with the specified value and object type.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 450 requests per minute
 
 `POST /tags`
 
@@ -3169,7 +3303,7 @@ Permanently deletes a tag by ID.
 
 Returns a single tag by ID.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /tags/{id}`
 
@@ -3181,7 +3315,7 @@ Returns a single tag by ID.
 
 Returns all tags for the organization.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /tags`
 
@@ -3189,7 +3323,7 @@ Returns all tags for the organization.
 
 Returns tags the caller can read, newest first, optionally narrowed to one object type and to values containing search_text.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 240 requests per minute
 
 `POST /tags/search`
 
@@ -3208,7 +3342,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 Updates an existing tag. Only provided fields are modified.
 
-**Rate limit:** 30 requests per minute
+**Rate limit:** 45 requests per minute
 
 `PATCH /tags/{id}`
 
@@ -3233,7 +3367,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 Returns all task statuses for the organization.
 
-**Rate limit:** 30 requests per minute
+**Rate limit:** 60 requests per minute
 
 `GET /task-statuses`
 
@@ -3286,7 +3420,7 @@ Permanently deletes a task by ID.
 
 Returns a single task by ID.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /tasks/{id}`
 
@@ -3383,7 +3517,7 @@ Timestamp values use RFC 3339 format, such as `2026-10-01T00:00:00Z`.
 
 Set `field` to the custom field's slug.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 240 requests per minute
 
 `POST /tasks/search`
 
@@ -3437,7 +3571,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 Creates a new comment on a task. The authenticated user is the author.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 180 requests per minute
 
 `POST /tasks/{id}/comments`
 
@@ -3471,7 +3605,7 @@ Deletes an existing comment. Only the original author can delete their comment.
 
 Returns all comments for a task, ordered by creation time.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /tasks/{id}/comments`
 
@@ -3483,7 +3617,7 @@ Returns all comments for a task, ordered by creation time.
 
 Updates an existing comment. Only the original author can update their comment.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 180 requests per minute
 
 `PATCH /tasks/{id}/comments/{comment_id}`
 
@@ -3509,7 +3643,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 Creates a new team with a name and optional member list. Optionally sets how the team
 assigns issues and creates its recurring assignment schedule in the same call.
 
-**Rate limit:** 30 requests per minute
+**Rate limit:** 45 requests per minute
 
 `POST /teams`
 
@@ -3543,7 +3677,7 @@ Teams referenced by other configuration or owning internal accounts cannot be de
 Returns a single team by ID, with how it assigns issues and its recurring assignment
 schedule if it has one.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /teams/{id}`
 
@@ -3556,7 +3690,7 @@ schedule if it has one.
 Returns all teams for the organization, each with how it assigns issues and its recurring
 assignment schedule if it has one.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /teams`
 
@@ -3566,7 +3700,7 @@ Updates an existing team, including how it assigns issues and its recurring assi
 schedule. Only provided fields are modified; supplying schedule.blocks replaces the whole
 rotation, and omitting it leaves the rotation unchanged.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 180 requests per minute
 
 `PATCH /teams/{id}`
 
@@ -3593,7 +3727,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 Returns a single ticket form by ID.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /ticket-forms/{id}`
 
@@ -3605,7 +3739,7 @@ Returns a single ticket form by ID.
 
 Returns all ticket forms for the organization.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /ticket-forms`
 
@@ -3658,7 +3792,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 Returns a single training data configuration by ID.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /training-data/{id}`
 
@@ -3670,7 +3804,7 @@ Returns a single training data configuration by ID.
 
 Returns all training data configurations for the organization.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /training-data`
 
@@ -3745,7 +3879,7 @@ Permission and issue access rule filters use the same filter shape that search e
 a filter the API can't represent is omitted and marked filter_unsupported. A "current_user"
 value in a filter means the user the permission is checked for.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /user-roles`
 
@@ -3757,7 +3891,7 @@ value in a filter means the user the permission is checked for.
 
 Returns the built-in and custom user statuses for the organization. Use `slug` in a team's `assignment_configuration.assignable_user_statuses`.
 
-**Rate limit:** 30 requests per minute
+**Rate limit:** 60 requests per minute
 
 `GET /user-statuses`
 
@@ -3769,7 +3903,7 @@ Returns the built-in and custom user statuses for the organization. Use `slug` i
 
 Returns a single user by ID.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /users/{id}`
 
@@ -3800,7 +3934,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 Returns all users for the organization.
 
-**Rate limit:** 300 requests per minute
+**Rate limit:** 600 requests per minute
 
 `GET /users`
 
@@ -3823,7 +3957,7 @@ See [Search filters](https://docs.usepylon.com/pylon-docs/developer/api/conventi
 
 Use `updated_at` to filter on the user record's stored update timestamp. Timestamp values use RFC 3339 format, such as `2026-10-01T00:00:00Z`.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 240 requests per minute
 
 `POST /users/search`
 
@@ -3840,8 +3974,10 @@ Top-level body-field flags are listed below. Required indicates a required prope
 #### `pylon users update`
 
 Updates an existing user. Only provided fields are modified.
+Requires users settings write access. Changing another user's `status` alone needs nothing more.
+Changing any other field of another user, or `role_id` or `is_deactivated` for anyone, requires admin permissions.
 
-**Rate limit:** 120 requests per minute
+**Rate limit:** 180 requests per minute
 
 `PATCH /users/{id}`
 
@@ -3861,6 +3997,88 @@ Top-level body-field flags are listed below. Required indicates a required prope
 | `--reassign-open-issues-to-user-id` | `string` | No | The ID of the user to reassign the deactivated user's open issues to. Only valid with `is_deactivated: true`. If omitted, the issues are unassigned. |
 | `--role-id` | `string` | No | The role_id of the user. |
 | `--status` | `string` | No | The new status for the user: `active`, `away`, `out_of_office`, or a custom status slug from GET /user-statuses. |
+
+---
+
+### `pylon webhook-endpoints`
+
+#### `pylon webhook-endpoints create`
+
+Registers an outbound webhook endpoint. Use its ID in a trigger's "Send webhook" action to start delivery.
+Save the signing secret from this response. Pylon only returns it when you create the endpoint.
+Requires `write:webhooks_settings`.
+
+**Rate limit:** 45 requests per minute
+
+`POST /webhook-endpoints`
+
+Required request body: supply `--json <JSON|->` or individual body-field flags.
+
+Top-level body-field flags are listed below. Required indicates a required property in the body, which can also be supplied through `--json`.
+
+| Flag | Type | Required in body | Description |
+|------|------|------------------|-------------|
+| `--headers` | `object[]` | No | Headers Pylon adds to each request. Mark credentials is_secret so they're encrypted and hidden on read. |
+| `--method` | `string` | No | The HTTP method: GET, POST, PUT, PATCH, or DELETE. Defaults to POST. |
+| `--name` | `string` | Yes | The webhook endpoint's name. |
+| `--target` | `string` | Yes | The URL Pylon sends to. |
+
+#### `pylon webhook-endpoints delete`
+
+Trigger actions that use this endpoint stop sending webhooks. Requires `write:webhooks_settings`.
+
+**Rate limit:** 30 requests per minute
+
+`DELETE /webhook-endpoints/{id}`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--id` | `string` | Yes | The ID of the webhook endpoint. |
+
+#### `pylon webhook-endpoints get`
+
+Returns an outbound webhook endpoint without its signing secret.
+Requires `read:webhooks_settings`.
+
+**Rate limit:** 600 requests per minute
+
+`GET /webhook-endpoints/{id}`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--id` | `string` | Yes | The ID of the webhook endpoint. |
+
+#### `pylon webhook-endpoints list`
+
+Lists the organization's outbound webhook endpoints without signing secrets.
+Requires `read:webhooks_settings`.
+
+**Rate limit:** 600 requests per minute
+
+`GET /webhook-endpoints`
+
+#### `pylon webhook-endpoints update`
+
+Changes only the fields provided. Requires `write:webhooks_settings`.
+
+**Rate limit:** 45 requests per minute
+
+`PATCH /webhook-endpoints/{id}`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--id` | `string` | Yes | The ID of the webhook endpoint. |
+
+Optional request body: supply `--json <JSON|->` or individual body-field flags.
+
+Top-level body-field flags are listed below. Required indicates a required property in the body, which can also be supplied through `--json`.
+
+| Flag | Type | Required in body | Description |
+|------|------|------------------|-------------|
+| `--headers` | `object[]` | No | Replaces all headers when present. Send an empty array to remove all headers. If the URL is unchanged, send the same key with is_secret set to true and value set to "********" to keep a secret. |
+| `--method` | `string` | No | The HTTP method: GET, POST, PUT, PATCH, or DELETE. |
+| `--name` | `string` | No | The webhook endpoint's name. |
+| `--target` | `string` | No | The URL Pylon sends to. If you change any part of the URL, send new values for any secret headers you want to keep. |
 
 ---
 

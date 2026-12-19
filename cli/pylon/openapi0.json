@@ -201,6 +201,16 @@
         },
         "description": ""
       },
+      "CreateIssueDraftResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/CreateIssueDraftResponseBody"
+            }
+          }
+        },
+        "description": ""
+      },
       "CreateIssueGroupResponse": {
         "content": {
           "application/json": {
@@ -360,6 +370,33 @@
           "application/json": {
             "schema": {
               "$ref": "#/components/schemas/CreateTrainingDataResponseBody"
+            }
+          }
+        },
+        "description": ""
+      },
+      "CreateWebhookEndpointResponse": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "basic": {
+                "summary": "Created webhook endpoint",
+                "value": {
+                  "data": {
+                    "created_at": "2026-01-02T15:04:05Z",
+                    "headers": [],
+                    "id": "123e4567-e89b-42d3-a456-426614174000",
+                    "method": "POST",
+                    "name": "Escalations",
+                    "target": "https://hooks.example.com/pylon"
+                  },
+                  "request_id": "req_123",
+                  "signing_secret": "example_signing_secret"
+                }
+              }
+            },
+            "schema": {
+              "$ref": "#/components/schemas/CreateWebhookEndpointResponseBody"
             }
           }
         },
@@ -580,6 +617,26 @@
           "application/json": {
             "schema": {
               "$ref": "#/components/schemas/DeleteTrainingDataDocumentsResponseBody"
+            }
+          }
+        },
+        "description": ""
+      },
+      "DeleteWebhookEndpointResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/DeleteWebhookEndpointResponseBody"
+            }
+          }
+        },
+        "description": ""
+      },
+      "EraseContactsResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/EraseContactsResponseBody"
             }
           }
         },
@@ -1068,6 +1125,16 @@
         },
         "description": ""
       },
+      "GetQAGradesResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GetQAGradesResponseBody"
+            }
+          }
+        },
+        "description": ""
+      },
       "GetQAScoresResponse": {
         "content": {
           "application/json": {
@@ -1278,6 +1345,26 @@
         },
         "description": ""
       },
+      "GetWebhookEndpointResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/WebhookEndpointResponseBody"
+            }
+          }
+        },
+        "description": ""
+      },
+      "GetWebhookEndpointsResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GetWebhookEndpointsResponseBody"
+            }
+          }
+        },
+        "description": ""
+      },
       "ImportContactResponse": {
         "content": {
           "application/json": {
@@ -1468,6 +1555,16 @@
         },
         "description": ""
       },
+      "MutateBroadcastResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/MutateBroadcastResponseBody"
+            }
+          }
+        },
+        "description": ""
+      },
       "PayloadTooLargeApiResponse": {
         "content": {
           "application/json": {
@@ -1477,6 +1574,16 @@
           }
         },
         "description": "The uploaded file is too large."
+      },
+      "PublishArticleTranslationsResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PublishArticleTranslationsResponseBody"
+            }
+          }
+        },
+        "description": ""
       },
       "PublishKnowledgeBaseThemeResponse": {
         "content": {
@@ -2006,6 +2113,16 @@
           "application/json": {
             "schema": {
               "$ref": "#/components/schemas/UpdateUserResponseBody"
+            }
+          }
+        },
+        "description": ""
+      },
+      "UpdateWebhookEndpointResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/WebhookEndpointResponseBody"
             }
           }
         },
@@ -3102,6 +3219,11 @@
             "type": "string",
             "x-go-name": "OwnerID"
           },
+          "revision": {
+            "description": "Opaque saved-state revision for updates and sends.",
+            "type": "string",
+            "x-go-name": "Revision"
+          },
           "scheduled_for": {
             "description": "Scheduled time for a one-off broadcast, when set.",
             "format": "date-time",
@@ -3152,6 +3274,7 @@
           "message_html",
           "name",
           "owner_id",
+          "revision",
           "send_method",
           "state",
           "updated_at",
@@ -4170,6 +4293,11 @@
             "type": "boolean",
             "x-go-name": "Reused"
           },
+          "revision": {
+            "description": "Opaque saved-state revision for subsequent updates or sends.",
+            "type": "string",
+            "x-go-name": "Revision"
+          },
           "send_method": {
             "description": "Current campaign kind, including changes made in the editor since creation.",
             "type": "string",
@@ -4196,6 +4324,7 @@
           "id",
           "owner_id",
           "reused",
+          "revision",
           "send_method",
           "state",
           "url"
@@ -4904,6 +5033,43 @@
         "type": "object",
         "x-go-package": "pylon/api/apiserver/endpoints"
       },
+      "CreateIssueDraftResponseBody": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/CreateIssueDraftResponseData"
+          },
+          "request_id": {
+            "type": "string",
+            "x-go-name": "RequestID"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "type": "object",
+        "x-go-package": "pylon/api/apiserver/endpoints"
+      },
+      "CreateIssueDraftResponseData": {
+        "properties": {
+          "id": {
+            "description": "The draft ID.",
+            "type": "string",
+            "x-go-name": "ID"
+          },
+          "link": {
+            "description": "Opens this draft in Create Issue for its owner.",
+            "type": "string",
+            "x-go-name": "Link"
+          }
+        },
+        "required": [
+          "id",
+          "link"
+        ],
+        "type": "object",
+        "x-go-package": "pylon/api/apiserver/endpoints"
+      },
       "CreateIssueGroupRequestBody": {
         "properties": {
           "child_issue_ids": {
@@ -5115,6 +5281,11 @@
           "custom_source": {
             "$ref": "#/components/schemas/CustomSourceInfo"
           },
+          "disallow_state_transition": {
+            "description": "Set to true to send this reply without automatically changing the issue's status. Triggers can still change the status. Defaults to false.",
+            "type": "boolean",
+            "x-go-name": "DisallowStateTransition"
+          },
           "email_info": {
             "$ref": "#/components/schemas/CreateIssueReplyEmailInfo"
           },
@@ -5236,6 +5407,11 @@
           "destination_metadata": {
             "$ref": "#/components/schemas/DestinationMetadata"
           },
+          "draft": {
+            "description": "Currently supported for Slack only. Set to true to save a private new-issue draft without creating an issue or sending a message. Requires account_id, destination_metadata.destination=\"slack\" and an explicit slack_channel_id. Only existing requesters and tags are supported. Omit type, created_at and customer author fields. Defaults to false.",
+            "type": "boolean",
+            "x-go-name": "Draft"
+          },
           "priority": {
             "description": "The priority of the issue. Can be one of: urgent, high, medium, or low.",
             "enum": [
@@ -5300,7 +5476,7 @@
             "x-go-name": "Type"
           },
           "user_id": {
-            "description": "The internal Pylon user to attribute the first message to. This does not assign the user as the requester. Only one of user_id or contact_id can be provided. If neither is set, the API token's user is used. A token that acts as a non-admin teammate may only use that teammate's own ID.",
+            "description": "For drafts, the owner must be an active human teammate with issue write access on the account. Defaults to the token's human user. Service and unlinked tokens must specify user_id. For immediate creation, the internal Pylon user to attribute the first message to. This does not assign the user as the requester. Only one of user_id or contact_id can be provided. If neither is set, the API token's user is used. A token that acts as a non-admin teammate may only use that teammate's own ID.",
             "type": "string",
             "x-go-name": "UserID"
           }
@@ -5881,6 +6057,63 @@
         "type": "object",
         "x-go-package": "pylon/api/apiserver/endpoints"
       },
+      "CreateWebhookEndpointRequestBody": {
+        "properties": {
+          "headers": {
+            "description": "Headers Pylon adds to each request. Mark credentials is_secret so they're encrypted and hidden on read.",
+            "items": {
+              "$ref": "#/components/schemas/WebhookEndpointHeader"
+            },
+            "type": "array",
+            "x-go-name": "Headers"
+          },
+          "method": {
+            "description": "The HTTP method: GET, POST, PUT, PATCH, or DELETE. Defaults to POST.",
+            "type": "string",
+            "x-go-name": "Method"
+          },
+          "name": {
+            "description": "The webhook endpoint's name.",
+            "type": "string",
+            "x-go-name": "Name"
+          },
+          "target": {
+            "description": "The URL Pylon sends to.",
+            "type": "string",
+            "x-go-name": "Target"
+          }
+        },
+        "required": [
+          "name",
+          "target"
+        ],
+        "type": "object",
+        "x-go-package": "pylon/api/apiserver/endpoints"
+      },
+      "CreateWebhookEndpointResponseBody": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/WebhookEndpoint"
+          },
+          "request_id": {
+            "description": "The request ID for tracking.",
+            "type": "string",
+            "x-go-name": "RequestID"
+          },
+          "signing_secret": {
+            "description": "The secret used to verify Pylon's signature on each request. Returned only on creation.",
+            "type": "string",
+            "x-go-name": "SigningSecret"
+          }
+        },
+        "required": [
+          "data",
+          "request_id",
+          "signing_secret"
+        ],
+        "type": "object",
+        "x-go-package": "pylon/api/apiserver/endpoints"
+      },
       "CustomActivity": {
         "properties": {
           "account_id": {
@@ -6284,8 +6517,24 @@
         "type": "object",
         "x-go-package": "pylon/api/apiserver/endpoints"
       },
+      "DeleteAccountRequestBody": {
+        "properties": {
+          "erase": {
+            "description": "Erase the account's personal data, including its contacts and every issue on the account, before deleting it. Only available to admins.\nThe erasure runs in the background: the response is 202 with the ID of the job that performs it. Erasure can't be undone.",
+            "type": "boolean",
+            "x-go-name": "Erase"
+          }
+        },
+        "type": "object",
+        "x-go-package": "pylon/api/apiserver/endpoints"
+      },
       "DeleteAccountResponseBody": {
         "properties": {
+          "job_id": {
+            "description": "The ID of the background job erasing and deleting the account. Only set when `erase` is true.",
+            "type": "string",
+            "x-go-name": "JobID"
+          },
           "request_id": {
             "description": "The request ID for tracking.",
             "type": "string",
@@ -6340,8 +6589,24 @@
         "type": "object",
         "x-go-package": "pylon/api/apiserver/endpoints"
       },
+      "DeleteContactRequestBody": {
+        "properties": {
+          "erase": {
+            "description": "Erase the contact's personal data from its messages, issues and attachments before deleting it. Only available to admins.\nThe erasure runs in the background: the response is 202 with the ID of the job that performs it.",
+            "type": "boolean",
+            "x-go-name": "Erase"
+          }
+        },
+        "type": "object",
+        "x-go-package": "pylon/api/apiserver/endpoints"
+      },
       "DeleteContactResponseBody": {
         "properties": {
+          "job_id": {
+            "description": "The ID of the background job erasing and deleting the contact. Only set when `erase` is true.",
+            "type": "string",
+            "x-go-name": "JobID"
+          },
           "request_id": {
             "description": "The request ID for tracking.",
             "type": "string",
@@ -6584,8 +6849,22 @@
         "type": "object",
         "x-go-package": "pylon/api/apiserver/endpoints"
       },
+      "DeleteWebhookEndpointResponseBody": {
+        "properties": {
+          "request_id": {
+            "description": "The request ID for tracking.",
+            "type": "string",
+            "x-go-name": "RequestID"
+          }
+        },
+        "required": [
+          "request_id"
+        ],
+        "type": "object",
+        "x-go-package": "pylon/api/apiserver/endpoints"
+      },
       "DestinationMetadata": {
-        "description": "Specifies if/how communication will be delivered to the customer.\nYou can configure the issue to contact the requester via email, Slack, in-app chat, SMS, WhatsApp, make it available only in the customer portal, or keep it internal.\nIf an external destination is specified, a message with the issue's BodyHTML will be delivered to the requester. The `customer_portal` destination requires Customer Portal to be enabled and creates a customer-visible message without external delivery.\nTo avoid contacting the requester, omit destination_metadata from the create-issue request or specify the `internal` destination.\nIf destination_metadata is provided, destination is required.",
+        "description": "Specifies if/how communication will be delivered to the customer.\nYou can configure the issue to contact the requester via email, Slack, in-app chat, SMS, WhatsApp, Telegram, make it available only in the customer portal, or keep it internal.\nIf an external destination is specified, a message with the issue's BodyHTML will be delivered to the requester. The `customer_portal` destination requires Customer Portal to be enabled and creates a customer-visible message without external delivery.\nTo avoid contacting the requester, omit destination_metadata from the create-issue request or specify the `internal` destination.\nIf destination_metadata is provided, destination is required.",
         "properties": {
           "chat_widget_app_id": {
             "description": "The ID of the chat widget app to use for in-app chat.",
@@ -6593,7 +6872,7 @@
             "x-go-name": "ChatWidgetAppID"
           },
           "destination": {
-            "description": "The destination type of the issue. Can be \"email\", \"slack\", \"in_app_chat\", \"customer_portal\", \"sms\", \"whatsapp\", or \"internal\". Required when destination_metadata is provided. Use \"customer_portal\" for a customer-visible issue with no external delivery; Customer Portal must be enabled for the organization. To create an internal issue, omit destination_metadata or set this field to \"internal\".",
+            "description": "The destination type of the issue. Can be \"email\", \"slack\", \"in_app_chat\", \"customer_portal\", \"sms\", \"whatsapp\", \"telegram\", or \"internal\". Required when destination_metadata is provided. Use \"telegram\" to post the issue body into a Telegram chat linked to the issue's account; the issue needs an account with a linked Telegram chat and is sent as a Pylon user, so contact_id can't be used. Use \"customer_portal\" for a customer-visible issue with no external delivery; Customer Portal must be enabled for the organization. To create an internal issue, omit destination_metadata or set this field to \"internal\".",
             "enum": [
               "slack",
               "email",
@@ -6601,7 +6880,8 @@
               "customer_portal",
               "internal",
               "sms",
-              "whatsapp"
+              "whatsapp",
+              "telegram"
             ],
             "type": "string",
             "x-enumDescriptions": {
@@ -6611,9 +6891,10 @@
               "internal": "Keep the issue internal and don't contact the requester at all.",
               "slack": "Deliver to the issue's account's Slack channel.",
               "sms": "Deliver messages to the issue requester via SMS.",
+              "telegram": "Post messages into the issue's account's linked Telegram chat.",
               "whatsapp": "Deliver messages to the issue requester via WhatsApp."
             },
-            "x-go-enum-desc": "slack APIIssueDestinationSlack  Deliver to the issue's account's Slack channel.\nemail APIIssueDestinationEmail  Deliver messages to the issue requester via email.\nin_app_chat APIIssueDestinationChatWidget  Deliver messages to the issue requester via in-app chat.\ncustomer_portal APIIssueDestinationCustomerPortal  Make messages available in the customer portal without external delivery.\ninternal APIIssueDestinationInternal  Keep the issue internal and don't contact the requester at all.\nsms APIIssueDestinationSMS  Deliver messages to the issue requester via SMS.\nwhatsapp APIIssueDestinationWhatsApp  Deliver messages to the issue requester via WhatsApp.",
+            "x-go-enum-desc": "slack APIIssueDestinationSlack  Deliver to the issue's account's Slack channel.\nemail APIIssueDestinationEmail  Deliver messages to the issue requester via email.\nin_app_chat APIIssueDestinationChatWidget  Deliver messages to the issue requester via in-app chat.\ncustomer_portal APIIssueDestinationCustomerPortal  Make messages available in the customer portal without external delivery.\ninternal APIIssueDestinationInternal  Keep the issue internal and don't contact the requester at all.\nsms APIIssueDestinationSMS  Deliver messages to the issue requester via SMS.\nwhatsapp APIIssueDestinationWhatsApp  Deliver messages to the issue requester via WhatsApp.\ntelegram APIIssueDestinationTelegram  Post messages into the issue's account's linked Telegram chat.",
             "x-go-name": "Destination"
           },
           "email": {
@@ -6656,6 +6937,19 @@
             "description": "The ID of the Slack channel to start the conversation in, as returned in the account's `channels[].channel_id`. Only valid when destination is \"slack\". Must be a non-internal Slack channel connected to the issue's account. Defaults to the account's primary Slack channel.",
             "type": "string",
             "x-go-name": "SlackChannelID"
+          },
+          "telegram_channel_id": {
+            "description": "The ID of the Telegram chat to start the conversation in, as returned in the account's `channels[].channel_id`. Only valid when destination is \"telegram\". Must be a Telegram chat linked to the issue's account. Defaults to the account's linked Telegram chat.",
+            "type": "string",
+            "x-go-name": "TelegramChannelID"
+          },
+          "to_emails": {
+            "description": "Additional To addresses for the first email. Only valid when destination is \"email\". The requester stays first in To and remains the issue's requester. Omit this list or leave it empty to send only to the requester and any CC or BCC recipients. With a non-empty list, duplicate addresses are matched case-insensitively and kept once, in order of precedence from To to CC to BCC.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "x-go-name": "ToEmails"
           },
           "whatsapp_app_id": {
             "description": "The ID of the WhatsApp app to send messages from. Required if destination is \"whatsapp\" unless from_whatsapp_phone_number is provided. Deprecated: Use from_whatsapp_phone_number instead.",
@@ -6896,6 +7190,83 @@
         "type": "object",
         "x-go-package": "pylon/api/apiserver/apitypes"
       },
+      "EraseContactsMatch": {
+        "properties": {
+          "contact_ids": {
+            "description": "The IDs of the contacts with this address.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "x-go-name": "ContactIDs"
+          },
+          "email": {
+            "description": "The normalized email address.",
+            "type": "string",
+            "x-go-name": "Email"
+          }
+        },
+        "required": [
+          "contact_ids",
+          "email"
+        ],
+        "type": "object",
+        "x-go-package": "pylon/api/apiserver/endpoints"
+      },
+      "EraseContactsRequestBody": {
+        "properties": {
+          "emails": {
+            "description": "The email addresses to erase, from 1 to 100. Matching ignores case. Every contact with one of these addresses is erased.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "x-go-name": "Emails"
+          }
+        },
+        "required": [
+          "emails"
+        ],
+        "type": "object",
+        "x-go-package": "pylon/api/apiserver/endpoints"
+      },
+      "EraseContactsResponseBody": {
+        "properties": {
+          "job_id": {
+            "description": "The ID of the background job erasing the matched contacts. Only set when at least one address matched a contact.",
+            "type": "string",
+            "x-go-name": "JobID"
+          },
+          "matches": {
+            "description": "The addresses that matched at least one contact, with the contacts they matched.",
+            "items": {
+              "$ref": "#/components/schemas/EraseContactsMatch"
+            },
+            "type": "array",
+            "x-go-name": "Matches"
+          },
+          "not_found": {
+            "description": "The addresses that matched no contact. Nothing is erased for them.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "x-go-name": "NotFound"
+          },
+          "request_id": {
+            "description": "The request ID for tracking.",
+            "type": "string",
+            "x-go-name": "RequestID"
+          }
+        },
+        "required": [
+          "matches",
+          "not_found",
+          "request_id"
+        ],
+        "type": "object",
+        "x-go-package": "pylon/api/apiserver/endpoints"
+      },
       "ErrorApiResponseBody": {
         "properties": {
           "code": {
@@ -7068,6 +7439,16 @@
               "canceled"
             ],
             "x-go-name": "State"
+          },
+          "state_label": {
+            "description": "The workflow status label of the external issue, such as \"In Progress\" or \"In Review\", when synced from the source.",
+            "type": "string",
+            "x-go-name": "StateLabel"
+          },
+          "title": {
+            "description": "The title of the external issue, when synced from the source.",
+            "type": "string",
+            "x-go-name": "Title"
           }
         },
         "required": [
@@ -8499,6 +8880,31 @@
         "type": "object",
         "x-go-package": "pylon/api/apiserver/endpoints"
       },
+      "GetQAGradesResponseBody": {
+        "properties": {
+          "data": {
+            "description": "One row per submitted reviewer and metric, or one per metric on unreviewed scorecards.",
+            "items": {
+              "$ref": "#/components/schemas/QAGrade"
+            },
+            "type": "array",
+            "x-go-name": "Data"
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          },
+          "request_id": {
+            "type": "string",
+            "x-go-name": "RequestID"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "type": "object",
+        "x-go-package": "pylon/api/apiserver/endpoints"
+      },
       "GetQAScoresResponseBody": {
         "properties": {
           "data": {
@@ -8969,6 +9375,29 @@
           },
           "pagination": {
             "$ref": "#/components/schemas/Pagination"
+          },
+          "request_id": {
+            "description": "The request ID for tracking.",
+            "type": "string",
+            "x-go-name": "RequestID"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "type": "object",
+        "x-go-package": "pylon/api/apiserver/endpoints"
+      },
+      "GetWebhookEndpointsResponseBody": {
+        "properties": {
+          "data": {
+            "description": "The organization's webhook endpoints.",
+            "items": {
+              "$ref": "#/components/schemas/WebhookEndpoint"
+            },
+            "type": "array",
+            "x-go-name": "Data"
           },
           "request_id": {
             "description": "The request ID for tracking.",
@@ -11306,6 +11735,11 @@
             "description": "The ID of the contact.",
             "type": "string",
             "x-go-name": "ID"
+          },
+          "name": {
+            "description": "The display name of the contact.",
+            "type": "string",
+            "x-go-name": "Name"
           }
         },
         "required": [
@@ -11415,6 +11849,11 @@
             "description": "The ID of the team.",
             "type": "string",
             "x-go-name": "ID"
+          },
+          "name": {
+            "description": "The name of the team.",
+            "type": "string",
+            "x-go-name": "Name"
           }
         },
         "required": [
@@ -11434,6 +11873,11 @@
             "description": "The ID of the user.",
             "type": "string",
             "x-go-name": "ID"
+          },
+          "name": {
+            "description": "The display name of the user.",
+            "type": "string",
+            "x-go-name": "Name"
           }
         },
         "required": [
@@ -11458,6 +11902,23 @@
         },
         "type": "object",
         "x-go-package": "pylon/api/apiserver/apitypes"
+      },
+      "MutateBroadcastResponseBody": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Broadcast"
+          },
+          "request_id": {
+            "type": "string",
+            "x-go-name": "RequestID"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "type": "object",
+        "x-go-package": "pylon/api/apiserver/endpoints"
       },
       "NumberMetadata": {
         "properties": {
@@ -11642,6 +12103,46 @@
         "type": "object",
         "x-go-package": "pylon/api/apiserver/apitypes"
       },
+      "PublishArticleTranslationsData": {
+        "properties": {
+          "article_version_id": {
+            "description": "The published source version used for translation.",
+            "type": "string",
+            "x-go-name": "ArticleVersionID"
+          },
+          "queued_languages": {
+            "description": "Language codes queued for publication. Empty if no translations need publishing.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "x-go-name": "QueuedLanguages"
+          }
+        },
+        "required": [
+          "article_version_id",
+          "queued_languages"
+        ],
+        "type": "object",
+        "x-go-package": "pylon/api/apiserver/endpoints"
+      },
+      "PublishArticleTranslationsResponseBody": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PublishArticleTranslationsData"
+          },
+          "request_id": {
+            "type": "string",
+            "x-go-name": "RequestID"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "type": "object",
+        "x-go-package": "pylon/api/apiserver/endpoints"
+      },
       "PublishKnowledgeBaseThemeResponseBody": {
         "properties": {
           "data": {
@@ -11659,6 +12160,192 @@
         ],
         "type": "object",
         "x-go-package": "pylon/api/apiserver/endpoints"
+      },
+      "QAGrade": {
+        "properties": {
+          "agent_id": {
+            "nullable": true,
+            "type": "string",
+            "x-go-name": "AgentID"
+          },
+          "ai_level": {
+            "nullable": true,
+            "type": "string",
+            "x-go-name": "AILevel"
+          },
+          "ai_option_id": {
+            "nullable": true,
+            "type": "string",
+            "x-go-name": "AIOptionID"
+          },
+          "ai_option_label": {
+            "nullable": true,
+            "type": "string",
+            "x-go-name": "AIOptionLabel"
+          },
+          "ai_outcome": {
+            "description": "Original AI result. Null for a human-only metric.\n\nKnown values: `pass`, `fail`, `not_applicable`. This list is not exhaustive.",
+            "nullable": true,
+            "type": "string",
+            "x-extensible-enum": [
+              "pass",
+              "fail",
+              "not_applicable"
+            ],
+            "x-go-name": "AIOutcome"
+          },
+          "ai_rubric_score": {
+            "description": "Original weighted percentage for the whole rubric, null if nothing was scored.",
+            "format": "double",
+            "nullable": true,
+            "type": "number",
+            "x-go-name": "AIRubricScore"
+          },
+          "evaluation_id": {
+            "description": "The evaluation pinned to this review, or the latest completed evaluation.",
+            "type": "string",
+            "x-go-name": "EvaluationID"
+          },
+          "final_level": {
+            "nullable": true,
+            "type": "string",
+            "x-go-name": "FinalLevel"
+          },
+          "final_option_id": {
+            "nullable": true,
+            "type": "string",
+            "x-go-name": "FinalOptionID"
+          },
+          "final_option_label": {
+            "nullable": true,
+            "type": "string",
+            "x-go-name": "FinalOptionLabel"
+          },
+          "final_outcome": {
+            "description": "Known values: `pass`, `fail`, `not_applicable`. This list is not exhaustive.",
+            "type": "string",
+            "x-extensible-enum": [
+              "pass",
+              "fail",
+              "not_applicable"
+            ],
+            "x-go-name": "FinalOutcome"
+          },
+          "final_rubric_score": {
+            "description": "Final weighted percentage for the whole rubric, null if nothing was scored.",
+            "format": "double",
+            "nullable": true,
+            "type": "number",
+            "x-go-name": "FinalRubricScore"
+          },
+          "id": {
+            "description": "The submitted grade ID or, for an unreviewed scorecard, the metric result ID.",
+            "type": "string",
+            "x-go-name": "ID"
+          },
+          "is_overridden": {
+            "description": "True when the reviewer changed the AI outcome or selected a different option.",
+            "type": "boolean",
+            "x-go-name": "IsOverridden"
+          },
+          "issue_id": {
+            "type": "string",
+            "x-go-name": "IssueID"
+          },
+          "metric_id": {
+            "type": "string",
+            "x-go-name": "MetricID"
+          },
+          "metric_name": {
+            "type": "string",
+            "x-go-name": "MetricName"
+          },
+          "review_id": {
+            "nullable": true,
+            "type": "string",
+            "x-go-name": "ReviewID"
+          },
+          "reviewed_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string",
+            "x-go-name": "ReviewedAt"
+          },
+          "reviewed_by_human": {
+            "description": "Includes unchanged approvals and direct human overrides.",
+            "type": "boolean",
+            "x-go-name": "ReviewedByHuman"
+          },
+          "reviewer_note": {
+            "description": "The reviewer's note on this grade, or null when no note was written.",
+            "nullable": true,
+            "type": "string",
+            "x-go-name": "ReviewerNote"
+          },
+          "reviewer_user_id": {
+            "nullable": true,
+            "type": "string",
+            "x-go-name": "ReviewerUserID"
+          },
+          "rubric_id": {
+            "type": "string",
+            "x-go-name": "RubricID"
+          },
+          "rubric_name": {
+            "type": "string",
+            "x-go-name": "RubricName"
+          },
+          "source": {
+            "description": "Known values: `ai`, `human_qa`, `override`. This list is not exhaustive.",
+            "type": "string",
+            "x-extensible-enum": [
+              "ai",
+              "human_qa",
+              "override"
+            ],
+            "x-go-name": "Source"
+          },
+          "target": {
+            "description": "Known values: `issue`, `teammate`, `agent`. This list is not exhaustive.",
+            "type": "string",
+            "x-extensible-enum": [
+              "issue",
+              "teammate",
+              "agent"
+            ],
+            "x-go-name": "Target"
+          },
+          "teammate_user_id": {
+            "nullable": true,
+            "type": "string",
+            "x-go-name": "TeammateUserID"
+          },
+          "updated_at": {
+            "description": "Last change to the grade or its scorecard.",
+            "format": "date-time",
+            "type": "string",
+            "x-go-name": "UpdatedAt"
+          }
+        },
+        "required": [
+          "evaluation_id",
+          "final_outcome",
+          "id",
+          "is_overridden",
+          "issue_id",
+          "metric_id",
+          "metric_name",
+          "reviewed_by_human",
+          "reviewer_note",
+          "rubric_id",
+          "rubric_name",
+          "source",
+          "target",
+          "updated_at"
+        ],
+        "type": "object",
+        "x-go-name": "Grade",
+        "x-go-package": "pylon/core/qa/humanqascores"
       },
       "QAScore": {
         "properties": {
@@ -12778,6 +13465,21 @@
         },
         "type": "object",
         "x-go-package": "pylon/api/apiserver/apitypes"
+      },
+      "SendBroadcastInput": {
+        "properties": {
+          "expected_revision": {
+            "description": "Revision from the latest read of the unscheduled draft.",
+            "type": "string",
+            "x-go-name": "ExpectedRevision"
+          }
+        },
+        "required": [
+          "expected_revision"
+        ],
+        "type": "object",
+        "x-go-name": "SendInput",
+        "x-go-package": "pylon/api/apiserver/apitypes/broadcastapi"
       },
       "SendCustomerPortalInvitationResponseBody": {
         "properties": {
@@ -14451,6 +15153,88 @@
         "type": "object",
         "x-go-package": "pylon/api/apiserver/endpoints"
       },
+      "UpdateBroadcastInput": {
+        "properties": {
+          "account_ids": {
+            "description": "Replace channel recipients with these account IDs. Never appends.",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 1000,
+            "minItems": 1,
+            "type": "array",
+            "x-go-name": "AccountIDs"
+          },
+          "contact_ids": {
+            "description": "Replace email recipients with these contact IDs. Never appends.",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 1000,
+            "minItems": 1,
+            "type": "array",
+            "x-go-name": "ContactIDs"
+          },
+          "expected_revision": {
+            "description": "Revision from the latest read. Stale revisions return 409 without making changes.",
+            "type": "string",
+            "x-go-name": "ExpectedRevision"
+          },
+          "left_out_accounts": {
+            "description": "Replace channel audience exclusions. An empty array clears them.",
+            "items": {
+              "$ref": "#/components/schemas/BroadcastLeftOutAccount"
+            },
+            "maxItems": 1000,
+            "type": "array",
+            "x-go-name": "LeftOutAccounts"
+          },
+          "message_html": {
+            "description": "Nonempty finished message HTML.",
+            "minLength": 1,
+            "type": "string",
+            "x-go-name": "MessageHTML"
+          },
+          "name": {
+            "description": "Internal name. Omitted fields preserve their saved values.",
+            "maxLength": 191,
+            "minLength": 1,
+            "type": "string",
+            "x-go-name": "Name"
+          },
+          "owner_id": {
+            "description": "Enabled teammate who owns the broadcast.",
+            "type": "string",
+            "x-go-name": "OwnerID"
+          },
+          "scheduled_for": {
+            "description": "Future RFC3339 timestamp with a timezone offset to schedule or reschedule. Null cancels; omission preserves the schedule. Never sends immediately.",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string",
+            "x-go-name": "ScheduledFor"
+          },
+          "sender_email_app_id": {
+            "description": "Email support inbox. Null clears it only if the resulting broadcast is a draft.",
+            "nullable": true,
+            "type": "string",
+            "x-go-name": "SenderEmailAppID"
+          },
+          "subject": {
+            "description": "Required nonempty subject for email broadcasts; omit for channel delivery.",
+            "maxLength": 191,
+            "minLength": 1,
+            "type": "string",
+            "x-go-name": "Subject"
+          }
+        },
+        "required": [
+          "expected_revision"
+        ],
+        "type": "object",
+        "x-go-name": "UpdateInput",
+        "x-go-package": "pylon/api/apiserver/apitypes/broadcastapi"
+      },
       "UpdateCallRecordingRequestBody": {
         "properties": {
           "account_id": {
@@ -15653,6 +16437,35 @@
         "type": "object",
         "x-go-package": "pylon/api/apiserver/endpoints"
       },
+      "UpdateWebhookEndpointRequestBody": {
+        "properties": {
+          "headers": {
+            "description": "Replaces all headers when present. Send an empty array to remove all headers.\nIf the URL is unchanged, send the same key with is_secret set to true and value set to \"********\" to keep a secret.",
+            "items": {
+              "$ref": "#/components/schemas/WebhookEndpointHeader"
+            },
+            "type": "array",
+            "x-go-name": "Headers"
+          },
+          "method": {
+            "description": "The HTTP method: GET, POST, PUT, PATCH, or DELETE.",
+            "type": "string",
+            "x-go-name": "Method"
+          },
+          "name": {
+            "description": "The webhook endpoint's name.",
+            "type": "string",
+            "x-go-name": "Name"
+          },
+          "target": {
+            "description": "The URL Pylon sends to. If you change any part of the URL, send new values for any secret headers you want to keep.",
+            "type": "string",
+            "x-go-name": "Target"
+          }
+        },
+        "type": "object",
+        "x-go-package": "pylon/api/apiserver/endpoints"
+      },
       "UploadAccountFileResponseBody": {
         "properties": {
           "data": {
@@ -16284,6 +17097,97 @@
         ],
         "type": "object",
         "x-go-package": "pylon/api/apiserver/apitypes"
+      },
+      "WebhookEndpoint": {
+        "properties": {
+          "created_at": {
+            "description": "When the webhook endpoint was created.",
+            "format": "date-time",
+            "type": "string",
+            "x-go-name": "CreatedAt"
+          },
+          "headers": {
+            "description": "Headers Pylon adds to each request. Secret header values read back as \"********\".",
+            "items": {
+              "$ref": "#/components/schemas/WebhookEndpointHeader"
+            },
+            "type": "array",
+            "x-go-name": "Headers"
+          },
+          "id": {
+            "description": "The ID of the webhook endpoint. Trigger \"send webhook\" actions reference it.",
+            "type": "string",
+            "x-go-name": "ID"
+          },
+          "method": {
+            "description": "The HTTP method Pylon sends with: GET, POST, PUT, PATCH, or DELETE.",
+            "type": "string",
+            "x-go-name": "Method"
+          },
+          "name": {
+            "description": "The webhook endpoint's name.",
+            "type": "string",
+            "x-go-name": "Name"
+          },
+          "target": {
+            "description": "The URL Pylon sends to.",
+            "type": "string",
+            "x-go-name": "Target"
+          }
+        },
+        "required": [
+          "created_at",
+          "headers",
+          "id",
+          "method",
+          "name",
+          "target"
+        ],
+        "type": "object",
+        "x-go-package": "pylon/api/apiserver/endpoints"
+      },
+      "WebhookEndpointHeader": {
+        "properties": {
+          "is_secret": {
+            "description": "Whether the value is encrypted at rest and hidden when read.",
+            "type": "boolean",
+            "x-go-name": "IsSecret"
+          },
+          "key": {
+            "description": "The header name.",
+            "type": "string",
+            "x-go-name": "Key"
+          },
+          "value": {
+            "description": "The header value. For a secret header, \"********\" on update keeps the stored value.",
+            "type": "string",
+            "x-go-name": "Value"
+          }
+        },
+        "required": [
+          "key",
+          "value"
+        ],
+        "type": "object",
+        "x-go-package": "pylon/api/apiserver/endpoints"
+      },
+      "WebhookEndpointResponseBody": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/WebhookEndpoint"
+          },
+          "request_id": {
+            "description": "The request ID for tracking.",
+            "type": "string",
+            "x-go-name": "RequestID"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "type": "object",
+        "x-go-package": "pylon/api/apiserver/endpoints"
       }
     },
     "securitySchemes": {
@@ -16303,7 +17207,7 @@
   "paths": {
     "/accounts": {
       "get": {
-        "description": "Returns a paginated list of accounts for the organization.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns a paginated list of accounts for the organization.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetAccounts",
         "parameters": [
           {
@@ -16510,7 +17414,7 @@
     },
     "/accounts/search": {
       "post": {
-        "description": "Optionally pass `search_text` for fuzzy matching. Results are intersected with any provided filter.\n\nFilterable fields and their allowed operators:\n\nField | Allowed operators |\n--- | --- |\n`account_id` | `equals`, `in`, `not_in`, `does_not_contain`, `is_set`, `is_unset` |\n`created_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last` |\n`domains` | `equals`, `contains`, `does_not_contain`, `in`, `not_in`, `string_contains`, `string_does_not_contain` |\n`external_channel_ids` | `equals`, `contains`, `does_not_contain`, `in`, `not_in` |\n`external_channel_type` | `equals`, `in`, `not_in`, `does_not_contain`, `is_set`, `is_unset` |\n`external_ids` | `equals`, `in`, `not_in`, `does_not_contain`, `is_set`, `is_unset` |\n`internal_channel_ids` | `equals`, `contains`, `does_not_contain`, `in`, `not_in` |\n`internal_slack_channel_id` | `equals`, `in`, `not_in`, `does_not_contain`, `string_contains`, `string_does_not_contain` |\n`internal_slack_channel_name` | `equals`, `in`, `not_in`, `does_not_contain`, `string_contains`, `string_does_not_contain` |\n`issue_count_last_90_days` | `equals` |\n`last_broadcast_sent_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last` |\n`last_customer_activity_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last` |\n`last_vendor_activity_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last` |\n`name` | `equals`, `in`, `not_in`, `string_contains`, `contains`, `does_not_contain` |\n`number_of_users_in_channel` | `equals` |\n`owner_id` | `equals`, `in`, `not_in`, `is_set`, `is_unset`, `belongs_to`, `not_belongs_to`, `does_not_contain` |\n`parent_account_id` | `equals`, `in`, `not_in`, `does_not_contain`, `is_set`, `is_unset` |\n`partner_account_id` | `equals`, `in`, `not_in`, `does_not_contain`, `is_set`, `is_unset` |\n`primary_channel_id` | `equals`, `in`, `not_in`, `does_not_contain` |\n`primary_domain` | `equals`, `contains`, `does_not_contain`, `in`, `not_in`, `string_contains`, `string_does_not_contain`, `is_set`, `is_unset` |\n`slack_channel_id` | `equals`, `in`, `not_in`, `does_not_contain`, `string_contains`, `string_does_not_contain` |\n`slack_channel_name` | `equals`, `in`, `not_in`, `does_not_contain`, `string_contains`, `string_does_not_contain` |\n`source` | `equals`, `in`, `not_in`, `does_not_contain` |\n`state` | `equals`, `in`, `not_in`, `does_not_contain` |\n`tags` | `equals`, `contains`, `does_not_contain`, `in`, `not_in` |\n`type` | `equals`, `in`, `not_in`, `does_not_contain` |\n`updated_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last` |\n\n### Filter syntax and operators\n\nSee [Search filters](https://docs.usepylon.com/pylon-docs/developer/api/conventions#search-filters) for filter structure and operator definitions. The table above lists the operators supported by each field.\n\n### Filter values\n\nTimestamp values use RFC 3339 format, such as `2026-10-01T00:00:00Z`.\n\nField | Values and behavior |\n--- | --- |\n`state` | `enabled` or `disabled`. |\n`name` | `contains` is an alias for `string_contains`. |\n`account_id` | `id` is also accepted as a field name. |\n`tags` | A tag name or ID. |\n`updated_at` | The account record's stored update timestamp. |\n\n### Custom fields\n\nSet `field` to the custom field's slug. If a custom field has the same slug as a built-in field, the custom field is matched instead, except for these fields:\n\n- `account_id`\n- `domains`\n- `tags`\n- `name`\n- `external_ids`\n- `owner_id`\n\n**Rate limit:** 120 requests per minute",
+        "description": "Optionally pass `search_text` for fuzzy matching. Results are intersected with any provided filter.\n\nFilterable fields and their allowed operators:\n\nField | Allowed operators |\n--- | --- |\n`account_id` | `equals`, `in`, `not_in`, `does_not_contain`, `is_set`, `is_unset` |\n`created_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last` |\n`domains` | `equals`, `contains`, `does_not_contain`, `in`, `not_in`, `string_contains`, `string_does_not_contain` |\n`external_channel_ids` | `equals`, `contains`, `does_not_contain`, `in`, `not_in` |\n`external_channel_type` | `equals`, `in`, `not_in`, `does_not_contain`, `is_set`, `is_unset` |\n`external_ids` | `equals`, `in`, `not_in`, `does_not_contain`, `is_set`, `is_unset` |\n`internal_channel_ids` | `equals`, `contains`, `does_not_contain`, `in`, `not_in` |\n`internal_slack_channel_id` | `equals`, `in`, `not_in`, `does_not_contain`, `string_contains`, `string_does_not_contain` |\n`internal_slack_channel_name` | `equals`, `in`, `not_in`, `does_not_contain`, `string_contains`, `string_does_not_contain` |\n`issue_count_last_90_days` | `equals` |\n`last_broadcast_sent_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last` |\n`last_customer_activity_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last` |\n`last_vendor_activity_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last` |\n`name` | `equals`, `in`, `not_in`, `string_contains`, `contains`, `does_not_contain` |\n`number_of_users_in_channel` | `equals` |\n`owner_id` | `equals`, `in`, `not_in`, `is_set`, `is_unset`, `belongs_to`, `not_belongs_to`, `does_not_contain` |\n`parent_account_id` | `equals`, `in`, `not_in`, `does_not_contain`, `is_set`, `is_unset` |\n`partner_account_id` | `equals`, `in`, `not_in`, `does_not_contain`, `is_set`, `is_unset` |\n`primary_channel_id` | `equals`, `in`, `not_in`, `does_not_contain` |\n`primary_domain` | `equals`, `contains`, `does_not_contain`, `in`, `not_in`, `string_contains`, `string_does_not_contain`, `is_set`, `is_unset` |\n`slack_channel_id` | `equals`, `in`, `not_in`, `does_not_contain`, `string_contains`, `string_does_not_contain` |\n`slack_channel_name` | `equals`, `in`, `not_in`, `does_not_contain`, `string_contains`, `string_does_not_contain` |\n`source` | `equals`, `in`, `not_in`, `does_not_contain` |\n`state` | `equals`, `in`, `not_in`, `does_not_contain` |\n`tags` | `equals`, `contains`, `does_not_contain`, `in`, `not_in` |\n`type` | `equals`, `in`, `not_in`, `does_not_contain` |\n`updated_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last` |\n\n### Filter syntax and operators\n\nSee [Search filters](https://docs.usepylon.com/pylon-docs/developer/api/conventions#search-filters) for filter structure and operator definitions. The table above lists the operators supported by each field.\n\n### Filter values\n\nTimestamp values use RFC 3339 format, such as `2026-10-01T00:00:00Z`.\n\nField | Values and behavior |\n--- | --- |\n`state` | `enabled` or `disabled`. |\n`name` | `contains` is an alias for `string_contains`. |\n`account_id` | `id` is also accepted as a field name. |\n`tags` | A tag name or ID. |\n`updated_at` | The account record's stored update timestamp. |\n\n### Custom fields\n\nSet `field` to the custom field's slug. If a custom field has the same slug as a built-in field, the custom field is matched instead, except for these fields:\n\n- `account_id`\n- `domains`\n- `tags`\n- `name`\n- `external_ids`\n- `owner_id`\n\n**Rate limit:** 240 requests per minute",
         "operationId": "SearchAccounts",
         "requestBody": {
           "content": {
@@ -16563,7 +17467,7 @@
     },
     "/accounts/{account_id}/highlights": {
       "post": {
-        "description": "Creates a new highlight on an account.\n\n**Rate limit:** 30 requests per minute",
+        "description": "Creates a new highlight on an account.\n\n**Rate limit:** 45 requests per minute",
         "operationId": "CreateAccountHighlight",
         "parameters": [
           {
@@ -16686,7 +17590,7 @@
         "x-fern-sdk-method-name": "delete"
       },
       "patch": {
-        "description": "Updates an existing account highlight. Only provided fields are modified.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Updates an existing account highlight. Only provided fields are modified.\n\n**Rate limit:** 180 requests per minute",
         "operationId": "UpdateAccountHighlight",
         "parameters": [
           {
@@ -16757,7 +17661,7 @@
     },
     "/accounts/{account_id}/notebook-blocks/{block_id}/notes": {
       "get": {
-        "description": "Returns notes from a specific Notes block in an account notebook.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns notes from a specific Notes block in an account notebook.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetAccountNotebookNotes",
         "parameters": [
           {
@@ -16841,7 +17745,7 @@
         "x-fern-sdk-method-name": "list"
       },
       "post": {
-        "description": "Creates a note in a specific Notes block in an account notebook.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Creates a note in a specific Notes block in an account notebook.\n\n**Rate limit:** 180 requests per minute",
         "operationId": "CreateAccountNotebookNote",
         "parameters": [
           {
@@ -16916,7 +17820,7 @@
     },
     "/accounts/{account_id}/relationship": {
       "post": {
-        "description": "Creates a parent or partner relationship for the account in the URL.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Creates a parent or partner relationship for the account in the URL.\n\n**Rate limit:** 180 requests per minute",
         "operationId": "CreateAccountRelationship",
         "parameters": [
           {
@@ -16980,7 +17884,7 @@
     },
     "/accounts/{account_id}/relationships": {
       "get": {
-        "description": "Returns the parent-child and partner-client relationships where the account is the child or client.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns the parent-child and partner-client relationships where the account is the child or client.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetAccountRelationships",
         "parameters": [
           {
@@ -17092,7 +17996,7 @@
     },
     "/accounts/{id}": {
       "delete": {
-        "description": "Permanently deletes an account by ID or external ID.\n\n**Rate limit:** 30 requests per minute",
+        "description": "Permanently deletes an account by ID or external ID. With `erase`, the account's personal data is erased in the background before the account is deleted.\n\n**Rate limit:** 30 requests per minute",
         "operationId": "DeleteAccount",
         "parameters": [
           {
@@ -17106,9 +18010,25 @@
             "x-go-name": "ID"
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteAccountRequestBody"
+              }
+            }
+          },
+          "x-originalParamName": "Body"
+        },
         "responses": {
           "200": {
             "$ref": "#/components/responses/DeleteAccountResponse"
+          },
+          "202": {
+            "$ref": "#/components/responses/DeleteAccountResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestApiResponse"
           },
           "401": {
             "$ref": "#/components/responses/UnauthorizedApiResponse"
@@ -17137,7 +18057,7 @@
         "x-fern-sdk-method-name": "delete"
       },
       "get": {
-        "description": "Returns a single account by ID or external ID.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns a single account by ID or external ID.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetAccount",
         "parameters": [
           {
@@ -17185,7 +18105,7 @@
         "x-fern-sdk-method-name": "get"
       },
       "patch": {
-        "description": "Updates an existing account by ID or external ID. Only provided fields are modified.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Updates an existing account by ID or external ID. Only provided fields are modified.\n\n**Rate limit:** 450 requests per minute",
         "operationId": "UpdateAccount",
         "parameters": [
           {
@@ -17245,7 +18165,7 @@
     },
     "/accounts/{id}/activities": {
       "get": {
-        "description": "Returns custom activities for the specified account, ordered from newest to oldest.\nThe {id} parameter accepts either:\n- Internal account ID (UUID format)\n- External ID (any string format)\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns custom activities for the specified account, ordered from newest to oldest.\nThe {id} parameter accepts either:\n- Internal account ID (UUID format)\n- External ID (any string format)\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetActivities",
         "parameters": [
           {
@@ -17348,7 +18268,7 @@
         "x-fern-sdk-method-name": "list"
       },
       "post": {
-        "description": "The {id} parameter accepts either:\n- Internal account ID (UUID format)\n- External ID (any string format)\n\n**Rate limit:** 120 requests per minute",
+        "description": "The {id} parameter accepts either:\n- Internal account ID (UUID format)\n- External ID (any string format)\n\n**Rate limit:** 180 requests per minute",
         "operationId": "CreateActivity",
         "parameters": [
           {
@@ -17413,7 +18333,7 @@
     },
     "/accounts/{id}/email-activities": {
       "get": {
-        "description": "Returns email threads synced to the specified account from connected Gmail and Outlook inboxes, ordered by their latest email from newest to oldest.\nThe {id} parameter accepts either:\n- Internal account ID (UUID format)\n- External ID (any string format)\n\n**Rate limit:** 120 requests per minute",
+        "description": "Returns email threads synced to the specified account from connected Gmail and Outlook inboxes, ordered by their latest email from newest to oldest.\nThe {id} parameter accepts either:\n- Internal account ID (UUID format)\n- External ID (any string format)\n\n**Rate limit:** 240 requests per minute",
         "operationId": "GetEmailActivities",
         "parameters": [
           {
@@ -17509,7 +18429,7 @@
     },
     "/accounts/{id}/files": {
       "get": {
-        "description": "Returns the files uploaded to an account, newest first, by account ID or external ID.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns the files uploaded to an account, newest first, by account ID or external ID.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetAccountFiles",
         "parameters": [
           {
@@ -17634,7 +18554,7 @@
     },
     "/activity-types": {
       "get": {
-        "description": "Returns all custom activity type definitions for the organization.\n\n**Rate limit:** 30 requests per minute",
+        "description": "Returns all custom activity type definitions for the organization.\n\n**Rate limit:** 60 requests per minute",
         "operationId": "GetActivityTypes",
         "responses": {
           "200": {
@@ -17672,7 +18592,7 @@
     },
     "/article-feedback": {
       "get": {
-        "description": "Returns a paginated list of knowledge base article feedback for the organization.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Returns a paginated list of knowledge base article feedback for the organization.\n\n**Rate limit:** 240 requests per minute",
         "operationId": "GetArticleFeedback",
         "parameters": [
           {
@@ -17754,7 +18674,7 @@
     },
     "/attachments": {
       "post": {
-        "description": "Uploads a file as an attachment. Send either `file` or `file_url` (`file` takes precedence if both are sent); one file per request. Executable and script files are rejected. The returned `url` is a signed link; pass it in `attachment_urls` when creating issues or messages. Files up to 100 MB (104,857,600 bytes) are supported. Larger files may be rejected and should be shared using an externally hosted link. This applies to direct uploads and files fetched through file_url. Downstream delivery channels may impose smaller limits.\n\n**Rate limit:** 30 requests per minute",
+        "description": "Uploads a file as an attachment. Send either `file` or `file_url` (`file` takes precedence if both are sent); one file per request. Executable and script files are rejected. The returned `url` is a signed link; pass it in `attachment_urls` when creating issues or messages. Files up to 100 MB (104,857,600 bytes) are supported. Larger files may be rejected and should be shared using an externally hosted link. This applies to direct uploads and files fetched through file_url. Downstream delivery channels may impose smaller limits.\n\nAPI tokens limited to selected actions need `write:issue` or `write:knowledge_base` to upload. Uploading does not attach the file to anything; the request that uses the URL, such as creating an issue, a message or an article, checks its own permissions.\n\n**Rate limit:** 30 requests per minute",
         "operationId": "CreateAttachment",
         "requestBody": {
           "content": {
@@ -17988,7 +18908,7 @@
     },
     "/broadcasts/{id}": {
       "get": {
-        "description": "Returns a broadcast summary in any lifecycle state. Recurring/series steps, branching, enrollment rules, and dynamic audience rules are not exposed. Explicit recipient IDs and the parent message are not a complete campaign definition. This endpoint never modifies or sends a broadcast.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns a broadcast summary in any lifecycle state. Recurring/series steps, branching, enrollment rules, and dynamic audience rules are not exposed. Explicit recipient IDs and the parent message are not a complete campaign definition. This endpoint never modifies or sends a broadcast.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetBroadcast",
         "parameters": [
           {
@@ -18034,6 +18954,134 @@
           "broadcasts"
         ],
         "x-fern-sdk-method-name": "get"
+      },
+      "patch": {
+        "description": "Partially updates a draft or scheduled send-once email or Slack/Teams broadcast. Omitted fields preserve their saved values; recipient arrays replace the selection. Set scheduled_for to a future timestamp to schedule/reschedule, or null to cancel. Updates are atomic and never send immediately. Recurring, series, Telegram, imported/filter audiences, attachments, and advanced sender settings are not supported. Delivery already in progress cannot be edited. A stale expected_revision returns 409 without changes. After a timeout, read GetBroadcast to check the saved state before deciding whether another update is needed.\n\n**Rate limit:** 30 requests per minute",
+        "operationId": "UpdateBroadcast",
+        "parameters": [
+          {
+            "description": "Broadcast ID.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-go-name": "ID"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateBroadcastInput"
+              }
+            }
+          },
+          "x-originalParamName": "Body"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/MutateBroadcastResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestApiResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedApiResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenApiResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorApiResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorApiResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequestsApiResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerErrorApiResponse"
+          }
+        },
+        "summary": "Update a one-off broadcast",
+        "tags": [
+          "broadcasts"
+        ],
+        "x-fern-request-name": "BroadcastsUpdateRequest",
+        "x-fern-sdk-group-name": [
+          "broadcasts"
+        ],
+        "x-fern-sdk-method-name": "update"
+      }
+    },
+    "/broadcasts/{id}/send": {
+      "post": {
+        "description": "Queues the saved unscheduled draft for immediate asynchronous delivery. Only supported send-once email and Slack/Teams drafts can be sent; recurring, series and Telegram are rejected. Choose a valid sender and explicit recipients first. Cancel any existing schedule before sending. Check GetBroadcast for delivery state. A stale expected_revision or a draft already queued for delivery returns 409. After a timeout, read GetBroadcast to check whether the send was accepted; never create another broadcast solely because a response was lost.\n\n**Rate limit:** 30 requests per minute",
+        "operationId": "SendBroadcast",
+        "parameters": [
+          {
+            "description": "Broadcast ID.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-fern-parameter-name": "broadcast_id",
+            "x-go-name": "ID"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendBroadcastInput"
+              }
+            }
+          },
+          "x-originalParamName": "Body"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/MutateBroadcastResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestApiResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedApiResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenApiResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorApiResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorApiResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequestsApiResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerErrorApiResponse"
+          }
+        },
+        "summary": "Send a one-off broadcast",
+        "tags": [
+          "broadcasts"
+        ],
+        "x-fern-request-name": "BroadcastsSendRequest",
+        "x-fern-retries": {
+          "disabled": true
+        },
+        "x-fern-sdk-group-name": [
+          "broadcasts"
+        ],
+        "x-fern-sdk-method-name": "send"
       }
     },
     "/call-recordings": {
@@ -18092,7 +19140,7 @@
     },
     "/call-recordings/search": {
       "post": {
-        "description": "Filterable fields and their allowed operators:\n\nField | Allowed operators |\n--- | --- |\n`account_id` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |\n`source` | `equals`, `in`, `not_in` |\n`title` | `equals`, `string_contains` |\n`start_time` | `time_is_after`, `time_is_before`, `time_range` |\n\n### Filter syntax and operators\n\nSee [Search filters](https://docs.usepylon.com/pylon-docs/developer/api/conventions#search-filters) for filter structure and operator definitions. The table above lists the operators supported by each field.\n\n### Timestamp values\n\nTimestamp values use RFC 3339 format, such as `2026-10-01T00:00:00Z`.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Filterable fields and their allowed operators:\n\nField | Allowed operators |\n--- | --- |\n`account_id` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |\n`source` | `equals`, `in`, `not_in` |\n`title` | `equals`, `string_contains` |\n`start_time` | `time_is_after`, `time_is_before`, `time_range` |\n\n### Filter syntax and operators\n\nSee [Search filters](https://docs.usepylon.com/pylon-docs/developer/api/conventions#search-filters) for filter structure and operator definitions. The table above lists the operators supported by each field.\n\n### Timestamp values\n\nTimestamp values use RFC 3339 format, such as `2026-10-01T00:00:00Z`.\n\n**Rate limit:** 240 requests per minute",
         "operationId": "SearchCallRecordings",
         "requestBody": {
           "content": {
@@ -18190,7 +19238,7 @@
         "x-fern-sdk-method-name": "delete"
       },
       "get": {
-        "description": "Returns a single call recording by ID.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns a single call recording by ID.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetCallRecording",
         "parameters": [
           {
@@ -18238,7 +19286,7 @@
         "x-fern-sdk-method-name": "get"
       },
       "patch": {
-        "description": "Updates a call recording by ID. Only provided fields are modified.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Updates a call recording by ID. Only provided fields are modified.\n\n**Rate limit:** 180 requests per minute",
         "operationId": "UpdateCallRecording",
         "parameters": [
           {
@@ -18298,7 +19346,7 @@
     },
     "/contacts": {
       "get": {
-        "description": "Returns a paginated list of contacts for the organization.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns a paginated list of contacts for the organization.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetContacts",
         "parameters": [
           {
@@ -18360,7 +19408,7 @@
         "x-fern-sdk-method-name": "list"
       },
       "post": {
-        "description": "Creates a new contact with the specified email and optional metadata.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Creates a new contact with the specified email and optional metadata.\n\n**Rate limit:** 450 requests per minute",
         "operationId": "CreateContact",
         "requestBody": {
           "content": {
@@ -18407,6 +19455,57 @@
           "contacts"
         ],
         "x-fern-sdk-method-name": "create"
+      }
+    },
+    "/contacts/erase": {
+      "post": {
+        "description": "Finds the contacts with the given email addresses and erases their personal data from their messages, issues and attachments in the background. Only available to admins. Addresses that match no contact are returned in `not_found` and nothing is erased for them. When at least one address matches, the response is 202 with the ID of the job that performs the erasure.\n\n**Rate limit:** 30 requests per minute",
+        "operationId": "EraseContacts",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EraseContactsRequestBody"
+              }
+            }
+          },
+          "x-originalParamName": "Body"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/EraseContactsResponse"
+          },
+          "202": {
+            "$ref": "#/components/responses/EraseContactsResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestApiResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedApiResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenApiResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequestsApiResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerErrorApiResponse"
+          }
+        },
+        "summary": "Erase contacts by email address",
+        "tags": [
+          "contacts"
+        ],
+        "x-fern-request-name": "ContactsEraseRequest",
+        "x-fern-retries": {
+          "disabled": true
+        },
+        "x-fern-sdk-group-name": [
+          "contacts"
+        ],
+        "x-fern-sdk-method-name": "erase"
       }
     },
     "/contacts/merge": {
@@ -18462,7 +19561,7 @@
     },
     "/contacts/search": {
       "post": {
-        "description": "Filterable fields and their allowed operators:\n\nField | Allowed operators |\n--- | --- |\n`id` | `equals`, `in`, `not_in` |\n`email` | `equals`, `in`, `not_in`, `string_contains`, `string_does_not_contain` |\n`name` | `equals`, `in`, `not_in`, `string_contains`, `string_does_not_contain` |\n`account_id` | `equals`, `in`, `not_in` |\n`updated_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last` |\n\n### Filter syntax and operators\n\nSee [Search filters](https://docs.usepylon.com/pylon-docs/developer/api/conventions#search-filters) for filter structure and operator definitions. The table above lists the operators supported by each field.\n\nUse `updated_at` to filter on the contact record's stored update timestamp. Timestamp values use RFC 3339 format, such as `2026-10-01T00:00:00Z`.\n\n### Custom fields\n\nSet `field` to the custom field's slug. A custom field with the slug `updated_at` takes precedence over the built-in field.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Filterable fields and their allowed operators:\n\nField | Allowed operators |\n--- | --- |\n`id` | `equals`, `in`, `not_in` |\n`email` | `equals`, `in`, `not_in`, `string_contains`, `string_does_not_contain` |\n`name` | `equals`, `in`, `not_in`, `string_contains`, `string_does_not_contain` |\n`account_id` | `equals`, `in`, `not_in` |\n`updated_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last` |\n\n### Filter syntax and operators\n\nSee [Search filters](https://docs.usepylon.com/pylon-docs/developer/api/conventions#search-filters) for filter structure and operator definitions. The table above lists the operators supported by each field.\n\nUse `updated_at` to filter on the contact record's stored update timestamp. Timestamp values use RFC 3339 format, such as `2026-10-01T00:00:00Z`.\n\n### Custom fields\n\nSet `field` to the custom field's slug. A custom field with the slug `updated_at` takes precedence over the built-in field.\n\n**Rate limit:** 240 requests per minute",
         "operationId": "SearchContacts",
         "requestBody": {
           "content": {
@@ -18512,7 +19611,7 @@
     },
     "/contacts/{id}": {
       "delete": {
-        "description": "Permanently deletes a contact by ID or external ID.\n\n**Rate limit:** 30 requests per minute",
+        "description": "Permanently deletes a contact by ID or external ID. With `erase`, the contact's personal data is erased in the background before the contact is deleted.\n\n**Rate limit:** 30 requests per minute",
         "operationId": "DeleteContact",
         "parameters": [
           {
@@ -18526,9 +19625,25 @@
             "x-go-name": "ID"
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteContactRequestBody"
+              }
+            }
+          },
+          "x-originalParamName": "Body"
+        },
         "responses": {
           "200": {
             "$ref": "#/components/responses/DeleteContactResponse"
+          },
+          "202": {
+            "$ref": "#/components/responses/DeleteContactResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestApiResponse"
           },
           "401": {
             "$ref": "#/components/responses/UnauthorizedApiResponse"
@@ -18557,7 +19672,7 @@
         "x-fern-sdk-method-name": "delete"
       },
       "get": {
-        "description": "Returns a single contact by ID or external ID.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns a single contact by ID or external ID.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetContact",
         "parameters": [
           {
@@ -18605,7 +19720,7 @@
         "x-fern-sdk-method-name": "get"
       },
       "patch": {
-        "description": "Updates a contact by ID or external ID. Only provided fields are modified.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Updates a contact by ID or external ID. Only provided fields are modified.\n\n**Rate limit:** 450 requests per minute",
         "operationId": "UpdateContact",
         "parameters": [
           {
@@ -18719,7 +19834,7 @@
     },
     "/custom-fields": {
       "get": {
-        "description": "Returns all custom field definitions for the specified object type. Use `slug` (and `select_metadata.options[].slug` for option values) in API writes and filters.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns all custom field definitions for the specified object type. Use `slug` (and `select_metadata.options[].slug` for option values) in API writes and filters.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetCustomFields",
         "parameters": [
           {
@@ -18777,7 +19892,7 @@
         "x-fern-sdk-method-name": "list"
       },
       "post": {
-        "description": "Creates a new custom field definition for the specified object type.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Creates a new custom field definition for the specified object type.\n\n**Rate limit:** 180 requests per minute",
         "operationId": "CreateCustomField",
         "requestBody": {
           "content": {
@@ -18828,7 +19943,7 @@
     },
     "/custom-fields/{id}": {
       "get": {
-        "description": "Returns a single custom field definition by ID.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns a single custom field definition by ID.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetCustomField",
         "parameters": [
           {
@@ -18876,7 +19991,7 @@
         "x-fern-sdk-method-name": "get"
       },
       "patch": {
-        "description": "Updates a custom field definition. Only provided fields are modified.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Updates a custom field definition. Only provided fields are modified.\n\n**Rate limit:** 180 requests per minute",
         "operationId": "UpdateCustomField",
         "parameters": [
           {
@@ -18996,7 +20111,7 @@
         "x-fern-sdk-method-name": "delete"
       },
       "patch": {
-        "description": "Updates an option's slug, label, or AI description. Slug changes preserve existing values and migrate persisted filters.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Updates an option's slug, label, or AI description. Slug changes preserve existing values and migrate persisted filters.\n\n**Rate limit:** 180 requests per minute",
         "operationId": "UpdateCustomFieldSelectOption",
         "parameters": [
           {
@@ -19066,7 +20181,7 @@
         "x-fern-sdk-method-name": "update"
       },
       "post": {
-        "description": "Adds an option to a select or multiselect custom field.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Adds an option to a select or multiselect custom field.\n\n**Rate limit:** 180 requests per minute",
         "operationId": "CreateCustomFieldSelectOption",
         "parameters": [
           {
@@ -19131,7 +20246,7 @@
     },
     "/custom-objects/{type}": {
       "get": {
-        "description": "Returns paginated custom objects of the given type.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns paginated custom objects of the given type.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetCustomObjects",
         "parameters": [
           {
@@ -19261,7 +20376,7 @@
         "x-fern-sdk-method-name": "bulk-update"
       },
       "post": {
-        "description": "Creates a new custom object instance of the given type. To link the object to an account, pass the built-in Account relationship field in `custom_fields`: `{\"name\":\"Example\",\"custom_fields\":{\"account\":{\"value\":\"account_uuid\"}}}`.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Creates a new custom object instance of the given type. To link the object to an account, pass the built-in Account relationship field in `custom_fields`: `{\"name\":\"Example\",\"custom_fields\":{\"account\":{\"value\":\"account_uuid\"}}}`.\n\n**Rate limit:** 180 requests per minute",
         "operationId": "CreateCustomObject",
         "parameters": [
           {
@@ -19324,7 +20439,7 @@
     },
     "/custom-objects/{type}/search": {
       "post": {
-        "description": "Filterable fields and their allowed operators:\n\nField | Allowed operators |\n--- | --- |\n`name` | `equals`, `in`, `not_in`, `string_contains`, `string_does_not_contain`, `is_set`, `is_unset` |\n`account` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |\n`created_at` | `time_is_after`, `time_is_before`, `time_range` |\n`updated_at` | `time_is_after`, `time_is_before`, `time_range` |\n\n### Filter syntax and operators\n\nSee [Search filters](https://docs.usepylon.com/pylon-docs/developer/api/conventions#search-filters) for filter structure and operator definitions. The table above lists the operators supported by each field.\n\n### Filter values\n\nTimestamp values use RFC 3339 format, such as `2026-10-01T00:00:00Z`.\n\nField | Values and behavior |\n--- | --- |\n`account` | The built-in Account relationship field on every custom object type. Use account IDs as values. |\n\n### Custom fields\n\nSet `field` to the custom field's slug.\n\n### Opportunities\n\nA `{type}` of `opportunity` is an alias for the opportunities API and filters on a different set of fields:\n\nField | Allowed operators |\n--- | --- |\n`name` | `equals`, `in`, `not_in`, `string_contains` |\n`account_id` | `equals`, `in`, `not_in` |\n`source` | `equals`, `in`, `not_in` |\n`created_at` | `time_is_after`, `time_is_before`, `time_range` |\n\n**Rate limit:** 120 requests per minute",
+        "description": "Filterable fields and their allowed operators:\n\nField | Allowed operators |\n--- | --- |\n`name` | `equals`, `in`, `not_in`, `string_contains`, `string_does_not_contain`, `is_set`, `is_unset` |\n`account` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |\n`created_at` | `time_is_after`, `time_is_before`, `time_range` |\n`updated_at` | `time_is_after`, `time_is_before`, `time_range` |\n\n### Filter syntax and operators\n\nSee [Search filters](https://docs.usepylon.com/pylon-docs/developer/api/conventions#search-filters) for filter structure and operator definitions. The table above lists the operators supported by each field.\n\n### Filter values\n\nTimestamp values use RFC 3339 format, such as `2026-10-01T00:00:00Z`.\n\nField | Values and behavior |\n--- | --- |\n`account` | The built-in Account relationship field on every custom object type. Use account IDs as values. |\n\n### Custom fields\n\nSet `field` to the custom field's slug.\n\n### Opportunities\n\nA `{type}` of `opportunity` is an alias for the opportunities API and filters on a different set of fields:\n\nField | Allowed operators |\n--- | --- |\n`name` | `equals`, `in`, `not_in`, `string_contains` |\n`account_id` | `equals`, `in`, `not_in` |\n`source` | `equals`, `in`, `not_in` |\n`created_at` | `time_is_after`, `time_is_before`, `time_range` |\n\n**Rate limit:** 240 requests per minute",
         "operationId": "SearchCustomObjects",
         "parameters": [
           {
@@ -19444,7 +20559,7 @@
         "x-fern-sdk-method-name": "delete"
       },
       "get": {
-        "description": "Returns a single custom object by ID, including its custom field values.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns a single custom object by ID, including its custom field values.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetCustomObject",
         "parameters": [
           {
@@ -19499,7 +20614,7 @@
         "x-fern-sdk-method-name": "get"
       },
       "patch": {
-        "description": "Updates a custom object. Only provided fields are modified. To update the linked account, pass the built-in Account relationship field in `custom_fields`: `{\"custom_fields\":{\"account\":{\"value\":\"account_uuid\"}}}`.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Updates a custom object. Only provided fields are modified. To update the linked account, pass the built-in Account relationship field in `custom_fields`: `{\"custom_fields\":{\"account\":{\"value\":\"account_uuid\"}}}`.\n\n**Rate limit:** 180 requests per minute",
         "operationId": "UpdateCustomObject",
         "parameters": [
           {
@@ -19569,7 +20684,7 @@
     },
     "/email-suppressions": {
       "get": {
-        "description": "Returns the email addresses Pylon will not send to, most recently suppressed first. Pass `email` to check a single address; an empty `data` array means it is not suppressed.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns the email addresses Pylon will not send to, most recently suppressed first. Pass `email` to check a single address; an empty `data` array means it is not suppressed.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetEmailSuppressions",
         "parameters": [
           {
@@ -19689,7 +20804,7 @@
     },
     "/feature-requests": {
       "post": {
-        "description": "Creates a new feature request. When should_auto_fetch_evidence is true, supporting evidence is automatically gathered and used to generate the description.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Creates a new feature request. When should_auto_fetch_evidence is true, supporting evidence is automatically gathered and used to generate the description.\n\n**Rate limit:** 180 requests per minute",
         "operationId": "CreateFeatureRequest",
         "requestBody": {
           "content": {
@@ -19890,7 +21005,7 @@
         "x-fern-sdk-method-name": "delete"
       },
       "get": {
-        "description": "Returns a single feature request by ID. Optionally includes evidence items when fetch_evidence is true.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns a single feature request by ID. Optionally includes evidence items when fetch_evidence is true.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetFeatureRequest",
         "parameters": [
           {
@@ -19947,7 +21062,7 @@
         "x-fern-sdk-method-name": "get"
       },
       "patch": {
-        "description": "Updates an existing feature request. Only provided fields are modified.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Updates an existing feature request. Only provided fields are modified.\n\n**Rate limit:** 180 requests per minute",
         "operationId": "UpdateFeatureRequest",
         "parameters": [
           {
@@ -20007,7 +21122,7 @@
     },
     "/feature-requests/{id}/evidence": {
       "post": {
-        "description": "Creates a manual evidence record linking a customer account to a feature request. Repeated requests create separate evidence records.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Creates a manual evidence record linking a customer account to a feature request. Repeated requests create separate evidence records.\n\n**Rate limit:** 180 requests per minute",
         "operationId": "CreateFeatureRequestEvidence",
         "parameters": [
           {
@@ -20136,7 +21251,7 @@
     },
     "/feature-requests/{id}/set-portal-visibility": {
       "post": {
-        "description": "Toggles portal visibility for a set of accounts on a feature request. Idempotent — adding already-visible accounts or removing already-hidden accounts is a no-op. Note: visibility only takes effect when the Feature Requests tab is enabled in portal settings.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Toggles portal visibility for a set of accounts on a feature request. Idempotent — adding already-visible accounts or removing already-hidden accounts is a no-op. Note: visibility only takes effect when the Feature Requests tab is enabled in portal settings.\n\n**Rate limit:** 180 requests per minute",
         "operationId": "SetFeatureRequestPortalVisibility",
         "parameters": [
           {
@@ -20200,7 +21315,7 @@
     },
     "/issue-groups": {
       "post": {
-        "description": "Creates an issue group and attaches its initial child issues atomically.\n\n**Rate limit:** 30 requests per minute",
+        "description": "Creates an issue group and attaches its initial child issues atomically.\n\n**Rate limit:** 45 requests per minute",
         "operationId": "CreateIssueGroup",
         "requestBody": {
           "content": {
@@ -20321,7 +21436,7 @@
     },
     "/issue-groups/{issue_group_id}/children/{child_issue_id}": {
       "delete": {
-        "description": "Removes one child issue. An issue group must retain at least one child.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Removes one child issue. An issue group must retain at least one child.\n\n**Rate limit:** 180 requests per minute",
         "operationId": "RemoveIssueGroupChild",
         "parameters": [
           {
@@ -20385,7 +21500,7 @@
     },
     "/issue-statuses": {
       "get": {
-        "description": "Returns all issue statuses for the organization. Use `slug` as `state` in PATCH /issues and issue search filters.\n\n**Rate limit:** 30 requests per minute",
+        "description": "Returns all issue statuses for the organization. Use `slug` as `state` in PATCH /issues and issue search filters.\n\n**Rate limit:** 60 requests per minute",
         "operationId": "GetIssueStatuses",
         "responses": {
           "200": {
@@ -20423,7 +21538,7 @@
     },
     "/issues": {
       "get": {
-        "description": "Returns a paginated list of issues created within a required time range (max 365 days). Results are sorted by created_at, newest first. To filter on updated_at or other timestamps, use POST /issues/search.\n\n**Rate limit:** 30 requests per minute",
+        "description": "Returns a paginated list of issues created within a required time range (max 365 days). Results are sorted by created_at, newest first. To filter on updated_at or other timestamps, use POST /issues/search.\n\n**Rate limit:** 45 requests per minute",
         "operationId": "GetIssues",
         "parameters": [
           {
@@ -20550,7 +21665,7 @@
         "x-fern-sdk-method-name": "bulk-update"
       },
       "post": {
-        "description": "Creates a new issue and its first message. Requires either an account_id or requester information.\n\nRequester fields identify the customer, user_id or contact_id identifies the first-message author, and destination_metadata controls delivery. These choices are independent. If destination_metadata is omitted, the first message is an internal note and no customer is contacted. See the request-field descriptions and examples for destination-specific requirements.\n\n**Rate limit:** 30 requests per minute",
+        "description": "Creates a new issue and its first message. Requires either an account_id or requester information.\n\nWith draft=true, saves a new Slack draft in the owner's Drafts list and returns HTTP 201 with the draft ID and edit link. Only submitting the draft in Create Issue creates the issue and posts to Slack. Each call saves a separate draft. For replies on existing issues use POST /issues/{id}/draft-reply.\n\nRequester fields identify the customer, user_id or contact_id identifies the first-message author, and destination_metadata controls delivery. These choices are independent. If destination_metadata is omitted, the first message is an internal note and no customer is contacted. See the request-field descriptions and examples for destination-specific requirements.\n\n**Rate limit:** 30 requests per minute",
         "operationId": "CreateIssue",
         "requestBody": {
           "content": {
@@ -20588,6 +21703,21 @@
                     "title": "Investigate usage spike"
                   }
                 },
+                "multiple_to": {
+                  "summary": "Email a customer and their technical partner together",
+                  "value": {
+                    "body_html": "<p>Can you both confirm the date for our first test order?</p>",
+                    "destination_metadata": {
+                      "destination": "email",
+                      "email": "support@example.com",
+                      "to_emails": [
+                        "integration@partner.example"
+                      ]
+                    },
+                    "requester_email": "alex@customer.example",
+                    "title": "Order sync setup"
+                  }
+                },
                 "slack": {
                   "summary": "Create an issue and start a thread in one of the account's Slack channels",
                   "value": {
@@ -20598,6 +21728,20 @@
                       "slack_channel_id": "C0123456789"
                     },
                     "title": "Maintenance window"
+                  }
+                },
+                "slack_draft": {
+                  "summary": "Save an unsent Slack issue for a teammate to review in Drafts",
+                  "value": {
+                    "account_id": "acc_123",
+                    "body_html": "<p>Subscriptions grew 12% this week.</p>",
+                    "destination_metadata": {
+                      "destination": "slack",
+                      "slack_channel_id": "C0123456789"
+                    },
+                    "draft": true,
+                    "title": "Campaign results",
+                    "user_id": "user_123"
                   }
                 },
                 "whatsapp": {
@@ -20625,6 +21769,9 @@
         "responses": {
           "200": {
             "$ref": "#/components/responses/CreateIssueResponse"
+          },
+          "201": {
+            "$ref": "#/components/responses/CreateIssueDraftResponse"
           },
           "400": {
             "$ref": "#/components/responses/BadRequestApiResponse"
@@ -20867,7 +22014,7 @@
         "x-fern-sdk-method-name": "delete"
       },
       "get": {
-        "description": "Returns a single issue by ID or issue number.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns a single issue by ID or issue number.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetIssue",
         "parameters": [
           {
@@ -20915,7 +22062,7 @@
         "x-fern-sdk-method-name": "get"
       },
       "patch": {
-        "description": "Updates an existing issue. Only provided fields are modified.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Updates an existing issue. Only provided fields are modified.\n\n**Rate limit:** 180 requests per minute",
         "operationId": "UpdateIssue",
         "parameters": [
           {
@@ -21236,7 +22383,7 @@
     },
     "/issues/{id}/followers": {
       "get": {
-        "description": "Returns the list of followers for the specified issue.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns the list of followers for the specified issue.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetIssueFollowers",
         "parameters": [
           {
@@ -21286,7 +22433,7 @@
         "x-fern-sdk-method-name": "list"
       },
       "post": {
-        "description": "By default, adds followers. To remove followers, set the operation field to \"remove\".\n\n**Rate limit:** 120 requests per minute",
+        "description": "By default, adds followers. To remove followers, set the operation field to \"remove\".\n\n**Rate limit:** 180 requests per minute",
         "operationId": "AddIssueFollowers",
         "parameters": [
           {
@@ -21351,7 +22498,7 @@
     },
     "/issues/{id}/messages": {
       "get": {
-        "description": "Returns messages for the specified issue, including replies and internal notes, ordered from oldest to newest.\n\nSet public_only=true to exclude internal notes and hidden messages and remove internal metadata. This option does not authenticate a customer or apply customer-portal access rules.\n\nTo post a reply, use the message's top-level id—not thread_id or email_info.message_id. To post an internal note, use an internal thread's thread_id or an internal note's top-level id. Omit both limit and cursor to return all messages; when cursor is provided without limit, the page size defaults to 100.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Returns messages for the specified issue, including replies and internal notes, ordered from oldest to newest.\n\nSet public_only=true to exclude internal notes and hidden messages and remove internal metadata. This option does not authenticate a customer or apply customer-portal access rules.\n\nTo post a reply, use the message's top-level id—not thread_id or email_info.message_id. To post an internal note, use an internal thread's thread_id or an internal note's top-level id. Omit both limit and cursor to return all messages; when cursor is provided without limit, the page size defaults to 100.\n\n**Rate limit:** 180 requests per minute",
         "operationId": "GetIssueMessages",
         "parameters": [
           {
@@ -21496,7 +22643,7 @@
         "x-fern-sdk-method-name": "delete"
       },
       "get": {
-        "description": "Returns a single message. When has_full_body is true, full_message_html contains the full original email, including quoted history and any answers typed inline inside it that message_html omits.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Returns a single message. When has_full_body is true, full_message_html contains the full original email, including quoted history and any answers typed inline inside it that message_html omits.\n\n**Rate limit:** 240 requests per minute",
         "operationId": "GetIssueMessage",
         "parameters": [
           {
@@ -21556,7 +22703,7 @@
         "x-fern-sdk-method-name": "get"
       },
       "patch": {
-        "description": "Replaces the body of a message and syncs the edit to its connected channel (Slack, Microsoft Teams, Discord, Google Chat, Telegram, or the chat widget).\nOnly messages authored by the API token's user can be edited. Emails, customer messages, and redacted messages cannot be edited.\nCallers without issue write access can edit only their own internal notes.\n\n**Rate limit:** 30 requests per minute",
+        "description": "Replaces the body of a message and syncs the edit to its connected channel (Slack, Microsoft Teams, Discord, Google Chat, Telegram, or the chat widget).\nYou can edit messages authored by the API token's user. With issue write access, you can also edit customer messages received through the issue's own custom source. These edits stay in Pylon.\nEmails, other customer messages, and redacted messages cannot be edited.\nCallers without issue write access can edit only their own internal notes.\n\n**Rate limit:** 30 requests per minute",
         "operationId": "UpdateMessage",
         "parameters": [
           {
@@ -21980,7 +23127,7 @@
     },
     "/issues/{id}/slas": {
       "get": {
-        "description": "Get an issue's SLAs\nReturns the issue's current SLAs, newest first. Deleted SLAs are left out.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Get an issue's SLAs\nReturns the issue's current SLAs, newest first. Deleted SLAs are left out.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetIssueSLAs",
         "parameters": [
           {
@@ -22031,7 +23178,7 @@
     },
     "/issues/{id}/snooze": {
       "post": {
-        "description": "Snoozes an issue until the specified date and time.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Snoozes an issue until the specified date and time.\n\n**Rate limit:** 180 requests per minute",
         "operationId": "SnoozeIssue",
         "parameters": [
           {
@@ -22095,7 +23242,7 @@
     },
     "/issues/{id}/survey-responses": {
       "get": {
-        "description": "Returns paginated CSAT and custom survey responses associated with an issue.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns paginated CSAT and custom survey responses associated with an issue.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetIssueSurveyResponses",
         "parameters": [
           {
@@ -22200,7 +23347,7 @@
     },
     "/issues/{id}/threads": {
       "get": {
-        "description": "Returns all threads for the specified issue.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Returns all threads for the specified issue.\n\n**Rate limit:** 240 requests per minute",
         "operationId": "GetIssueThreads",
         "parameters": [
           {
@@ -22315,7 +23462,7 @@
     },
     "/issues/{id}/voice-calls": {
       "get": {
-        "description": "Returns voice call records for the specified phone issue. Each call includes its participants and its recordings, with parsed transcript segments and a presigned download URL for the audio file. Recordings whose transcript has not yet completed are omitted; refetch later to see them.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Returns voice call records for the specified phone issue. Each call includes its participants and its recordings, with parsed transcript segments and a presigned download URL for the audio file. Recordings whose transcript has not yet completed are omitted; refetch later to see them.\n\n**Rate limit:** 240 requests per minute",
         "operationId": "GetIssueVoiceCalls",
         "parameters": [
           {
@@ -22367,7 +23514,7 @@
     },
     "/knowledge-bases": {
       "get": {
-        "description": "Returns all knowledge bases for the organization.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns all knowledge bases for the organization.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetKnowledgeBases",
         "responses": {
           "200": {
@@ -22405,7 +23552,7 @@
     },
     "/knowledge-bases/{id}": {
       "get": {
-        "description": "Returns a single knowledge base by ID.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns a single knowledge base by ID.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetKnowledgeBase",
         "parameters": [
           {
@@ -22455,7 +23602,7 @@
     },
     "/knowledge-bases/{id}/articles": {
       "get": {
-        "description": "Returns a paginated list of articles for the specified knowledge base.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Returns a paginated list of articles for the specified knowledge base.\n\n**Rate limit:** 240 requests per minute",
         "operationId": "GetArticles",
         "parameters": [
           {
@@ -22552,7 +23699,7 @@
         "x-fern-sdk-method-name": "list"
       },
       "post": {
-        "description": "Creates a new article within a knowledge base.\n\n**Rate limit:** 30 requests per minute",
+        "description": "Creates a new article within a knowledge base.\n\n**Rate limit:** 45 requests per minute",
         "operationId": "CreateArticle",
         "parameters": [
           {
@@ -22677,7 +23824,7 @@
         "x-fern-sdk-method-name": "delete"
       },
       "get": {
-        "description": "Returns a single article by ID within the specified knowledge base.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns a single article by ID within the specified knowledge base.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetArticle",
         "parameters": [
           {
@@ -22746,7 +23893,7 @@
         "x-fern-sdk-method-name": "get"
       },
       "patch": {
-        "description": "Updates an existing article. Only provided fields are modified.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Updates an existing article. Only provided fields are modified.\n\n**Rate limit:** 180 requests per minute",
         "operationId": "UpdateArticle",
         "parameters": [
           {
@@ -22814,6 +23961,71 @@
           "articles"
         ],
         "x-fern-sdk-method-name": "update"
+      }
+    },
+    "/knowledge-bases/{id}/articles/{article_id}/publish-translations": {
+      "post": {
+        "description": "Queues regeneration and publication of missing or outdated Auto-translate languages for one published article. Uses the published source version, even when a newer draft exists. Manual translations are skipped and Auto-translate stays enabled. Requires article publishing permission and Auto-translate access. One request covers all supported languages. The response confirms queueing only. Languages are skipped if the source version changes or Auto-translate is turned off before publication.\n\n**Rate limit:** 30 requests per minute",
+        "operationId": "PublishArticleTranslations",
+        "parameters": [
+          {
+            "description": "The ID of the knowledge base.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-fern-parameter-name": "knowledge_base_id",
+            "x-go-name": "KnowledgeBaseID"
+          },
+          {
+            "description": "The ID of the article.",
+            "in": "path",
+            "name": "article_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-go-name": "ArticleID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/PublishArticleTranslationsResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestApiResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedApiResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenApiResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorApiResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequestsApiResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerErrorApiResponse"
+          }
+        },
+        "summary": "Publish automatic article translations",
+        "tags": [
+          "articles"
+        ],
+        "x-fern-request-name": "KnowledgeBasesArticlesPublishTranslationsRequest",
+        "x-fern-retries": {
+          "disabled": true
+        },
+        "x-fern-sdk-group-name": [
+          "knowledge_bases",
+          "articles"
+        ],
+        "x-fern-sdk-method-name": "publish-translations"
       }
     },
     "/knowledge-bases/{id}/articles/{article_id}/request-review": {
@@ -22893,7 +24105,7 @@
     },
     "/knowledge-bases/{id}/collections": {
       "get": {
-        "description": "Returns all collections for the specified knowledge base.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Returns all collections for the specified knowledge base.\n\n**Rate limit:** 240 requests per minute",
         "operationId": "GetCollections",
         "parameters": [
           {
@@ -22943,7 +24155,7 @@
         "x-fern-sdk-method-name": "list"
       },
       "post": {
-        "description": "Creates a new collection within a knowledge base.\n\n**Rate limit:** 30 requests per minute",
+        "description": "Creates a new collection within a knowledge base.\n\n**Rate limit:** 45 requests per minute",
         "operationId": "CreateCollection",
         "parameters": [
           {
@@ -23068,7 +24280,7 @@
         "x-fern-sdk-method-name": "delete"
       },
       "get": {
-        "description": "Returns a single collection by ID within the specified knowledge base.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Returns a single collection by ID within the specified knowledge base.\n\n**Rate limit:** 240 requests per minute",
         "operationId": "GetCollection",
         "parameters": [
           {
@@ -23128,7 +24340,7 @@
         "x-fern-sdk-method-name": "get"
       },
       "patch": {
-        "description": "Updates an existing collection. Only provided fields are modified.\n\n**Rate limit:** 30 requests per minute",
+        "description": "Updates an existing collection. Only provided fields are modified.\n\n**Rate limit:** 45 requests per minute",
         "operationId": "UpdateCollection",
         "parameters": [
           {
@@ -23200,7 +24412,7 @@
     },
     "/knowledge-bases/{id}/route-redirects": {
       "get": {
-        "description": "Returns every path redirect in a knowledge base.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns every path redirect in a knowledge base.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetRouteRedirects",
         "parameters": [
           {
@@ -23247,7 +24459,7 @@
         "x-fern-sdk-method-name": "list"
       },
       "post": {
-        "description": "Creates a path redirect within a knowledge base, mapping a source path to an article or collection.\n\n**Rate limit:** 30 requests per minute",
+        "description": "Creates a path redirect within a knowledge base, mapping a source path to an article or collection.\n\n**Rate limit:** 45 requests per minute",
         "operationId": "CreateRouteRedirect",
         "parameters": [
           {
@@ -23374,7 +24586,7 @@
     },
     "/knowledge-bases/{id}/themes/{theme_id}": {
       "get": {
-        "description": "Returns a theme's editable files, including current draft and published content.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns a theme's editable files, including current draft and published content.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetKnowledgeBaseTheme",
         "parameters": [
           {
@@ -23434,7 +24646,7 @@
         "x-fern-sdk-method-name": "get"
       },
       "patch": {
-        "description": "Replaces one or more complete theme files in a single atomic draft update. Use the publish endpoint to make the changes live.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Replaces one or more complete theme files in a single atomic draft update. Use the publish endpoint to make the changes live.\n\n**Rate limit:** 180 requests per minute",
         "operationId": "UpdateKnowledgeBaseTheme",
         "parameters": [
           {
@@ -23572,7 +24784,7 @@
     },
     "/macro-groups": {
       "get": {
-        "description": "Returns all macro groups for the organization.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns all macro groups for the organization.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetMacroGroups",
         "responses": {
           "200": {
@@ -23604,7 +24816,7 @@
     },
     "/macros": {
       "get": {
-        "description": "Returns all macros for the organization. Optionally filter by macro group ID.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns all macros for the organization. Optionally filter by macro group ID.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetMacros",
         "parameters": [
           {
@@ -23645,7 +24857,7 @@
         "x-fern-sdk-method-name": "list"
       },
       "post": {
-        "description": "Creates a new macro within the specified macro group.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Creates a new macro within the specified macro group.\n\n**Rate limit:** 450 requests per minute",
         "operationId": "CreateMacro",
         "requestBody": {
           "content": {
@@ -23741,7 +24953,7 @@
         "x-fern-sdk-method-name": "delete"
       },
       "get": {
-        "description": "Returns a single macro by ID.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns a single macro by ID.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetMacro",
         "parameters": [
           {
@@ -23786,7 +24998,7 @@
         "x-fern-sdk-method-name": "get"
       },
       "patch": {
-        "description": "Updates an existing macro by ID. All fields are optional; only provided fields will be updated.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Updates an existing macro by ID. All fields are optional; only provided fields will be updated.\n\n**Rate limit:** 450 requests per minute",
         "operationId": "UpdateMacro",
         "parameters": [
           {
@@ -23846,7 +25058,7 @@
     },
     "/me": {
       "get": {
-        "description": "Returns the organization and user associated with the credentials used for authentication.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns the organization and user associated with the credentials used for authentication.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetMe",
         "responses": {
           "200": {
@@ -23935,7 +25147,7 @@
     },
     "/milestones/search": {
       "post": {
-        "description": "Filterable fields and their allowed operators:\n\nField | Allowed operators |\n--- | --- |\n`project_id` | `equals`, `in`, `not_in` |\n`account_id` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |\n`due_date` | `time_is_after`, `time_is_before`, `time_range`, `is_set`, `is_unset` |\n`created_at` | `time_is_after`, `time_is_before`, `time_range` |\n`updated_at` | `time_is_after`, `time_is_before`, `time_range` |\n`started_at` | `time_is_after`, `time_is_before`, `time_range`, `is_set` |\n`completed_at` | `time_is_after`, `time_is_before`, `time_range`, `is_set` |\n\n### Filter syntax and operators\n\nSee [Search filters](https://docs.usepylon.com/pylon-docs/developer/api/conventions#search-filters) for filter structure and operator definitions. The table above lists the operators supported by each field.\n\n### Timestamp values\n\nTimestamp values use RFC 3339 format, such as `2026-10-01T00:00:00Z`.\n\n### Project availability\n\nMilestones belonging to an unlaunched project are not returned.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Filterable fields and their allowed operators:\n\nField | Allowed operators |\n--- | --- |\n`project_id` | `equals`, `in`, `not_in` |\n`account_id` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |\n`due_date` | `time_is_after`, `time_is_before`, `time_range`, `is_set`, `is_unset` |\n`created_at` | `time_is_after`, `time_is_before`, `time_range` |\n`updated_at` | `time_is_after`, `time_is_before`, `time_range` |\n`started_at` | `time_is_after`, `time_is_before`, `time_range`, `is_set` |\n`completed_at` | `time_is_after`, `time_is_before`, `time_range`, `is_set` |\n\n### Filter syntax and operators\n\nSee [Search filters](https://docs.usepylon.com/pylon-docs/developer/api/conventions#search-filters) for filter structure and operator definitions. The table above lists the operators supported by each field.\n\n### Timestamp values\n\nTimestamp values use RFC 3339 format, such as `2026-10-01T00:00:00Z`.\n\n### Project availability\n\nMilestones belonging to an unlaunched project are not returned.\n\n**Rate limit:** 240 requests per minute",
         "operationId": "SearchMilestones",
         "requestBody": {
           "content": {
@@ -24033,7 +25245,7 @@
         "x-fern-sdk-method-name": "delete"
       },
       "get": {
-        "description": "Returns a single milestone by ID.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns a single milestone by ID.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetMilestone",
         "parameters": [
           {
@@ -24192,7 +25404,7 @@
     },
     "/projects/search": {
       "post": {
-        "description": "Filterable fields and their allowed operators:\n\nField | Allowed operators |\n--- | --- |\n`account_id` | `equals`, `in`, `not_in`, `is_set` |\n`status` | `equals`, `in`, `not_in` |\n`owner_id` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |\n`is_archived` | `equals` |\n`created_at` | `time_is_after`, `time_is_before`, `time_range` |\n`updated_at` | `time_is_after`, `time_is_before`, `time_range` |\n\n### Filter syntax and operators\n\nSee [Search filters](https://docs.usepylon.com/pylon-docs/developer/api/conventions#search-filters) for filter structure and operator definitions. The table above lists the operators supported by each field.\n\n### Filter values\n\nTimestamp values use RFC 3339 format, such as `2026-10-01T00:00:00Z`.\n\n`status` accepts:\n\n- `not_started`\n- `in_progress`\n- `completed`\n\n### Custom fields\n\nSet `field` to the custom field's slug.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Filterable fields and their allowed operators:\n\nField | Allowed operators |\n--- | --- |\n`account_id` | `equals`, `in`, `not_in`, `is_set` |\n`status` | `equals`, `in`, `not_in` |\n`owner_id` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |\n`is_archived` | `equals` |\n`created_at` | `time_is_after`, `time_is_before`, `time_range` |\n`updated_at` | `time_is_after`, `time_is_before`, `time_range` |\n\n### Filter syntax and operators\n\nSee [Search filters](https://docs.usepylon.com/pylon-docs/developer/api/conventions#search-filters) for filter structure and operator definitions. The table above lists the operators supported by each field.\n\n### Filter values\n\nTimestamp values use RFC 3339 format, such as `2026-10-01T00:00:00Z`.\n\n`status` accepts:\n\n- `not_started`\n- `in_progress`\n- `completed`\n\n### Custom fields\n\nSet `field` to the custom field's slug.\n\n**Rate limit:** 240 requests per minute",
         "operationId": "SearchProjects",
         "requestBody": {
           "content": {
@@ -24290,7 +25502,7 @@
         "x-fern-sdk-method-name": "delete"
       },
       "get": {
-        "description": "Returns a single project by ID.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns a single project by ID.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetProject",
         "parameters": [
           {
@@ -24396,6 +25608,184 @@
         "x-fern-sdk-method-name": "update"
       }
     },
+    "/qa/grades": {
+      "get": {
+        "description": "Compare original AI grades with final grades. Submitted reviews replace standalone AI rows. Drafts are excluded.\nRequires Human QA, issue read access and QA read or workspace admin permission. Agent targets also require Agent QA results access.\nOnly visible issues are included. Continue while pagination is present, even on an empty page.\n\n**Rate limit:** 30 requests per minute",
+        "operationId": "GetQAGrades",
+        "parameters": [
+          {
+            "description": "The previous page's opaque cursor. Keep the same filters and caller.",
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string"
+            },
+            "x-go-name": "Cursor"
+          },
+          {
+            "description": "Grades per page. Defaults to 100, maximum 200.",
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            },
+            "x-go-name": "Limit"
+          },
+          {
+            "description": "Inclusive last update time (RFC3339).",
+            "in": "query",
+            "name": "start_time",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "x-go-name": "StartTime"
+          },
+          {
+            "description": "Exclusive last update time (RFC3339).",
+            "in": "query",
+            "name": "end_time",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "x-go-name": "EndTime"
+          },
+          {
+            "in": "query",
+            "name": "issue_id",
+            "schema": {
+              "type": "string"
+            },
+            "x-go-name": "IssueID"
+          },
+          {
+            "in": "query",
+            "name": "rubric_id",
+            "schema": {
+              "type": "string"
+            },
+            "x-go-name": "RubricID"
+          },
+          {
+            "in": "query",
+            "name": "metric_id",
+            "schema": {
+              "type": "string"
+            },
+            "x-go-name": "MetricID"
+          },
+          {
+            "in": "query",
+            "name": "target",
+            "schema": {
+              "enum": [
+                "issue",
+                "teammate",
+                "agent"
+              ],
+              "type": "string"
+            },
+            "x-go-name": "Target"
+          },
+          {
+            "description": "The teammate being graded.",
+            "in": "query",
+            "name": "teammate_user_id",
+            "schema": {
+              "type": "string"
+            },
+            "x-go-name": "TeammateUserID"
+          },
+          {
+            "description": "The agent being graded.",
+            "in": "query",
+            "name": "agent_id",
+            "schema": {
+              "type": "string"
+            },
+            "x-go-name": "AgentID"
+          },
+          {
+            "description": "The person who submitted the grade or override.",
+            "in": "query",
+            "name": "reviewer_user_id",
+            "schema": {
+              "type": "string"
+            },
+            "x-go-name": "ReviewerUserID"
+          },
+          {
+            "in": "query",
+            "name": "source",
+            "schema": {
+              "enum": [
+                "ai",
+                "human_qa",
+                "override"
+              ],
+              "type": "string"
+            },
+            "x-go-name": "Source"
+          },
+          {
+            "in": "query",
+            "name": "reviewed_by_human",
+            "schema": {
+              "type": "boolean"
+            },
+            "x-go-name": "ReviewedByHuman"
+          },
+          {
+            "in": "query",
+            "name": "is_overridden",
+            "schema": {
+              "type": "boolean"
+            },
+            "x-go-name": "IsOverridden"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/GetQAGradesResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestApiResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedApiResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenApiResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorApiResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequestsApiResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerErrorApiResponse"
+          }
+        },
+        "summary": "Get all QA grades",
+        "tags": [
+          "qa"
+        ],
+        "x-fern-pagination": {
+          "cursor": "$request.cursor",
+          "next_cursor": "$response.pagination.cursor",
+          "results": "$response.data"
+        },
+        "x-fern-request-name": "QaGradesListRequest",
+        "x-fern-sdk-group-name": [
+          "qa",
+          "grades"
+        ],
+        "x-fern-sdk-method-name": "list"
+      }
+    },
     "/qa/scores": {
       "get": {
         "description": "Returns one row per submitted metric grade, ordered by grade ID. Available when Human QA is enabled.\nRequires an API token with issue read access and either Quality Assurance read or workspace admin permissions. Each row is subject to the token's issue access.\nA page can have fewer than limit grades, including zero. Continue while pagination is present.\n\n**Rate limit:** 30 requests per minute",
@@ -24483,7 +25873,7 @@
     },
     "/slas": {
       "get": {
-        "description": "Get SLAs changed since a time\nReturns SLAs in the order they last changed, oldest first, including deleted SLAs.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Get SLAs changed since a time\nReturns SLAs in the order they last changed, oldest first, including deleted SLAs.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetSLAs",
         "parameters": [
           {
@@ -24556,7 +25946,7 @@
     },
     "/surveys": {
       "get": {
-        "description": "Returns all surveys for the organization.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns all surveys for the organization.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetSurveys",
         "responses": {
           "200": {
@@ -24591,7 +25981,7 @@
     },
     "/surveys/search": {
       "post": {
-        "description": "Filterable fields and their allowed operators:\n\nField | Allowed operators |\n--- | --- |\n`updated_at` | `time_is_after`, `time_is_before`, `time_range` |\n\n### Filter syntax and operators\n\nSee [Search filters](https://docs.usepylon.com/pylon-docs/developer/api/conventions#search-filters) for filter structure and operator definitions. The table above lists the operators supported by each field.\n\n### Timestamp values\n\nTimestamp values use RFC 3339 format, such as `2026-10-01T00:00:00Z`.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Filterable fields and their allowed operators:\n\nField | Allowed operators |\n--- | --- |\n`updated_at` | `time_is_after`, `time_is_before`, `time_range` |\n\n### Filter syntax and operators\n\nSee [Search filters](https://docs.usepylon.com/pylon-docs/developer/api/conventions#search-filters) for filter structure and operator definitions. The table above lists the operators supported by each field.\n\n### Timestamp values\n\nTimestamp values use RFC 3339 format, such as `2026-10-01T00:00:00Z`.\n\n**Rate limit:** 240 requests per minute",
         "operationId": "SearchSurveys",
         "requestBody": {
           "content": {
@@ -24641,7 +26031,7 @@
     },
     "/surveys/{id}": {
       "get": {
-        "description": "Returns a single survey by ID.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns a single survey by ID.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetSurvey",
         "parameters": [
           {
@@ -24691,7 +26081,7 @@
     },
     "/surveys/{id}/responses": {
       "get": {
-        "description": "Returns paginated survey responses visible to the caller, optionally filtered by time range, account, or contact.\nResponses to surveys on issues the caller cannot read are omitted, so a page can hold fewer than limit responses, even none. Keep requesting with pagination.cursor while has_next_page is true.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns paginated survey responses visible to the caller, optionally filtered by time range, account, or contact.\nResponses to surveys on issues the caller cannot read are omitted, so a page can hold fewer than limit responses, even none. Keep requesting with pagination.cursor while has_next_page is true.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetSurveyResponses",
         "parameters": [
           {
@@ -24805,7 +26195,7 @@
     },
     "/tags": {
       "get": {
-        "description": "Returns all tags for the organization.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns all tags for the organization.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetTags",
         "responses": {
           "200": {
@@ -24841,7 +26231,7 @@
         "x-fern-sdk-method-name": "list"
       },
       "post": {
-        "description": "Creates a new tag with the specified value and object type.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Creates a new tag with the specified value and object type.\n\n**Rate limit:** 450 requests per minute",
         "operationId": "CreateTag",
         "requestBody": {
           "content": {
@@ -24895,7 +26285,7 @@
     },
     "/tags/search": {
       "post": {
-        "description": "Returns tags the caller can read, newest first, optionally narrowed to one object type and to values containing search_text.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Returns tags the caller can read, newest first, optionally narrowed to one object type and to values containing search_text.\n\n**Rate limit:** 240 requests per minute",
         "operationId": "SearchTags",
         "requestBody": {
           "content": {
@@ -24993,7 +26383,7 @@
         "x-fern-sdk-method-name": "delete"
       },
       "get": {
-        "description": "Returns a single tag by ID.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns a single tag by ID.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetTag",
         "parameters": [
           {
@@ -25041,7 +26431,7 @@
         "x-fern-sdk-method-name": "get"
       },
       "patch": {
-        "description": "Updates an existing tag. Only provided fields are modified.\n\n**Rate limit:** 30 requests per minute",
+        "description": "Updates an existing tag. Only provided fields are modified.\n\n**Rate limit:** 45 requests per minute",
         "operationId": "UpdateTag",
         "parameters": [
           {
@@ -25101,7 +26491,7 @@
     },
     "/task-statuses": {
       "get": {
-        "description": "Returns all task statuses for the organization.\n\n**Rate limit:** 30 requests per minute",
+        "description": "Returns all task statuses for the organization.\n\n**Rate limit:** 60 requests per minute",
         "operationId": "GetTaskStatuses",
         "responses": {
           "200": {
@@ -25243,7 +26633,7 @@
     },
     "/tasks/search": {
       "post": {
-        "description": "Filterable fields and their allowed operators:\n\nField | Allowed operators |\n--- | --- |\n`account_id` | `equals`, `in`, `not_in`, `is_set` |\n`project_id` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |\n`status` | `equals`, `in`, `not_in` |\n`assignee_id` | `equals`, `in`, `not_in`, `is_set` |\n`milestone_id` | `equals`, `in`, `not_in`, `is_set` |\n`created_at` | `time_is_after`, `time_is_before`, `time_range` |\n`due_date` | `time_is_after`, `time_is_before`, `time_range`, `is_set` |\n`updated_at` | `time_is_after`, `time_is_before`, `time_range` |\n\n### Filter syntax and operators\n\nSee [Search filters](https://docs.usepylon.com/pylon-docs/developer/api/conventions#search-filters) for filter structure and operator definitions. The table above lists the operators supported by each field.\n\n### Filter values\n\nTimestamp values use RFC 3339 format, such as `2026-10-01T00:00:00Z`.\n\n`status` accepts:\n\n- `not_started`\n- `in_progress`\n- `completed`\n\n### Custom fields\n\nSet `field` to the custom field's slug.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Filterable fields and their allowed operators:\n\nField | Allowed operators |\n--- | --- |\n`account_id` | `equals`, `in`, `not_in`, `is_set` |\n`project_id` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |\n`status` | `equals`, `in`, `not_in` |\n`assignee_id` | `equals`, `in`, `not_in`, `is_set` |\n`milestone_id` | `equals`, `in`, `not_in`, `is_set` |\n`created_at` | `time_is_after`, `time_is_before`, `time_range` |\n`due_date` | `time_is_after`, `time_is_before`, `time_range`, `is_set` |\n`updated_at` | `time_is_after`, `time_is_before`, `time_range` |\n\n### Filter syntax and operators\n\nSee [Search filters](https://docs.usepylon.com/pylon-docs/developer/api/conventions#search-filters) for filter structure and operator definitions. The table above lists the operators supported by each field.\n\n### Filter values\n\nTimestamp values use RFC 3339 format, such as `2026-10-01T00:00:00Z`.\n\n`status` accepts:\n\n- `not_started`\n- `in_progress`\n- `completed`\n\n### Custom fields\n\nSet `field` to the custom field's slug.\n\n**Rate limit:** 240 requests per minute",
         "operationId": "SearchTasks",
         "requestBody": {
           "content": {
@@ -25341,7 +26731,7 @@
         "x-fern-sdk-method-name": "delete"
       },
       "get": {
-        "description": "Returns a single task by ID.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns a single task by ID.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetTask",
         "parameters": [
           {
@@ -25449,7 +26839,7 @@
     },
     "/tasks/{id}/comments": {
       "get": {
-        "description": "Returns all comments for a task, ordered by creation time.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns all comments for a task, ordered by creation time.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetTaskComments",
         "parameters": [
           {
@@ -25499,7 +26889,7 @@
         "x-fern-sdk-method-name": "list"
       },
       "post": {
-        "description": "Creates a new comment on a task. The authenticated user is the author.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Creates a new comment on a task. The authenticated user is the author.\n\n**Rate limit:** 180 requests per minute",
         "operationId": "CreateTaskComment",
         "parameters": [
           {
@@ -25624,7 +27014,7 @@
         "x-fern-sdk-method-name": "delete"
       },
       "patch": {
-        "description": "Updates an existing comment. Only the original author can update their comment.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Updates an existing comment. Only the original author can update their comment.\n\n**Rate limit:** 180 requests per minute",
         "operationId": "UpdateTaskComment",
         "parameters": [
           {
@@ -25824,7 +27214,7 @@
     },
     "/teams": {
       "get": {
-        "description": "Returns all teams for the organization, each with how it assigns issues and its recurring\nassignment schedule if it has one.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns all teams for the organization, each with how it assigns issues and its recurring\nassignment schedule if it has one.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetTeams",
         "responses": {
           "200": {
@@ -25860,7 +27250,7 @@
         "x-fern-sdk-method-name": "list"
       },
       "post": {
-        "description": "Creates a new team with a name and optional member list. Optionally sets how the team\nassigns issues and creates its recurring assignment schedule in the same call.\n\n**Rate limit:** 30 requests per minute",
+        "description": "Creates a new team with a name and optional member list. Optionally sets how the team\nassigns issues and creates its recurring assignment schedule in the same call.\n\n**Rate limit:** 45 requests per minute",
         "operationId": "CreateTeam",
         "requestBody": {
           "content": {
@@ -25958,7 +27348,7 @@
         "x-fern-sdk-method-name": "delete"
       },
       "get": {
-        "description": "Returns a single team by ID, with how it assigns issues and its recurring assignment\nschedule if it has one.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns a single team by ID, with how it assigns issues and its recurring assignment\nschedule if it has one.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetTeam",
         "parameters": [
           {
@@ -26006,7 +27396,7 @@
         "x-fern-sdk-method-name": "get"
       },
       "patch": {
-        "description": "Updates an existing team, including how it assigns issues and its recurring assignment\nschedule. Only provided fields are modified; supplying schedule.blocks replaces the whole\nrotation, and omitting it leaves the rotation unchanged.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Updates an existing team, including how it assigns issues and its recurring assignment\nschedule. Only provided fields are modified; supplying schedule.blocks replaces the whole\nrotation, and omitting it leaves the rotation unchanged.\n\n**Rate limit:** 180 requests per minute",
         "operationId": "UpdateTeam",
         "parameters": [
           {
@@ -26066,7 +27456,7 @@
     },
     "/ticket-forms": {
       "get": {
-        "description": "Returns all ticket forms for the organization.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns all ticket forms for the organization.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetTicketForms",
         "responses": {
           "200": {
@@ -26104,7 +27494,7 @@
     },
     "/ticket-forms/{id}": {
       "get": {
-        "description": "Returns a single ticket form by ID.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns a single ticket form by ID.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetTicketForm",
         "parameters": [
           {
@@ -26218,7 +27608,7 @@
     },
     "/training-data": {
       "get": {
-        "description": "Returns all training data configurations for the organization.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns all training data configurations for the organization.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "ListTrainingData",
         "responses": {
           "200": {
@@ -26450,7 +27840,7 @@
     },
     "/training-data/{id}": {
       "get": {
-        "description": "Returns a single training data configuration by ID.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns a single training data configuration by ID.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetTrainingData",
         "parameters": [
           {
@@ -26576,7 +27966,7 @@
     },
     "/user-roles": {
       "get": {
-        "description": "Returns all user roles for the organization, with the actions each role grants.\nPermission and issue access rule filters use the same filter shape that search endpoints accept;\na filter the API can't represent is omitted and marked filter_unsupported. A \"current_user\"\nvalue in a filter means the user the permission is checked for.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns all user roles for the organization, with the actions each role grants.\nPermission and issue access rule filters use the same filter shape that search endpoints accept;\na filter the API can't represent is omitted and marked filter_unsupported. A \"current_user\"\nvalue in a filter means the user the permission is checked for.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetUserRoles",
         "responses": {
           "200": {
@@ -26614,7 +28004,7 @@
     },
     "/user-statuses": {
       "get": {
-        "description": "Returns the built-in and custom user statuses for the organization. Use `slug` in a team's `assignment_configuration.assignable_user_statuses`.\n\n**Rate limit:** 30 requests per minute",
+        "description": "Returns the built-in and custom user statuses for the organization. Use `slug` in a team's `assignment_configuration.assignable_user_statuses`.\n\n**Rate limit:** 60 requests per minute",
         "operationId": "GetUserStatuses",
         "responses": {
           "200": {
@@ -26649,7 +28039,7 @@
     },
     "/users": {
       "get": {
-        "description": "Returns all users for the organization.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns all users for the organization.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetUsers",
         "parameters": [
           {
@@ -26747,7 +28137,7 @@
     },
     "/users/search": {
       "post": {
-        "description": "Filterable fields and their allowed operators:\n\nField | Allowed operators |\n--- | --- |\n`email` | `equals`, `in`, `not_in` |\n`updated_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last` |\n\n### Filter syntax and operators\n\nSee [Search filters](https://docs.usepylon.com/pylon-docs/developer/api/conventions#search-filters) for filter structure and operator definitions. The table above lists the operators supported by each field.\n\nUse `updated_at` to filter on the user record's stored update timestamp. Timestamp values use RFC 3339 format, such as `2026-10-01T00:00:00Z`.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Filterable fields and their allowed operators:\n\nField | Allowed operators |\n--- | --- |\n`email` | `equals`, `in`, `not_in` |\n`updated_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last` |\n\n### Filter syntax and operators\n\nSee [Search filters](https://docs.usepylon.com/pylon-docs/developer/api/conventions#search-filters) for filter structure and operator definitions. The table above lists the operators supported by each field.\n\nUse `updated_at` to filter on the user record's stored update timestamp. Timestamp values use RFC 3339 format, such as `2026-10-01T00:00:00Z`.\n\n**Rate limit:** 240 requests per minute",
         "operationId": "SearchUsers",
         "requestBody": {
           "content": {
@@ -26800,7 +28190,7 @@
     },
     "/users/{id}": {
       "get": {
-        "description": "Returns a single user by ID.\n\n**Rate limit:** 300 requests per minute",
+        "description": "Returns a single user by ID.\n\n**Rate limit:** 600 requests per minute",
         "operationId": "GetUser",
         "parameters": [
           {
@@ -26848,7 +28238,7 @@
         "x-fern-sdk-method-name": "get"
       },
       "patch": {
-        "description": "Updates an existing user. Only provided fields are modified.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Updates an existing user. Only provided fields are modified.\nRequires users settings write access. Changing another user's `status` alone needs nothing more.\nChanging any other field of another user, or `role_id` or `is_deactivated` for anyone, requires admin permissions.\n\n**Rate limit:** 180 requests per minute",
         "operationId": "UpdateUser",
         "parameters": [
           {
@@ -26902,6 +28292,244 @@
         "x-fern-request-name": "UsersUpdateRequest",
         "x-fern-sdk-group-name": [
           "users"
+        ],
+        "x-fern-sdk-method-name": "update"
+      }
+    },
+    "/webhook-endpoints": {
+      "get": {
+        "description": "Lists the organization's outbound webhook endpoints without signing secrets.\nRequires `read:webhooks_settings`.\n\n**Rate limit:** 600 requests per minute",
+        "operationId": "GetWebhookEndpoints",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/GetWebhookEndpointsResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedApiResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenApiResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequestsApiResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerErrorApiResponse"
+          }
+        },
+        "summary": "List webhook endpoints",
+        "tags": [
+          "webhook-endpoints"
+        ],
+        "x-fern-request-name": "WebhookEndpointsListRequest",
+        "x-fern-sdk-group-name": [
+          "webhook_endpoints"
+        ],
+        "x-fern-sdk-method-name": "list"
+      },
+      "post": {
+        "description": "Registers an outbound webhook endpoint. Use its ID in a trigger's \"Send webhook\" action to start delivery.\nSave the signing secret from this response. Pylon only returns it when you create the endpoint.\nRequires `write:webhooks_settings`.\n\n**Rate limit:** 45 requests per minute",
+        "operationId": "CreateWebhookEndpoint",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "basic": {
+                  "summary": "Create an outbound endpoint",
+                  "value": {
+                    "name": "Escalations",
+                    "target": "https://hooks.example.com/pylon"
+                  }
+                }
+              },
+              "schema": {
+                "$ref": "#/components/schemas/CreateWebhookEndpointRequestBody"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "Body"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/CreateWebhookEndpointResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestApiResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedApiResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenApiResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequestsApiResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerErrorApiResponse"
+          }
+        },
+        "summary": "Create a webhook endpoint",
+        "tags": [
+          "webhook-endpoints"
+        ],
+        "x-fern-request-name": "WebhookEndpointsCreateRequest",
+        "x-fern-retries": {
+          "disabled": true
+        },
+        "x-fern-sdk-group-name": [
+          "webhook_endpoints"
+        ],
+        "x-fern-sdk-method-name": "create"
+      }
+    },
+    "/webhook-endpoints/{id}": {
+      "delete": {
+        "description": "Trigger actions that use this endpoint stop sending webhooks. Requires `write:webhooks_settings`.\n\n**Rate limit:** 30 requests per minute",
+        "operationId": "DeleteWebhookEndpoint",
+        "parameters": [
+          {
+            "description": "The ID of the webhook endpoint.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-go-name": "ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/DeleteWebhookEndpointResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedApiResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenApiResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorApiResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequestsApiResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerErrorApiResponse"
+          }
+        },
+        "summary": "Delete a webhook endpoint",
+        "tags": [
+          "webhook-endpoints"
+        ],
+        "x-fern-request-name": "WebhookEndpointsDeleteRequest",
+        "x-fern-sdk-group-name": [
+          "webhook_endpoints"
+        ],
+        "x-fern-sdk-method-name": "delete"
+      },
+      "get": {
+        "description": "Returns an outbound webhook endpoint without its signing secret.\nRequires `read:webhooks_settings`.\n\n**Rate limit:** 600 requests per minute",
+        "operationId": "GetWebhookEndpoint",
+        "parameters": [
+          {
+            "description": "The ID of the webhook endpoint.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-go-name": "ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/GetWebhookEndpointResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedApiResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenApiResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorApiResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequestsApiResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerErrorApiResponse"
+          }
+        },
+        "summary": "Get a webhook endpoint",
+        "tags": [
+          "webhook-endpoints"
+        ],
+        "x-fern-request-name": "WebhookEndpointsGetRequest",
+        "x-fern-sdk-group-name": [
+          "webhook_endpoints"
+        ],
+        "x-fern-sdk-method-name": "get"
+      },
+      "patch": {
+        "description": "Changes only the fields provided. Requires `write:webhooks_settings`.\n\n**Rate limit:** 45 requests per minute",
+        "operationId": "UpdateWebhookEndpoint",
+        "parameters": [
+          {
+            "description": "The ID of the webhook endpoint.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-go-name": "ID"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateWebhookEndpointRequestBody"
+              }
+            }
+          },
+          "x-originalParamName": "Body"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/UpdateWebhookEndpointResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestApiResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedApiResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenApiResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorApiResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequestsApiResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerErrorApiResponse"
+          }
+        },
+        "summary": "Update a webhook endpoint",
+        "tags": [
+          "webhook-endpoints"
+        ],
+        "x-fern-request-name": "WebhookEndpointsUpdateRequest",
+        "x-fern-sdk-group-name": [
+          "webhook_endpoints"
         ],
         "x-fern-sdk-method-name": "update"
       }
