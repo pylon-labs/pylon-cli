@@ -259,18 +259,28 @@
                 "summary": "Created issue",
                 "value": {
                   "data": {
+                    "account": null,
+                    "assignee": null,
                     "body_html": "<p>I can't sign in to the dashboard.</p>",
                     "created_at": "2025-01-02T15:04:05Z",
+                    "custom_fields": {},
                     "customer_portal_title": "",
                     "customer_portal_visible": false,
+                    "first_resolution_time": null,
+                    "first_response_time": null,
                     "id": "issue_123",
                     "is_issue_group": false,
+                    "latest_message_time": null,
                     "link": "https://app.usepylon.com/issues?issueNumber=123",
                     "number": 123,
                     "number_of_touches": 1,
                     "reopened": false,
+                    "requester": null,
+                    "resolution_time": null,
                     "source": "email",
                     "state": "new",
+                    "tags": [],
+                    "team": null,
                     "title": "Unable to sign in",
                     "type": "conversation",
                     "updated_at": "2025-01-02T15:04:05Z"
@@ -951,18 +961,28 @@
                 "summary": "Issue details",
                 "value": {
                   "data": {
+                    "account": null,
+                    "assignee": null,
                     "body_html": "<p>I can't sign in to the dashboard.</p>",
                     "created_at": "2025-01-02T15:04:05Z",
+                    "custom_fields": {},
                     "customer_portal_title": "",
                     "customer_portal_visible": false,
+                    "first_resolution_time": null,
+                    "first_response_time": null,
                     "id": "issue_123",
                     "is_issue_group": false,
+                    "latest_message_time": null,
                     "link": "https://app.usepylon.com/issues?issueNumber=123",
                     "number": 123,
                     "number_of_touches": 1,
                     "reopened": false,
+                    "requester": null,
+                    "resolution_time": null,
                     "source": "email",
                     "state": "new",
+                    "tags": [],
+                    "team": null,
                     "title": "Unable to sign in",
                     "type": "conversation",
                     "updated_at": "2025-01-02T15:04:05Z"
@@ -1784,18 +1804,28 @@
                 "summary": "Snoozed issue",
                 "value": {
                   "data": {
+                    "account": null,
+                    "assignee": null,
                     "body_html": "<p>I can't sign in to the dashboard.</p>",
                     "created_at": "2025-01-02T15:04:05Z",
+                    "custom_fields": {},
                     "customer_portal_title": "",
                     "customer_portal_visible": false,
+                    "first_resolution_time": null,
+                    "first_response_time": null,
                     "id": "issue_123",
                     "is_issue_group": false,
+                    "latest_message_time": null,
                     "link": "https://app.usepylon.com/issues?issueNumber=123",
                     "number": 123,
                     "number_of_touches": 1,
                     "reopened": false,
+                    "requester": null,
+                    "resolution_time": null,
                     "source": "email",
                     "state": "on_hold",
+                    "tags": [],
+                    "team": null,
                     "title": "Unable to sign in",
                     "type": "conversation",
                     "updated_at": "2025-01-02T15:04:05Z"
@@ -1995,18 +2025,28 @@
                 "summary": "Updated issue",
                 "value": {
                   "data": {
+                    "account": null,
+                    "assignee": null,
                     "body_html": "<p>I can't sign in to the dashboard.</p>",
                     "created_at": "2025-01-02T15:04:05Z",
+                    "custom_fields": {},
                     "customer_portal_title": "",
                     "customer_portal_visible": false,
+                    "first_resolution_time": null,
+                    "first_response_time": null,
                     "id": "issue_123",
                     "is_issue_group": false,
+                    "latest_message_time": null,
                     "link": "https://app.usepylon.com/issues?issueNumber=123",
                     "number": 123,
                     "number_of_touches": 1,
                     "reopened": false,
+                    "requester": null,
+                    "resolution_time": null,
                     "source": "email",
                     "state": "waiting_on_you",
+                    "tags": [],
+                    "team": null,
                     "title": "Unable to sign in",
                     "type": "conversation",
                     "updated_at": "2025-01-02T15:04:05Z"
@@ -3390,9 +3430,16 @@
             "format": "int64",
             "type": "integer",
             "x-go-name": "Score"
+          },
+          "submitted_at": {
+            "description": "The time the CSAT response was submitted, in RFC3339 format, if available.",
+            "format": "date-time",
+            "type": "string",
+            "x-go-name": "SubmittedAt"
           }
         },
         "required": [
+          "comment",
           "score"
         ],
         "type": "object",
@@ -4393,6 +4440,11 @@
             "type": "string",
             "x-go-name": "AppType"
           },
+          "calendar_uid": {
+            "description": "The iCalendar UID of the meeting invitation. Maximum 512 characters.",
+            "type": "string",
+            "x-go-name": "CalendarUID"
+          },
           "call_recording_messages": {
             "description": "The transcript, one entry per utterance. `custom_call_recorder` takes its transcript only from this field and ignores a plain-text transcript.",
             "items": {
@@ -4416,6 +4468,11 @@
             "type": "string",
             "x-go-name": "EndTime"
           },
+          "meeting_url": {
+            "description": "The URL participants used to join the live call. Maximum 2048 characters.",
+            "type": "string",
+            "x-go-name": "MeetingURL"
+          },
           "participant_emails": {
             "description": "Comma-separated emails of everyone on the call (e.g. \"alice@customer.com,bob@yourcompany.com\"). Used to match the account when account_id is omitted. Every speaker_email in call_recording_messages must be in this list or match primary_user_email.",
             "type": "string",
@@ -4435,6 +4492,12 @@
             "description": "A link to the recording in your call recorder. Maximum 255 characters.",
             "type": "string",
             "x-go-name": "RecordingURL"
+          },
+          "scheduled_start_time": {
+            "description": "When the call was scheduled to start, in RFC3339 format (e.g. 2025-01-01T00:00:00Z).",
+            "format": "date-time",
+            "type": "string",
+            "x-go-name": "ScheduledStartTime"
           },
           "start_time": {
             "description": "When the call started, in RFC3339 format (e.g. 2025-01-01T00:00:00Z).",
@@ -4934,6 +4997,55 @@
         "type": "object",
         "x-go-package": "pylon/api/apiserver/endpoints"
       },
+      "CreateIssueCustomField": {
+        "description": "A custom field value to set. Custom fields not listed in a write request are left unchanged.",
+        "not": {
+          "properties": {
+            "value": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "values": {
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            }
+          },
+          "required": [
+            "value",
+            "values"
+          ]
+        },
+        "properties": {
+          "slug": {
+            "description": "The slug of the custom field.",
+            "minLength": 1,
+            "type": "string",
+            "x-go-name": "Slug"
+          },
+          "value": {
+            "description": "The value of the custom field. Only to be used for single-valued custom fields. If unset, the custom field will be unset. If the custom field is a select field, the value must be the select option slug, which you can find from the GET /custom-fields endpoint. If the custom field is a relationship field, the value must be the related object ID. If the custom field is a date or datetime field, the value must be an RFC3339 timestamp, such as 2026-01-31T00:00:00Z.",
+            "type": "string",
+            "x-go-name": "Value"
+          },
+          "values": {
+            "description": "The values of the custom field. Only to be used for multi-valued custom fields (ex. multiselect). Replaces the full selection; it does not add to or remove from the existing values. If unset, the custom field will be unset. If the custom field is a multiselect field, the values must be the select option slugs which you can find from the GET /custom-fields endpoint.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "x-go-name": "Values"
+          }
+        },
+        "required": [
+          "slug"
+        ],
+        "title": "CreateIssueCustomField",
+        "type": "object",
+        "x-go-package": "pylon/api/apiserver/apitypes"
+      },
       "CreateIssueDraftReplyRequestBody": {
         "properties": {
           "attachment_urls": {
@@ -5308,6 +5420,11 @@
             "type": "string",
             "x-go-name": "MessageID"
           },
+          "suppress_link_previews": {
+            "description": "Set to true to stop Slack from showing link and media previews for URLs in this reply. Only affects replies delivered to Slack. Defaults to false.",
+            "type": "boolean",
+            "x-go-name": "SuppressLinkPreviews"
+          },
           "user_id": {
             "description": "Optional user ID to post the message as. Only one of user_id or contact_id can be provided. A token that acts as a non-admin teammate may only use that teammate's own ID.",
             "type": "string",
@@ -5360,6 +5477,231 @@
         "x-go-package": "pylon/api/apiserver/endpoints"
       },
       "CreateIssueRequest": {
+        "anyOf": [
+          {
+            "anyOf": [
+              {
+                "required": [
+                  "account_id"
+                ]
+              },
+              {
+                "required": [
+                  "requester_id"
+                ]
+              },
+              {
+                "required": [
+                  "requester_email"
+                ]
+              },
+              {
+                "required": [
+                  "requester_phone_number"
+                ]
+              }
+            ],
+            "properties": {
+              "destination_metadata": {
+                "oneOf": [
+                  {
+                    "properties": {
+                      "destination": {
+                        "enum": [
+                          "email"
+                        ],
+                        "type": "string"
+                      },
+                      "email": {
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "email"
+                    ]
+                  },
+                  {
+                    "oneOf": [
+                      {
+                        "properties": {
+                          "from_sms_phone_number": {
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "from_sms_phone_number"
+                        ]
+                      },
+                      {
+                        "properties": {
+                          "from_sms_phone_number_id": {
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "from_sms_phone_number_id"
+                        ]
+                      }
+                    ],
+                    "properties": {
+                      "destination": {
+                        "enum": [
+                          "sms"
+                        ],
+                        "type": "string"
+                      }
+                    }
+                  },
+                  {
+                    "oneOf": [
+                      {
+                        "required": [
+                          "whatsapp_app_id"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "from_whatsapp_phone_number"
+                        ]
+                      }
+                    ],
+                    "properties": {
+                      "destination": {
+                        "enum": [
+                          "whatsapp"
+                        ],
+                        "type": "string"
+                      },
+                      "from_whatsapp_phone_number": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "whatsapp_app_id": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "whatsapp_message_template_language": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "whatsapp_message_template_name": {
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "whatsapp_message_template_name",
+                      "whatsapp_message_template_language"
+                    ]
+                  },
+                  {
+                    "not": {
+                      "properties": {
+                        "destination": {
+                          "enum": [
+                            "email",
+                            "sms",
+                            "whatsapp"
+                          ],
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                ],
+                "type": "object"
+              },
+              "draft": {
+                "enum": [
+                  false
+                ],
+                "type": "boolean"
+              }
+            }
+          },
+          {
+            "description": "Slack draft. Service and unlinked tokens must supply user_id. Otherwise the owner defaults to the token's human user.",
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "contact_id"
+                  ]
+                },
+                {
+                  "required": [
+                    "created_at"
+                  ]
+                },
+                {
+                  "required": [
+                    "type"
+                  ]
+                },
+                {
+                  "required": [
+                    "custom_issue_source_id"
+                  ]
+                },
+                {
+                  "required": [
+                    "requester_phone_number"
+                  ]
+                }
+              ]
+            },
+            "properties": {
+              "account_id": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "author_unverified": {
+                "enum": [
+                  false
+                ],
+                "type": "boolean"
+              },
+              "destination_metadata": {
+                "properties": {
+                  "destination": {
+                    "enum": [
+                      "slack"
+                    ],
+                    "type": "string"
+                  },
+                  "slack_channel_id": {
+                    "description": "A Slack channel linked to the account.",
+                    "pattern": "\\S",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "destination",
+                  "slack_channel_id"
+                ],
+                "type": "object"
+              },
+              "draft": {
+                "enum": [
+                  true
+                ],
+                "type": "boolean"
+              },
+              "title": {
+                "pattern": "\\S",
+                "type": "string"
+              }
+            },
+            "required": [
+              "account_id",
+              "destination_metadata",
+              "draft"
+            ]
+          }
+        ],
         "properties": {
           "account_id": {
             "description": "The account that this issue belongs to. If requester_id is also provided, the requester must belong to this account. If requester_email is provided, the contact is found or created in this account.",
@@ -5386,6 +5728,7 @@
           },
           "body_html": {
             "description": "The HTML content of the body of the issue.",
+            "minLength": 1,
             "type": "string",
             "x-go-name": "BodyHTML"
           },
@@ -5403,7 +5746,7 @@
           "custom_fields": {
             "description": "An array of custom fields to be used on this issue.",
             "items": {
-              "$ref": "#/components/schemas/CustomFieldValue"
+              "$ref": "#/components/schemas/CreateIssueCustomField"
             },
             "type": "array",
             "x-go-name": "CustomFields"
@@ -5478,6 +5821,7 @@
           },
           "title": {
             "description": "The title of the issue.",
+            "minLength": 1,
             "type": "string",
             "x-go-name": "Title"
           },
@@ -5755,19 +6099,24 @@
             "x-go-name": "FromPath"
           },
           "language": {
-            "description": "Language of the object to redirect to. If not specified, the default language of the knowledge base will be used.",
+            "description": "Language of the object to redirect to. If not specified, the default language of the knowledge base will be used. Not supported when object_type is \"external_url\".",
             "type": "string",
             "x-go-name": "Language"
           },
           "object_id": {
-            "description": "The ID of the article or collection to redirect to. Omit when object_type is \"knowledgebase\".",
+            "description": "The ID of the article or collection to redirect to. Omit when object_type is \"knowledgebase\" or \"external_url\".",
             "type": "string",
             "x-go-name": "ObjectID"
           },
           "object_type": {
-            "description": "The type of the object to redirect to: \"article\", \"collection\", or \"knowledgebase\" for the knowledge base homepage.",
+            "description": "The type of the object to redirect to: \"article\", \"collection\", \"knowledgebase\" for the knowledge base homepage, or \"external_url\" for an external URL.",
             "type": "string",
             "x-go-name": "ObjectType"
+          },
+          "to_url": {
+            "description": "The external http:// or https:// URL to redirect to. Required when object_type is \"external_url\"; omit otherwise.",
+            "type": "string",
+            "x-go-name": "ToURL"
           }
         },
         "required": [
@@ -7136,8 +7485,17 @@
             "type": "array",
             "x-go-name": "Opens"
           },
+          "reply_to_emails": {
+            "description": "The email addresses in the Reply-To header of the message, which can differ from from_email.\nEmpty when Pylon has no Reply-To recorded for the email.",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "type": "array",
+            "x-go-name": "ReplyToEmails"
+          },
           "sender_authentication_status": {
-            "description": "The SPF/DKIM sender authentication result recorded by Pylon's inbound mail provider.\nOne of \"pass\", \"fail\", or \"unknown\".\n\"fail\" means SPF failed outright, or the message carried a DKIM signature that did not validate.\n\"pass\" means SPF passed, or a DKIM signature validated.\n\"unknown\" means nothing vouched for the sender and must not be read as a pass. It covers\nmail Pylon sent, mail synced from a personal email integration, submissions stored as email\nmessages, and senders whose domain published no SPF or DKIM records to check against.",
+            "description": "The SPF/DKIM sender authentication result recorded by Pylon's inbound mail provider.\nOne of \"pass\", \"fail\", or \"unknown\".\n\"fail\" means SPF failed outright with no valid DKIM signature from the From domain, or the message carried a DKIM signature that did not validate.\n\"pass\" means SPF passed, or a DKIM signature validated.\n\"unknown\" means nothing vouched for the sender and must not be read as a pass. It covers\nmail Pylon sent, mail synced from a personal email integration, submissions stored as email\nmessages, senders whose domain published no SPF or DKIM records to check against, and mail the\nprovider did not scan that has no valid DKIM signature from the From domain.",
             "example": "pass",
             "type": "string",
             "x-go-name": "SenderAuthenticationStatus"
@@ -10207,7 +10565,7 @@
           },
           "custom_fields": {
             "additionalProperties": {
-              "$ref": "#/components/schemas/CustomFieldValue"
+              "$ref": "#/components/schemas/IssueCustomFieldValue"
             },
             "description": "Custom field values associated with the issue.",
             "example": {
@@ -10215,7 +10573,6 @@
                 "value": "high"
               }
             },
-            "nullable": true,
             "type": "object",
             "x-go-name": "CustomFields"
           },
@@ -10437,7 +10794,6 @@
             "items": {
               "type": "string"
             },
-            "nullable": true,
             "type": "array",
             "x-go-name": "Tags"
           },
@@ -10534,18 +10890,28 @@
           }
         },
         "required": [
+          "account",
+          "assignee",
           "body_html",
           "created_at",
+          "custom_fields",
           "customer_portal_title",
           "customer_portal_visible",
+          "first_resolution_time",
+          "first_response_time",
           "id",
           "is_issue_group",
+          "latest_message_time",
           "link",
           "number",
           "number_of_touches",
           "reopened",
+          "requester",
+          "resolution_time",
           "source",
           "state",
+          "tags",
+          "team",
           "title",
           "type",
           "updated_at"
@@ -10605,6 +10971,45 @@
         },
         "required": [
           "page_url"
+        ],
+        "type": "object",
+        "x-go-package": "pylon/api/apiserver/apitypes"
+      },
+      "IssueCustomFieldValue": {
+        "properties": {
+          "value": {
+            "description": "The field value, which can be empty.",
+            "type": "string"
+          },
+          "values": {
+            "description": "Selected values for a multi-valued field.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "IssueExternalID": {
+        "properties": {
+          "external_id": {
+            "description": "The external ID. Must be unique per object type (ex. account).",
+            "type": "string",
+            "x-go-name": "ExternalID"
+          },
+          "label": {
+            "description": "The label of the external ID. Must be unique per object.",
+            "type": "string",
+            "x-go-name": "Label"
+          }
+        },
+        "required": [
+          "external_id",
+          "label"
         ],
         "type": "object",
         "x-go-package": "pylon/api/apiserver/apitypes"
@@ -10674,6 +11079,11 @@
             "description": "The ID of the channel that the thread belongs to, if the thread is being synced with a chat platform.",
             "type": "string",
             "x-go-name": "ChannelID"
+          },
+          "channel_name": {
+            "description": "The name of the Slack channel the thread is synced with, without the leading #. Omitted for threads that aren't in Slack, or when Pylon doesn't know the name.",
+            "type": "string",
+            "x-go-name": "ChannelName"
           },
           "delivery_mode": {
             "description": "The destination for messages in this thread, such as slack, email, or linear. None for Pylon-only threads.\n\nKnown values: `email`, `slack`, `chat_widget`, `customer_portal`, `none`, `microsoft_teams`, `microsoft_teams_chat`, `discord`, `google_chat`, `whatsapp`, `telegram`, `sms`, `linear`, `jira`, `github`, `asana`, `shortcut`, `zendesk`, `salesforce_service`, `intercom`, `freshdesk`, `jira_service_management`, `hubspot_service`. This list is not exhaustive.",
@@ -11795,7 +12205,7 @@
           "external_ids": {
             "description": "External IDs associated with the account.",
             "items": {
-              "$ref": "#/components/schemas/ExternalID"
+              "$ref": "#/components/schemas/IssueExternalID"
             },
             "nullable": true,
             "type": "array",
@@ -11808,6 +12218,7 @@
           }
         },
         "required": [
+          "external_ids",
           "id"
         ],
         "type": "object",
@@ -12673,14 +13084,19 @@
             "x-go-name": "Language"
           },
           "object_id": {
-            "description": "The ID of the object to redirect to. Empty when object_type is knowledgebase.",
+            "description": "The ID of the object to redirect to. Empty when object_type is knowledgebase or external_url.",
             "type": "string",
             "x-go-name": "ObjectID"
           },
           "object_type": {
-            "description": "The type of the object to redirect to: article, collection, or knowledgebase for the knowledge base homepage.",
+            "description": "The type of the object to redirect to: article, collection, knowledgebase for the knowledge base homepage, or external_url for an external URL.",
             "type": "string",
             "x-go-name": "ObjectType"
+          },
+          "to_url": {
+            "description": "The external URL to redirect to when object_type is external_url.",
+            "type": "string",
+            "x-go-name": "ToURL"
           }
         },
         "required": [
@@ -12861,6 +13277,9 @@
             "x-go-name": "Time"
           }
         },
+        "required": [
+          "time"
+        ],
         "type": "object",
         "x-go-package": "pylon/api/apiserver/apitypes"
       },
@@ -13672,6 +14091,11 @@
             "description": "The Slack channel ID associated with the issue.",
             "type": "string",
             "x-go-name": "SlackChannelID"
+          },
+          "channel_name": {
+            "description": "The name of the Slack channel, without the leading #. Omitted when Pylon doesn't know the name.",
+            "type": "string",
+            "x-go-name": "SlackChannelName"
           },
           "message_ts": {
             "description": "The root message ID of slack message that started issue.",
@@ -15917,7 +16341,7 @@
           }
         },
         "type": "object",
-        "x-go-package": "pylon/api/apiserver/endpoints"
+        "x-go-package": "pylon/api/apiserver/apitypes"
       },
       "UpdateIssueResponseBody": {
         "properties": {
@@ -18096,7 +18520,7 @@
     },
     "/accounts/{id}": {
       "delete": {
-        "description": "Permanently deletes an account by ID or external ID. With `erase`, the account's personal data is erased in the background before the account is deleted.\n\n**Rate limit:** 30 requests per minute",
+        "description": "Permanently deletes an account by ID or external ID. With `erase`, the account's personal data is erased in the background before the account is deleted.\n\n**Rate limit:** 120 requests per minute",
         "operationId": "DeleteAccount",
         "parameters": [
           {
@@ -21765,8 +22189,19 @@
         "x-fern-sdk-method-name": "bulk-update"
       },
       "post": {
-        "description": "Creates a new issue and its first message. Requires either an account_id or requester information.\n\nWith draft=true, saves a new Slack draft in the owner's Drafts list and returns HTTP 201 with the draft ID and edit link. Only submitting the draft in Create Issue creates the issue and posts to Slack. Each call saves a separate draft. For replies on existing issues use POST /issues/{id}/draft-reply.\n\nRequester fields identify the customer, user_id or contact_id identifies the first-message author, and destination_metadata controls delivery. These choices are independent. If destination_metadata is omitted, the first message is an internal note and no customer is contacted. See the request-field descriptions and examples for destination-specific requirements.\n\nIf WhatsApp rejects the template message sent to open a whatsapp-destination issue, the issue is not created and the response is HTTP 502 with code whatsapp_send_rejected. errors names the failed step and includes WhatsApp's error code and message, such as 131000.\n\n**Rate limit:** 30 requests per minute",
+        "description": "Creates a new issue and its first message. Requires either an account_id or requester information.\n\nWith draft=true, saves a new Slack draft in the owner's Drafts list and returns HTTP 201 with the draft ID and edit link. Only submitting the draft in Create Issue creates the issue and posts to Slack. Each call saves a separate draft. For replies on existing issues use POST /issues/{id}/draft-reply.\n\nRequester fields identify the customer, user_id or contact_id identifies the first-message author, and destination_metadata controls delivery. These choices are independent. If destination_metadata is omitted, the first message is an internal note and no customer is contacted. See the request-field descriptions and examples for destination-specific requirements.\n\nTo retry safely after a timeout, send an Idempotency-Key header and reuse the key with the same request body. The retry returns the existing issue in its current state and sends nothing again. Reading it requires permission to read the issue. Reusing a key with a different request body returns HTTP 409. If the first request failed, the retry starts over, so a message that went out before the failure can be sent again.\n\nIf WhatsApp rejects the template message sent to open a whatsapp-destination issue, the issue is not created and the response is HTTP 502 with code whatsapp_send_rejected. errors names the failed step and includes WhatsApp's error code and message, such as 131000.\n\n**Rate limit:** 30 requests per minute",
         "operationId": "CreateIssue",
+        "parameters": [
+          {
+            "description": "Optional key of 1 to 255 characters that makes retries safe, such as your own incident or request ID. A retry with the same key and request body returns the issue the first request created instead of creating another one. Scoped to the organization and retained for 14 days. Not supported for drafts.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "schema": {
+              "type": "string"
+            },
+            "x-go-name": "IdempotencyKey"
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -21883,6 +22318,9 @@
             "$ref": "#/components/responses/ForbiddenApiResponse"
           },
           "404": {
+            "$ref": "#/components/responses/ErrorApiResponse"
+          },
+          "409": {
             "$ref": "#/components/responses/ErrorApiResponse"
           },
           "429": {
@@ -22010,7 +22448,7 @@
     },
     "/issues/search": {
       "post": {
-        "description": "Filterable fields and their allowed operators:\n\nField | Allowed operators |\n--- | --- |\n`created_at` | `time_is_after`, `time_is_before`, `time_range` |\n`account_id` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |\n`customer_portal_visible` | `equals`, `in`, `not_in` |\n`ticket_form_id` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |\n`requester_id` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |\n`follower_user_id` | `equals`, `in`, `not_in` |\n`follower_contact_id` | `equals`, `in`, `not_in` |\n`state` | `equals`, `in`, `not_in` |\n`tags` | `contains`, `does_not_contain`, `in`, `not_in`, `includes_exactly` |\n`subject` | `string_contains`, `string_does_not_contain` |\n`body_html` | `string_contains`, `string_does_not_contain` |\n`assignee_id` | `equals`, `in`, `not_in`, `is_set`, `is_unset`, `belongs_to`, `not_belongs_to` |\n`team_id` | `equals`, `in`, `not_in` |\n`issue_type` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |\n`issue_is_issue_group` | `equals`, `in`, `not_in` |\n`resolved_at` | `time_is_after`, `time_is_before`, `time_range` |\n`latest_message_activity_at` | `time_is_after`, `time_is_before`, `time_range` |\n`updated_at` | `time_is_after`, `time_is_before`, `time_range` |\n`slack_channel_id` | `equals`, `in`, `not_in` |\n`workspace_email` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |\n`reopened` | `equals`, `in`, `not_in` |\n`number` | `equals`, `in`, `not_in` |\n`source` | `equals`, `in`, `not_in` |\n`first_response_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last`, `is_set`, `is_unset` |\n`latest_customer_message_activity_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last`, `is_set`, `is_unset` |\n`latest_vendor_message_activity_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last`, `is_set`, `is_unset` |\n`partner_account_id` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |\n`is_snoozed` | `equals`, `in`, `not_in` |\n`requester_email` | the operators of the requester's `email` |\n`parent_issue_group_id` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |\n`number_of_touches` | `equals`, `greater_than`, `greater_than_or_equals`, `less_than`, `less_than_or_equals` |\n`email_subject` | `string_contains`, `string_does_not_contain`, `starts_with`, `ends_with`, `is_set`, `is_unset` |\n`first_message_from` | `equals`, `in`, `not_in`, `is_set` |\n`last_message_from` | `equals`, `in`, `not_in`, `is_set` |\n`latest_public_message_activity_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last`, `is_set`, `is_unset` |\n`number_of_customer_messages` | `equals`, `greater_than`, `greater_than_or_equals`, `less_than`, `less_than_or_equals`, `is_set`, `is_unset` |\n`message_redaction_used` | `equals`, `in`, `not_in` |\n`time_to_first_response` | `greater_than`, `greater_than_or_equals`, `less_than`, `less_than_or_equals`, `is_set` |\n`from_email` | `equals`, `in`, `not_in`, `string_contains`, `string_does_not_contain`, `starts_with`, `ends_with`, `is_set` |\n`cc_email` | `equals`, `in`, `not_in`, `string_contains`, `string_does_not_contain`, `starts_with`, `ends_with`, `is_set`, `is_unset` |\n`ccs` | `equals`, `in`, `not_in`, `string_contains`, `string_does_not_contain`, `starts_with`, `ends_with`, `is_set`, `is_unset` |\n`asana_product_issue` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |\n`github_product_issue` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |\n`jira_product_issue` | `equals`, `in`, `not_in`, `string_contains`, `starts_with`, `ends_with`, `is_set`, `is_unset` |\n`linear_product_issue` | `equals`, `in`, `not_in`, `string_contains`, `starts_with`, `is_set`, `is_unset` |\n`shortcut_product_issue` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |\n`product_issue_source` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |\n`product_ticket_completion` | `equals` |\n`number_of_child_issues` | `equals`, `greater_than`, `greater_than_or_equals`, `less_than`, `less_than_or_equals`, `is_set`, `is_unset` |\n`created_in_channel_id` | `equals`, `in`, `not_in`, `string_contains`, `starts_with`, `ends_with`, `is_set`, `is_unset` |\n`product_area` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |\n`first_response_breach_time` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last`, `is_set`, `is_unset` |\n`resolution_breach_time` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last`, `is_set`, `is_unset` |\n`is_first_response_breach` | `equals`, `in`, `not_in` |\n`is_resolution_breach` | `equals`, `in`, `not_in` |\n`ai_agent_has_been_assigned` | `equals`, `in`, `not_in` |\n`ai_agent_has_escalated` | `equals`, `in`, `not_in` |\n\n### Filter syntax and operators\n\nSee [Search filters](https://docs.usepylon.com/pylon-docs/developer/api/conventions#search-filters) for filter structure, combining conditions, related objects, and operator definitions. The table above lists the operators supported by each issue field.\n\n### Status and issue properties\n\nStandard `state` values:\n\n- `new`\n- `waiting_on_you`\n- `waiting_on_customer`\n- `on_hold`\n- `closed`\n\nCustom status slugs are also supported.\n\nField | Values and behavior |\n--- | --- |\n`issue_type` | `conversation` or `ticket`. |\n`is_snoozed` | `true` or `false`. |\n`customer_portal_visible` | `true` or `false`. Issue groups always match `false`. |\n`reopened` | `true` or `false`. Set the first time an issue is reopened after being resolved; stays set and records no timestamp. |\n`parent_issue_group_id` | The ID of the issue group the issue belongs to. |\n`product_area` | A product area slug, such as `billing`. |\n`tags` | A tag name or ID. |\n`is_first_response_breach`, `is_resolution_breach` | `true` or `false`. Evaluated against the issue's stored `first_response_breach_time` / `resolution_breach_time` columns, which can differ from the SLA-record-backed `first_response_breached` / `resolution_breached` response fields when an SLA policy is applied after the issue already received a first response or resolution. |\n`ai_agent_has_been_assigned` | `true` or `false`. Matches issues an AI support agent has been assigned to. |\n`ai_agent_has_escalated` | `true` or `false`. Matches issues an AI support agent escalated or handed off. |\n\n### Messages, timestamps, and counts\n\nTimestamp values use RFC 3339 format, such as `2026-10-01T00:00:00Z`.\n\nField | Values and behavior |\n--- | --- |\n`subject` | The issue title. `title` is also accepted as a field name. |\n`subject`, `body_html` | `contains` and `does_not_contain` are aliases for `string_contains` and `string_does_not_contain`. |\n`latest_vendor_message_activity_at` | The timestamp of the latest message from your team. |\n`latest_customer_message_activity_at` | The timestamp of the latest message from the customer. |\n`first_message_from`, `last_message_from` | `customer`, `vendor`, or a team ID to match messages from that team's members. For example, `\"value\": \"customer\"`. |\n`time_to_first_response` | Seconds by default. Use `\"value\": \"3600\"` with `greater_than` for over an hour. `\"<N>,seconds\"` and `\"<N>,milliseconds\"` are also accepted. |\n`number_of_touches` | The issue's `number_of_touches` value. |\n`number_of_customer_messages`, `number_of_child_issues` | Whole numbers. |\n`message_redaction_used` | `true` or `false`. |\n\n### Sources, channels, and email\n\nField | Values and behavior |\n--- | --- |\n`source` | The issue's source, such as `slack`, `email`, `chat_widget`, or `manual`. Issues created with a `custom_issue_source_id` match that custom source's slug. |\n`slack_channel_id` | The Slack channel ID where the issue was created. |\n`workspace_email` | The email address connected to the Pylon workspace through which the issue's email conversation is routed. |\n`requester_email` | Shorthand for a `related_object` filter on the requester's `email`. |\n`ccs` | The CC addresses on the issue's latest email. |\n`cc_email` | The CC recipients recorded on the issue. |\n\nFor `from_email`, `ccs`, and `cc_email`, use an address such as `jane@acme.com`, or `string_contains` with `@acme.com` to match a domain.\n\n`created_in_channel_id` matches the channel where the issue was created. The value depends on the operator:\n\nOperators | Matches | Example |\n--- | --- | --- |\n`equals`, `in`, `not_in` | Channel ID; for email issues, an email address. | `C0123ABCDEF` or `support@acme.com` |\n`string_contains`, `starts_with`, `ends_with` | Channel name. | `support` |\n\n### Linked engineering tickets\n\nUse the linked ticket's `external_id` from the issue's `external_issues` entry. Each integration uses a different ID format:\n\nField | ID format | Example |\n--- | --- | --- |\n`linear_product_issue` | Linear issue UUID. | `2f8c1d3e-6b1a-4c55-9e0f-7a2b3c4d5e6f` |\n`jira_product_issue` | Jira issue numeric ID. | `10042` |\n`github_product_issue` | `owner/repo/number`. | `acme/api/123` |\n`shortcut_product_issue` | Story numeric ID. | `1234` |\n`asana_product_issue` | Task numeric ID. | `1204567890123456` |\n\nHuman-readable ticket keys such as `ENG-123`, `PROJ-42`, and `sc-1234` aren't accepted for these filters.\n\n`product_issue_source` accepts:\n\n- `asana`\n- `github`\n- `jira`\n- `linear`\n- `shortcut`\n\n`product_ticket_completion` accepts `any_done` or `all_done`.\n\n### Custom fields\n\nSet `field` to the custom field's slug. If a custom field has the same slug as one of the built-in fields listed above, the custom field is matched instead.\n\n**Rate limit:** 120 requests per minute",
+        "description": "Filterable fields and their allowed operators:\n\nField | Allowed operators |\n--- | --- |\n`created_at` | `time_is_after`, `time_is_before`, `time_range` |\n`account_id` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |\n`customer_portal_visible` | `equals`, `in`, `not_in` |\n`ticket_form_id` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |\n`requester_id` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |\n`follower_user_id` | `equals`, `in`, `not_in` |\n`follower_contact_id` | `equals`, `in`, `not_in` |\n`state` | `equals`, `in`, `not_in` |\n`tags` | `contains`, `does_not_contain`, `in`, `not_in`, `includes_exactly` |\n`subject` | `string_contains`, `string_does_not_contain` |\n`body_html` | `string_contains`, `string_does_not_contain` |\n`assignee_id` | `equals`, `in`, `not_in`, `is_set`, `is_unset`, `belongs_to`, `not_belongs_to` |\n`team_id` | `equals`, `in`, `not_in` |\n`issue_type` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |\n`issue_is_issue_group` | `equals`, `in`, `not_in` |\n`resolved_at` | `time_is_after`, `time_is_before`, `time_range` |\n`latest_message_activity_at` | `time_is_after`, `time_is_before`, `time_range` |\n`updated_at` | `time_is_after`, `time_is_before`, `time_range` |\n`slack_channel_id` | `equals`, `in`, `not_in` |\n`workspace_email` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |\n`reopened` | `equals`, `in`, `not_in` |\n`number` | `equals`, `in`, `not_in` |\n`source` | `equals`, `in`, `not_in` |\n`first_response_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last`, `is_set`, `is_unset` |\n`latest_customer_message_activity_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last`, `is_set`, `is_unset` |\n`latest_vendor_message_activity_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last`, `is_set`, `is_unset` |\n`partner_account_id` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |\n`is_snoozed` | `equals`, `in`, `not_in` |\n`requester_email` | the operators of the requester's `email` |\n`parent_issue_group_id` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |\n`number_of_touches` | `equals`, `greater_than`, `greater_than_or_equals`, `less_than`, `less_than_or_equals` |\n`email_subject` | `string_contains`, `string_does_not_contain`, `starts_with`, `ends_with`, `is_set`, `is_unset` |\n`first_message_from` | `equals`, `in`, `not_in`, `is_set` |\n`last_message_from` | `equals`, `in`, `not_in`, `is_set` |\n`latest_public_message_activity_at` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last`, `is_set`, `is_unset` |\n`number_of_customer_messages` | `equals`, `greater_than`, `greater_than_or_equals`, `less_than`, `less_than_or_equals`, `is_set`, `is_unset` |\n`message_redaction_used` | `equals`, `in`, `not_in` |\n`time_to_first_response` | `greater_than`, `greater_than_or_equals`, `less_than`, `less_than_or_equals`, `is_set` |\n`from_email` | `equals`, `in`, `not_in`, `string_contains`, `string_does_not_contain`, `starts_with`, `ends_with`, `is_set` |\n`cc_email` | `equals`, `in`, `not_in`, `string_contains`, `string_does_not_contain`, `starts_with`, `ends_with`, `is_set`, `is_unset` |\n`ccs` | `equals`, `in`, `not_in`, `string_contains`, `string_does_not_contain`, `starts_with`, `ends_with`, `is_set`, `is_unset` |\n`latest_email_to` | `equals`, `in`, `not_in`, `string_contains`, `string_does_not_contain`, `starts_with`, `ends_with`, `is_set`, `is_unset` |\n`asana_product_issue` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |\n`github_product_issue` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |\n`jira_product_issue` | `equals`, `in`, `not_in`, `string_contains`, `starts_with`, `ends_with`, `is_set`, `is_unset` |\n`linear_product_issue` | `equals`, `in`, `not_in`, `string_contains`, `starts_with`, `is_set`, `is_unset` |\n`shortcut_product_issue` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |\n`product_issue_source` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |\n`product_ticket_completion` | `equals` |\n`number_of_child_issues` | `equals`, `greater_than`, `greater_than_or_equals`, `less_than`, `less_than_or_equals`, `is_set`, `is_unset` |\n`created_in_channel_id` | `equals`, `in`, `not_in`, `string_contains`, `starts_with`, `ends_with`, `is_set`, `is_unset` |\n`product_area` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |\n`first_response_breach_time` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last`, `is_set`, `is_unset` |\n`resolution_breach_time` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last`, `is_set`, `is_unset` |\n`is_first_response_breach` | `equals`, `in`, `not_in` |\n`is_resolution_breach` | `equals`, `in`, `not_in` |\n`ai_agent_has_been_assigned` | `equals`, `in`, `not_in` |\n`ai_agent_has_escalated` | `equals`, `in`, `not_in` |\n\n### Filter syntax and operators\n\nSee [Search filters](https://docs.usepylon.com/pylon-docs/developer/api/conventions#search-filters) for filter structure, combining conditions, related objects, and operator definitions. The table above lists the operators supported by each issue field.\n\n### Status and issue properties\n\nStandard `state` values:\n\n- `new`\n- `waiting_on_you`\n- `waiting_on_customer`\n- `on_hold`\n- `closed`\n\nCustom status slugs are also supported.\n\nField | Values and behavior |\n--- | --- |\n`issue_type` | `conversation` or `ticket`. |\n`is_snoozed` | `true` or `false`. |\n`customer_portal_visible` | `true` or `false`. Issue groups always match `false`. |\n`reopened` | `true` or `false`. Set the first time an issue is reopened after being resolved; stays set and records no timestamp. |\n`parent_issue_group_id` | The ID of the issue group the issue belongs to. |\n`product_area` | A product area slug, such as `billing`. |\n`tags` | A tag name or ID. |\n`is_first_response_breach`, `is_resolution_breach` | `true` or `false`. Evaluated against the issue's stored `first_response_breach_time` / `resolution_breach_time` columns, which can differ from the SLA-record-backed `first_response_breached` / `resolution_breached` response fields when an SLA policy is applied after the issue already received a first response or resolution. |\n`ai_agent_has_been_assigned` | `true` or `false`. Matches issues an AI support agent has been assigned to. |\n`ai_agent_has_escalated` | `true` or `false`. Matches issues an AI support agent escalated or handed off. |\n\n### Messages, timestamps, and counts\n\nTimestamp values use RFC 3339 format, such as `2026-10-01T00:00:00Z`.\n\nField | Values and behavior |\n--- | --- |\n`subject` | The issue title. `title` is also accepted as a field name. |\n`subject`, `body_html` | `contains` and `does_not_contain` are aliases for `string_contains` and `string_does_not_contain`. |\n`latest_vendor_message_activity_at` | The timestamp of the latest message from your team. |\n`latest_customer_message_activity_at` | The timestamp of the latest message from the customer. |\n`first_message_from`, `last_message_from` | `customer`, `vendor`, or a team ID to match messages from that team's members. For example, `\"value\": \"customer\"`. |\n`time_to_first_response` | Seconds by default. Use `\"value\": \"3600\"` with `greater_than` for over an hour. `\"<N>,seconds\"` and `\"<N>,milliseconds\"` are also accepted. |\n`number_of_touches` | The issue's `number_of_touches` value. |\n`number_of_customer_messages`, `number_of_child_issues` | Whole numbers. |\n`message_redaction_used` | `true` or `false`. |\n\n### Sources, channels, and email\n\nField | Values and behavior |\n--- | --- |\n`source` | The issue's source, such as `slack`, `email`, `chat_widget`, or `manual`. Issues created with a `custom_issue_source_id` match that custom source's slug. |\n`slack_channel_id` | The Slack channel ID where the issue was created. |\n`workspace_email` | The email address connected to the Pylon workspace through which the issue's email conversation is routed. |\n`requester_email` | Shorthand for a `related_object` filter on the requester's `email`. |\n`ccs` | The CC addresses on the issue's latest email. |\n`latest_email_to` | The To addresses on the issue's latest email. |\n`cc_email` | The CC recipients recorded on the issue. |\n\nFor `from_email`, `ccs`, `latest_email_to`, and `cc_email`, use an address such as `jane@acme.com`, or `string_contains` with `@acme.com` to match a domain.\n\n`created_in_channel_id` matches the channel where the issue was created. The value depends on the operator:\n\nOperators | Matches | Example |\n--- | --- | --- |\n`equals`, `in`, `not_in` | Channel ID; for email issues, an email address. | `C0123ABCDEF` or `support@acme.com` |\n`string_contains`, `starts_with`, `ends_with` | Channel name. | `support` |\n\n### Linked engineering tickets\n\nUse the linked ticket's `external_id` from the issue's `external_issues` entry. Each integration uses a different ID format:\n\nField | ID format | Example |\n--- | --- | --- |\n`linear_product_issue` | Linear issue UUID. | `2f8c1d3e-6b1a-4c55-9e0f-7a2b3c4d5e6f` |\n`jira_product_issue` | Jira issue numeric ID. | `10042` |\n`github_product_issue` | `owner/repo/number`. | `acme/api/123` |\n`shortcut_product_issue` | Story numeric ID. | `1234` |\n`asana_product_issue` | Task numeric ID. | `1204567890123456` |\n\nHuman-readable ticket keys such as `ENG-123`, `PROJ-42`, and `sc-1234` aren't accepted for these filters.\n\n`product_issue_source` accepts:\n\n- `asana`\n- `github`\n- `jira`\n- `linear`\n- `shortcut`\n\n`product_ticket_completion` accepts `any_done` or `all_done`.\n\n### Custom fields\n\nSet `field` to the custom field's slug. If a custom field has the same slug as one of the built-in fields listed above, the custom field is matched instead.\n\n**Rate limit:** 120 requests per minute",
         "operationId": "SearchIssues",
         "requestBody": {
           "content": {
@@ -24562,7 +25000,7 @@
         "x-fern-sdk-method-name": "list"
       },
       "post": {
-        "description": "Creates a path redirect within a knowledge base, mapping a source path to an article or collection.\n\n**Rate limit:** 45 requests per minute",
+        "description": "Creates a path redirect within a knowledge base, mapping a source path to an article, collection, homepage, or external URL.\n\n**Rate limit:** 45 requests per minute",
         "operationId": "CreateRouteRedirect",
         "parameters": [
           {
