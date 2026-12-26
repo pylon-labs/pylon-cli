@@ -118,7 +118,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 Permanently deletes an account by ID or external ID. With `erase`, the account's personal data is erased in the background before the account is deleted.
 
-**Rate limit:** 30 requests per minute
+**Rate limit:** 120 requests per minute
 
 `DELETE /accounts/{id}`
 
@@ -767,13 +767,16 @@ Top-level body-field flags are listed below. Required indicates a required prope
 |------|------|------------------|-------------|
 | `--account-id` | `string` | No | The ID of the account to link this call recording to. If provided, the participant emails are not used for account matching, and an unknown ID returns 400. If omitted, Pylon matches an account from the participant emails, ignoring your organization's own domains; the recording is created without an account if none matches. |
 | `--app-type` | `custom_call_recorder` | Yes | The source of the recording. Must be `custom_call_recorder`, which requires the Custom Call Recorder integration to be enabled. |
+| `--calendar-uid` | `string` | No | The iCalendar UID of the meeting invitation. Maximum 512 characters. |
 | `--call-recording-messages` | `object[]` | Yes | The transcript, one entry per utterance. `custom_call_recorder` takes its transcript only from this field and ignores a plain-text transcript. |
 | `--custom-fields` | `object[]` | No | Custom fields to set on the call recording. Use slugs from GET /custom-fields?object_type=meeting. Each entry needs a slug and either value or values, not both. |
 | `--end-time` | `string (date-time)` | Yes | When the call ended, in RFC3339 format (e.g. 2025-01-01T01:00:00Z). |
+| `--meeting-url` | `string` | No | The URL participants used to join the live call. Maximum 2048 characters. |
 | `--participant-emails` | `string` | No | Comma-separated emails of everyone on the call (e.g. "alice@customer.com,bob@yourcompany.com"). Used to match the account when account_id is omitted. Every speaker_email in call_recording_messages must be in this list or match primary_user_email. |
 | `--primary-user-email` | `string` | No | The email of the Pylon user who owns the recording. Counted as a participant, so it does not need to be repeated in participant_emails. |
 | `--recording-id` | `string` | No | Your unique ID for this recording. Pylon deduplicates on recording_id and app_type: a request that reuses a recording_id returns the existing recording unchanged. Send a unique value for every call; if you omit it, every request after the first returns the same recording. Maximum 191 characters. |
 | `--recording-url` | `string` | No | A link to the recording in your call recorder. Maximum 255 characters. |
+| `--scheduled-start-time` | `string (date-time)` | No | When the call was scheduled to start, in RFC3339 format (e.g. 2025-01-01T00:00:00Z). |
 | `--start-time` | `string (date-time)` | Yes | When the call started, in RFC3339 format (e.g. 2025-01-01T00:00:00Z). |
 | `--title` | `string` | No | The title of the call recording. |
 
@@ -1658,11 +1661,17 @@ With draft=true, saves a new Slack draft in the owner's Drafts list and returns 
 
 Requester fields identify the customer, user_id or contact_id identifies the first-message author, and destination_metadata controls delivery. These choices are independent. If destination_metadata is omitted, the first message is an internal note and no customer is contacted. See the request-field descriptions and examples for destination-specific requirements.
 
+To retry safely after a timeout, send an Idempotency-Key header and reuse the key with the same request body. The retry returns the existing issue in its current state and sends nothing again. Reading it requires permission to read the issue. Reusing a key with a different request body returns HTTP 409. If the first request failed, the retry starts over, so a message that went out before the failure can be sent again.
+
 If WhatsApp rejects the template message sent to open a whatsapp-destination issue, the issue is not created and the response is HTTP 502 with code whatsapp_send_rejected. errors names the failed step and includes WhatsApp's error code and message, such as 131000.
 
 **Rate limit:** 30 requests per minute
 
 `POST /issues`
+
+| Flag | Type | Required | Description |
+|------|------|----------|-------------|
+| `--Idempotency-Key` | `string` | No | Optional key of 1 to 255 characters that makes retries safe, such as your own incident or request ID. A retry with the same key and request body returns the issue the first request created instead of creating another one. Scoped to the organization and retained for 14 days. Not supported for drafts. |
 
 Optional request body: supply `--json <JSON|->` or individual body-field flags.
 
@@ -1923,6 +1932,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 | `--disallow-state-transition` | `boolean` | No | Set to true to send this reply without automatically changing the issue's status. Triggers can still change the status. Defaults to false. |
 | `--email-info` | `object` | No | Recipient information for replies to email conversations. Provide at least one address across to_emails, cc_emails, and bcc_emails. Recipients are not inferred from the referenced message. |
 | `--message-id` | `string` | Yes | The top-level Pylon message ID to reply to, from the `id` field returned by GET /issues/{id}/messages. The message must belong to the issue in the request path and must be customer-visible, not an internal note. This selects the external conversation or thread where the reply is delivered. For email, it also sets the In-Reply-To and References chain. Do not use a provider-specific message ID or email_info.message_id. |
+| `--suppress-link-previews` | `boolean` | No | Set to true to stop Slack from showing link and media previews for URLs in this reply. Only affects replies delivered to Slack. Defaults to false. |
 | `--user-id` | `string` | No | Optional user ID to post the message as. Only one of user_id or contact_id can be provided. A token that acts as a non-admin teammate may only use that teammate's own ID. |
 
 #### `pylon issues search`
@@ -1972,6 +1982,7 @@ Field | Allowed operators |
 `from_email` | `equals`, `in`, `not_in`, `string_contains`, `string_does_not_contain`, `starts_with`, `ends_with`, `is_set` |
 `cc_email` | `equals`, `in`, `not_in`, `string_contains`, `string_does_not_contain`, `starts_with`, `ends_with`, `is_set`, `is_unset` |
 `ccs` | `equals`, `in`, `not_in`, `string_contains`, `string_does_not_contain`, `starts_with`, `ends_with`, `is_set`, `is_unset` |
+`latest_email_to` | `equals`, `in`, `not_in`, `string_contains`, `string_does_not_contain`, `starts_with`, `ends_with`, `is_set`, `is_unset` |
 `asana_product_issue` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |
 `github_product_issue` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |
 `jira_product_issue` | `equals`, `in`, `not_in`, `string_contains`, `starts_with`, `ends_with`, `is_set`, `is_unset` |
@@ -2043,9 +2054,10 @@ Field | Values and behavior |
 `workspace_email` | The email address connected to the Pylon workspace through which the issue's email conversation is routed. |
 `requester_email` | Shorthand for a `related_object` filter on the requester's `email`. |
 `ccs` | The CC addresses on the issue's latest email. |
+`latest_email_to` | The To addresses on the issue's latest email. |
 `cc_email` | The CC recipients recorded on the issue. |
 
-For `from_email`, `ccs`, and `cc_email`, use an address such as `jane@acme.com`, or `string_contains` with `@acme.com` to match a domain.
+For `from_email`, `ccs`, `latest_email_to`, and `cc_email`, use an address such as `jane@acme.com`, or `string_contains` with `@acme.com` to match a domain.
 
 `created_in_channel_id` matches the channel where the issue was created. The value depends on the operator:
 
@@ -2684,7 +2696,7 @@ Top-level body-field flags are listed below. Required indicates a required prope
 
 #### `pylon knowledge-bases route-redirects create`
 
-Creates a path redirect within a knowledge base, mapping a source path to an article or collection.
+Creates a path redirect within a knowledge base, mapping a source path to an article, collection, homepage, or external URL.
 
 **Rate limit:** 45 requests per minute
 
@@ -2701,9 +2713,10 @@ Top-level body-field flags are listed below. Required indicates a required prope
 | Flag | Type | Required in body | Description |
 |------|------|------------------|-------------|
 | `--from-path` | `string` | Yes | The path to redirect from. |
-| `--language` | `string` | No | Language of the object to redirect to. If not specified, the default language of the knowledge base will be used. |
-| `--object-id` | `string` | No | The ID of the article or collection to redirect to. Omit when object_type is "knowledgebase". |
-| `--object-type` | `string` | Yes | The type of the object to redirect to: "article", "collection", or "knowledgebase" for the knowledge base homepage. |
+| `--language` | `string` | No | Language of the object to redirect to. If not specified, the default language of the knowledge base will be used. Not supported when object_type is "external_url". |
+| `--object-id` | `string` | No | The ID of the article or collection to redirect to. Omit when object_type is "knowledgebase" or "external_url". |
+| `--object-type` | `string` | Yes | The type of the object to redirect to: "article", "collection", "knowledgebase" for the knowledge base homepage, or "external_url" for an external URL. |
+| `--to-url` | `string` | No | The external http:// or https:// URL to redirect to. Required when object_type is "external_url"; omit otherwise. |
 
 #### `pylon knowledge-bases route-redirects delete`
 
